@@ -38,5 +38,13 @@ TRACK 11 HACI v0.2 PROPOSED ~~> roles on top of CommonMark ~~> LIT: 9/9 divergen
            ~~> migration: 1 of 825 blocks in 98 docs changes (orders.haci line 8: an order under evidence that already renders as quoted)
 TRACK 12 alignment ~~> HACI member name vs format name both kept; BUILT mapped to registry statuses ~~> AMBER: the author decides on the proposal
 
+v1.1 · 2026-12-07 (appended)
+TRACK 13 MACI audit ~~> maci.py run unchanged against 16 requirements ~~> LIT: 5/16 enforced
+           ~~> 3 stated features missing (approval target, timestamp check, no .maci loader)
+           ~~> 8 design holes: authority defaults/escalation (5), conversion laundering into HACI ! lines (3)
+           ~~> MACI v0.2 PROPOSED, tools/maci.js ~~> LIT: 16/16, control (legit approval + delegation) accepted
+           ~~> registry entry 7 note said "5 of 15" ~~> probe gained a 16th case ~~> corrected by appended entry 8 [P]
+TRACK 14 authority is self-asserted [nobody asked] ~~> AMBER: v0.2 checks consistency, not truth; needs signatures (JWS/COSE) + RFC 8785 canonical JSON
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

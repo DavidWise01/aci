@@ -20,6 +20,8 @@ All members share **ACI Core**.
 | `tools/haci2.js` | HACI v0.2 reference; it selects the version from the header, so v0.1 documents keep their meaning |
 | `registry/registry.schema.json` | JSON Schema 2020-12 for registry entries |
 | `tests/conformance/` | conformance corpus (18 examples) plus a control that must fail |
+| `spec/MACI-AUDIT.md` | MACI v0.1 audit (maci.py 5/16) and the MACI v0.2 proposal |
+| `tools/maci.js` | MACI v0.2 reference validator, `.maci` loader and safe conversion to HACI (16/16) |
 | `tools/append.js` | the only supported way to change the registry: append one entry |
 | `tests/` | known-bad registries, an every-field mutation test, the HACI differential test, and the HACI-vs-Markdown divergence probe |
 | `graveyard/` | one tombstone for each claim or code path that died |

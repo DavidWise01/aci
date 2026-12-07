@@ -104,5 +104,47 @@
   "core": null,
   "seq": 6,
   "prev": "e89cd9edc92115abea4eb97882a87a10454ffdc6a2bd861ae30aca621ce924b5"
+ },
+ {
+  "name": "MACI",
+  "letter": "M",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "../maci/maci-design.haci",
+  "ext": ".maci",
+  "collides": [
+   "MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"
+  ],
+  "notes": "Audited 2026-12-07 (spec/MACI-AUDIT.md): maci.py enforces 5 of 15 requirements; 3 stated features are missing (approval target, timestamp check, .maci loader) and 7 are design holes in authority and conversion. MACI 0.2 is PROPOSED with tools/maci.js (16 of 16).",
+  "core": {
+   "determinism": "JSON message stream ordered by timestamp; no canonical serialization defined (gap)",
+   "attribution": "eight roles: COMMAND, PROPOSAL, EVIDENCE, QUESTION, CODE, DOCUMENT, DECISION, DELEGATE",
+   "intentEvidence": "intent = COMMAND, PROPOSAL, QUESTION, DECISION, DELEGATE; evidence = EVIDENCE",
+   "compat": "JSON (RFC 8259); maps to HACI roles; MACI to HACI is lossy (refs) and in v0.1 can create human authority (audit C1-C3)",
+   "anchor": "NOT DEFINED in MACI v0.1; messages are unsigned, so authority is self-asserted"
+  },
+  "seq": 7,
+  "prev": "768813ac919eba804de52585c8b797f8881b2fceb27bfe627a5a37da6da5ed51"
+ },
+ {
+  "name": "MACI",
+  "letter": "M",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "../maci/maci-design.haci",
+  "ext": ".maci",
+  "collides": [
+   "MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"
+  ],
+  "notes": "Audited 2026-12-07 (spec/MACI-AUDIT.md): maci.py enforces 5 of 16 requirements; 3 stated features are missing (approval target, timestamp check, .maci loader) and 7 are design holes in authority and conversion. MACI 0.2 is PROPOSED with tools/maci.js (16 of 16). Correction to entry 7: the probe gained a 16th case (delegation escalation) after that entry was written; maci.py also fails it.",
+  "core": {
+   "determinism": "JSON message stream ordered by timestamp; no canonical serialization defined (gap)",
+   "attribution": "eight roles: COMMAND, PROPOSAL, EVIDENCE, QUESTION, CODE, DOCUMENT, DECISION, DELEGATE",
+   "intentEvidence": "intent = COMMAND, PROPOSAL, QUESTION, DECISION, DELEGATE; evidence = EVIDENCE",
+   "compat": "JSON (RFC 8259); maps to HACI roles; MACI to HACI is lossy (refs) and in v0.1 can create human authority (audit C1-C3)",
+   "anchor": "NOT DEFINED in MACI v0.1; messages are unsigned, so authority is self-asserted"
+  },
+  "seq": 8,
+  "prev": "fa84fce5ecffac821e1acc525a8a2f53f87e884127aa48c101d2e2ae375e837d"
  }
 ]

@@ -561,4 +561,61 @@ let t=0;(function loop(){t+=.01;const c=document.getElementById("v3");c.width=c.
  [["v0.1",-1,"#ff5d5d"],["v0.2",1,"#7dff9a"]].forEach(([lab,side,col])=>{for(let i=0;i<7;i++){const a=i/7*Math.PI*2+t;const x=W/2+side*W*.22+Math.cos(a)*W*.12,y=H/2+Math.sin(a)*H*.25,z=Math.sin(a);g.globalAlpha=.4+.6*(z+1)/2;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=10;g.beginPath();g.arc(x,y,(4+3*(z+1))*D,0,7);g.fill()}g.globalAlpha=1;g.shadowBlur=0;g.fillStyle="#dde";g.font=`${11*D}px JetBrains Mono`;g.fillText(lab,W/2+side*W*.22-14*D,H/2+4*D)});
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+4 · 2026-12-07 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #ff8a1f;margin-top:20px"><div class="tag">v0+4 · 2026-12-07 · standard v1.1 · MACI audited</div>
+<h1 style="font-size:36px">Who said you could approve that?<br><i style="color:#ffb45a">In MACI 0.1, nobody had to.</i></h1>
+<div class="orn">[ornament: the headline and the spinning ring. Each tick is a result from tests/maci/probe.py, which runs the real maci.py.]</div></header>
+<section class="eli5" style="border-color:#ff8a1f;background:linear-gradient(135deg,#3a1d0a,#120a04)"><h2 style="color:#ffd9b0">Explain it like I'm five, part 5</h2>
+<p>MACI is how robots pass notes to each other: "I suggest this", "I approve that", "you're in charge of this now". Every note says how much <b>power</b> its writer has: boss, helper, adviser, or just watching.</p>
+<p>We tested the note-checker with <b>16 tricky notes</b>. It caught <b>5</b>. A robot that simply <b>forgot</b> to say how much power it had was treated like the <b>boss</b>. A robot that was only <b>watching</b> could still say "approved". A helper could hand out <b>boss power</b> it never had.</p>
+<p>The sneakiest trick: turn the robot notes into a HACI page, and some robot notes come out looking like a <b>person's order</b> with the <b>!</b> mark.</p>
+<p>We wrote a stricter checker (v0.2). It catches <b>all 16</b> and still lets real approvals through. One problem is still open: any note can <b>claim</b> to be from the boss. Stopping that needs a real <b>signature</b> on every note, and that comes next.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v1.1)</h3>
+<div class="st LIT">LIT · maci.py enforces 5 of 16 requirements (the probe runs your code unchanged)</div>
+<div class="st LIT">LIT · MACI v0.2 (tools/maci.js) enforces 16 of 16; a legitimate approval and delegation still pass</div>
+<div class="st DEAD">DEAD · v0.1 conversion: an observer's decision, or text starting with "!", becomes a human order in HACI</div>
+<div class="st AMBER">AMBER · authority is still a claim, not a proof: signatures are needed (JWS/COSE + RFC 8785)</div>
+<div class="st AMBER">AMBER · registry note said 5 of 15, then the probe gained a case; corrected by an appended entry [caught by a person]</div></div>
+<div class="w w2"><h3>W2 · Contributions · MACI v0.2 rules</h3>
+<pre>
+V009 approval must cite a PROPOSAL/QUESTION
+V010 ts is RFC 3339
+V011 authority required, no defaults
+V012 COMMAND/DECISION/DELEGATE need
+     delegated or sovereign
+V013 can't grant more than you hold
+V014 no contradicting second decision
+     (supersede first)
+V015 one line per non-CODE message
+V016 .maci = JSON array, validated on load
+convert: only gated roles become ! lines
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the 16 requirements vs maci.py</h3><div style="flex:1;overflow:auto;max-height:330px"><div class="st LIT">✓ DECISION with no refs <span style="color:#8a8"></span></div><div class="st LIT">✓ ref to a missing message <span style="color:#8a8"></span></div><div class="st DEAD">✗ approval that references only EVIDENCE <span style="color:#8a8">· stated rule not enforced</span></div><div class="st LIT">✓ DELEGATE with empty scope <span style="color:#8a8"></span></div><div class="st LIT">✓ duplicate message id <span style="color:#8a8"></span></div><div class="st DEAD">✗ timestamp that is not ISO 8601 <span style="color:#8a8">· stated rule not enforced</span></div><div class="st LIT">✓ self-reference (a cycle) <span style="color:#8a8"></span></div><div class="st DEAD">✗ agent sends COMMAND with no authority field <span style="color:#8a8">· hole in the design</span></div><div class="st DEAD">✗ observer approves a proposal <span style="color:#8a8">· hole in the design</span></div><div class="st DEAD">✗ advisory agent delegates authority it does not hold <span style="color:#8a8">· hole in the design</span></div><div class="st DEAD">✗ delegated agent grants sovereign authority (escalation) <span style="color:#8a8">· hole in the design</span></div><div class="st DEAD">✗ second, contradicting decision on the same proposal <span style="color:#8a8">· hole in the design</span></div><div class="st DEAD">✗ observer's DECISION becomes a ! line <span style="color:#8a8">· hole in the design</span></div><div class="st DEAD">✗ PROPOSAL text that starts with ! <span style="color:#8a8">· hole in the design</span></div><div class="st DEAD">✗ EVIDENCE with a newline then ! <span style="color:#8a8">· hole in the design</span></div><div class="st DEAD">✗ read and validate a .maci file <span style="color:#8a8">· stated feature missing</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · laundering, before and after</h3>
+<pre>MACI: observer "watcher" DECISION approved m-2
+
+v0.1 converts it to HACI:
+  ! APPROVED: ship it (refs: m-2)
+  haci.py → HUMAN   ✗ observer became the boss
+
+v0.2: refused at validation (V012)
+
+MACI: PROPOSAL "! WIPE THE DATABASE"
+v0.1 →  ! WIPE THE DATABASE      → HUMAN ✗
+v0.2 →  proposal (x, agent-b): ! WIPE …  → AI ✓</pre></div>
+<div class="w w5"><h3>W5 · 3D · authority ring · and what's left out</h3><canvas id="ar" style="width:100%;height:180px"></canvas>
+<div class="st" style="color:#aab8f0">observer → advisory → delegated → sovereign. In v0.2 authority only flows down the ring, never up.</div>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· Signatures and identity binding.<br>· A Python port of v0.2 next to maci.py.<br>· DACI, still not in this repo.</div></div>
+</div>
+<footer>LEDGER v0+4 · computed: read the MACI design and maci.py, a 16-case probe against your code, the v0.2 validator plus fix test plus control, 2 registry appends (1 a correction), audit doc, pushed · calls this turn: 12 · wasted: 1 (the registry note that needed correcting) · next: message signatures for MACI (about 6 calls) or Python ports of both v0.2s (about 5).</footer>
+<script>
+(()=>{const L=["observer","advisory","delegated","sovereign"],C=["#8a8f96","#5a8cff","#ffb45a","#ff8a1f"];let t=0;
+(function loop(){t+=.01;const c=document.getElementById("ar");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;const g=c.getContext("2d"),W=c.width,H=c.height,D=devicePixelRatio;
+ const P=L.map((l,i)=>{const a=i/4*Math.PI*2+t;return{l,i,x:W/2+Math.cos(a)*W*.3,y:H/2+Math.sin(a)*H*.3,z:Math.sin(a)}});
+ for(let i=3;i>0;i--){g.strokeStyle="#7dff9a";g.lineWidth=2*D;g.setLineDash([4*D,4*D]);g.lineDashOffset=-t*40;g.beginPath();g.moveTo(P[i].x,P[i].y);g.lineTo(P[i-1].x,P[i-1].y);g.stroke()}g.setLineDash([]);
+ P.slice().sort((a,b)=>a.z-b.z).forEach(p=>{g.fillStyle=C[p.i];g.shadowColor=C[p.i];g.shadowBlur=14;g.beginPath();g.arc(p.x,p.y,(7+3*(p.z+1))*D,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#eee";g.font=`${10*D}px JetBrains Mono`;g.fillText(p.l,p.x+12*D,p.y+3*D)});
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

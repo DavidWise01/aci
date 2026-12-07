@@ -1,9 +1,9 @@
 {
   "name": "aci-standard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "ACI namespace standard: registry, conformance checker, HACI port and probes",
   "scripts": {
-    "test": "node tests/run.js && node tests/mutate.js && node tests/haci_diff.js ../haci/haci.py .. && node tests/haci_vs_markdown.js && node tests/haci2_probe.js .. && node tests/conformance/run.js && node tests/schema.js",
+    "test": "node tests/run.js && node tests/mutate.js && node tests/haci_diff.js ../haci/haci.py .. && node tests/haci_vs_markdown.js && node tests/haci2_probe.js .. && node tests/conformance/run.js && node tests/schema.js && python3 -I tests/maci/probe.py .. tests/maci/probe.json; node tests/maci/fixed.js",
     "check": "node tools/aci_check.js"
   },
   "devDependencies": {

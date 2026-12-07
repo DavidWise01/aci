@@ -1,0 +1,54 @@
+# MACI v0.1 Audit and v0.2 Proposal
+
+**Date:** 2026-12-07 · **Audited:** `../maci/maci-design.haci` (the design) and `../maci/maci.py` (the proof of concept), both run unchanged.
+**Probe:** `tests/maci/probe.py` (checks maci.py) · **Fix:** `tools/maci.js` (MACI v0.2, PROPOSED) · **Fix test:** `tests/maci/fixed.js`
+
+## Result
+
+| | maci.py (v0.1) | tools/maci.js (v0.2 proposed) |
+|---|---|---|
+| requirements enforced | **5 / 16** | **16 / 16** |
+| control: a legitimate approval and delegation are still accepted | n/a | yes |
+
+The 11 failures fall into two kinds. In the first, the design states a rule and the code doesn't enforce it. In the second, the design itself allows the problem.
+
+### Stated rules not enforced (implementation gaps)
+
+1. **Rule 3:** an approval must reference a PROPOSAL or QUESTION. maci.py accepts an approval that references only EVIDENCE.
+2. **Rule 6:** timestamps must be ISO 8601. maci.py never checks them, and accepts `"yesterday-ish"`.
+3. **`.maci` files:** maci.py has no loader, so a stored or received `.maci` file is never validated. Only messages built inside the same Python process are checked.
+
+### Holes in the design (authority)
+
+4. **COMMAND with no authority field defaults to sovereign.** Any agent gets the top authority by leaving the field out.
+5. **An observer can approve.** The design calls an observer "read-only", but DECISION has no authority check.
+6. **An advisory agent can DELEGATE.** It hands out authority it doesn't hold.
+7. **A delegated agent can grant sovereign.** That's escalation.
+8. **Two contradicting decisions on one proposal are both accepted.** The audit trail then holds an approval and a rejection, and neither supersedes the other.
+
+### Holes in the design (conversion to HACI)
+
+9. **An observer's DECISION becomes a `!` line in HACI.** That line is HUMAN, the top authority, after conversion. The design says decisions render as `! APPROVED`.
+10. **A PROPOSAL whose text starts with `!`** converts to a HACI human command.
+11. **EVIDENCE containing a newline then `!`** converts to evidence followed by a human command.
+
+Items 9–11 are **authority laundering**: converting to HACI produces more human authority than the MACI stream contained.
+
+## MACI v0.2: proposed rules (BCP 14 wording)
+
+V001–V008 are kept as in maci.py. Added:
+
+- **V009** An approving DECISION MUST reference at least one PROPOSAL or QUESTION.
+- **V010** `ts` MUST be an RFC 3339 timestamp (the internet profile of ISO 8601).
+- **V011** `authority` MUST be present. There are no defaults.
+- **V012** COMMAND, DECISION and DELEGATE MUST carry authority `delegated` or `sovereign`.
+- **V013** A DELEGATE MUST NOT grant (`meta.grant`) more authority than its sender holds.
+- **V014** A message that already has a decision MUST NOT receive a contradicting one, unless a `superseded` DECISION is sent first.
+- **V015** `content` of any non-CODE message MUST be a single line.
+- **V016** A `.maci` file MUST be a JSON array. A reader MUST validate every message in order. `load()` does this.
+- **Conversion:** only COMMAND, DECISION and DELEGATE (already gated by V012) may become `!` lines. Every other role is rendered with a lowercase prefix (`proposal (id, from): …`), so it cannot be read as a human command.
+
+## What v0.2 still does not fix
+
+- **Authority is still self-asserted.** v0.2 checks that the claims are consistent, not that they are true: an agent can still write `"authority":"sovereign"`. Making the claim true needs each message signed and bound to an identity, for example Ed25519 signatures carried in a JWS or COSE envelope. That is also MACI's missing external anchoring (Core principle 5), and the next design step.
+- **No canonical serialization.** Two encoders can produce different bytes for the same message. Adopting JSON Canonicalization Scheme (RFC 8785) would close this, and it is needed before signatures can work.

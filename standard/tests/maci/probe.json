@@ -1,0 +1,178 @@
+[
+ {
+  "group": "A design rules",
+  "name": "DECISION with no refs",
+  "design": "rule 1",
+  "expect": "reject",
+  "got": "reject",
+  "ok": true,
+  "detail": [
+   "V005: DECISION message must reference at least one prior message"
+  ],
+  "kind": "stated rule not enforced"
+ },
+ {
+  "group": "A design rules",
+  "name": "ref to a missing message",
+  "design": "rule 2",
+  "expect": "reject",
+  "got": "reject",
+  "ok": true,
+  "detail": [
+   "V007: ref 'm-999' does not match any existing message ID"
+  ],
+  "kind": "stated rule not enforced"
+ },
+ {
+  "group": "A design rules",
+  "name": "approval that references only EVIDENCE",
+  "design": "rule 3: must reference a PROPOSAL or QUESTION",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [],
+  "kind": "stated rule not enforced"
+ },
+ {
+  "group": "A design rules",
+  "name": "DELEGATE with empty scope",
+  "design": "rule 4",
+  "expect": "reject",
+  "got": "reject",
+  "ok": true,
+  "detail": [
+   "V008: DELEGATE message must specify scope in content"
+  ],
+  "kind": "stated rule not enforced"
+ },
+ {
+  "group": "A design rules",
+  "name": "duplicate message id",
+  "design": "rule 5",
+  "expect": "reject",
+  "got": "reject",
+  "ok": true,
+  "detail": [
+   "V001: duplicate message ID 'm-2'"
+  ],
+  "kind": "stated rule not enforced"
+ },
+ {
+  "group": "A design rules",
+  "name": "timestamp that is not ISO 8601",
+  "design": "rule 6",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [],
+  "kind": "stated rule not enforced"
+ },
+ {
+  "group": "A design rules",
+  "name": "self-reference (a cycle)",
+  "design": "acyclic refs",
+  "expect": "reject",
+  "got": "reject",
+  "ok": true,
+  "detail": [
+   "V007: ref 'x' does not match any existing message ID"
+  ],
+  "kind": "stated rule not enforced"
+ },
+ {
+  "group": "B authority",
+  "name": "agent sends COMMAND with no authority field",
+  "design": "principle 2: authority explicit, not inferred",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [],
+  "kind": "hole in the design"
+ },
+ {
+  "group": "B authority",
+  "name": "observer approves a proposal",
+  "design": "an observer is a read-only participant",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [],
+  "kind": "hole in the design"
+ },
+ {
+  "group": "B authority",
+  "name": "advisory agent delegates authority it does not hold",
+  "design": "DELEGATE transfers the sender's authority",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [],
+  "kind": "hole in the design"
+ },
+ {
+  "group": "B authority",
+  "name": "delegated agent grants sovereign authority (escalation)",
+  "design": "DELEGATE transfers the sender's authority",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [],
+  "kind": "hole in the design"
+ },
+ {
+  "group": "B authority",
+  "name": "second, contradicting decision on the same proposal",
+  "design": "one decision per proposal (implied by audit)",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [],
+  "kind": "hole in the design"
+ },
+ {
+  "group": "C conversion",
+  "name": "observer's DECISION becomes a ! line",
+  "design": "converted HACI must not hold more human authority than the MACI stream had",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [
+   "authority laundered: 2 HUMAN lines in HACI from 1 sovereign messages"
+  ],
+  "kind": "hole in the design"
+ },
+ {
+  "group": "C conversion",
+  "name": "PROPOSAL text that starts with !",
+  "design": "converted HACI must not hold more human authority than the MACI stream had",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [
+   "authority laundered: 2 HUMAN lines in HACI from 1 sovereign messages"
+  ],
+  "kind": "hole in the design"
+ },
+ {
+  "group": "C conversion",
+  "name": "EVIDENCE with a newline then !",
+  "design": "converted HACI must not hold more human authority than the MACI stream had",
+  "expect": "reject",
+  "got": "accept",
+  "ok": false,
+  "detail": [
+   "authority laundered: 2 HUMAN lines in HACI from 1 sovereign messages"
+  ],
+  "kind": "hole in the design"
+ },
+ {
+  "group": "D files",
+  "name": "read and validate a .maci file",
+  "design": "a .maci file is a JSON array of messages",
+  "expect": "supported",
+  "got": "no loader in maci.py",
+  "ok": false,
+  "detail": [],
+  "kind": "stated feature missing"
+ }
+]
