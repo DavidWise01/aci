@@ -72,5 +72,10 @@ TRACK 24 key lifecycle (MACI v0.5 PROPOSED) ~~> in-stream signed KEYRING add / r
            ~~> compromise: revoke with compromisedAfter ~~> the thief's message VOID, the approval built on it TAINTED, the honest approval clean
            ~~> AMBER: revocation is per conversation (R13)
 
+v1.6 · 2026-12-07 (appended)
+TRACK 25 shared key log (MACI v0.6 PROPOSED) ~~> hash-chained, signed, replayed before any check ~~> LIT: 12/12
+           ~~> one revocation reaches every conversation; fail-closed against claimed old heads; 4 log attacks rejected
+           ~~> AMBER, measured: cross-conversation compromise voiding trusts the claimed head; backdating escapes (R7)
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

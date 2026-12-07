@@ -94,3 +94,20 @@ Keys change through signed **KEYRING** messages written into the conversation it
 - Compromise: the thief's proposal is VOID, and the human's approval of it is TAINTED. The honest approval stays clean.
 
 **Still open:** revocation is per conversation. A key revoked in one conversation still verifies in another until a shared, append-only keyring log is published, anchored the way `registry/HEAD` is (R13).
+
+---
+
+## MACI v0.6: one shared key log (PROPOSED, 2026-12-07; closes R13)
+
+- **The log.** There is one append-only key log for every conversation. Entry 0 is the genesis key set. Each later entry is a signed KEYRING operation, linked to the entry before it by the SHA-256 `prev` field, the same way the registry is. The log's HEAD MUST be published outside the repository, as R10 requires.
+- **Replay.** A verifier replays the whole log before it checks any message. Each entry is held to V017 (the signature verifies), V026 (only a sovereign key may change keys), V027 (a revoked key signs nothing), V028 (the operation is well formed) and V030 (the last sovereign key stays). An edited or forged entry stops the replay.
+- **V032.** Each message MUST carry `keylog`, the log HEAD its signer saw, and that HEAD MUST be a real head of the log.
+- **V033 (fail closed).** A key revoked anywhere in the log is refused for every new message in every conversation, whatever HEAD the message claims.
+
+**Tests** (`tests/sig/keylog.js`): 12 of 12 behave as expected.
+- After one revocation in the log, both conversations refuse the revoked key. That includes a conversation that never saw a KEYRING message.
+- Claiming the old HEAD does not help, and a made-up HEAD is refused.
+- A rotation in the log works in every conversation.
+- Four attacks on the log itself are rejected: a forged entry, an edited entry, a revoked agent writing an entry, and a lock-out.
+
+**Still open (measured):** voiding messages after a compromise, across conversations, relies on the HEAD that a message *claims*. A message that claims a HEAD from after the compromise is voided. A thief who claims the HEAD from before the compromise is not. Only trusted time (R7) closes this.

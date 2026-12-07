@@ -257,4 +257,55 @@ clean    m-1 m-2 m-5</pre></div>
  P.forEach((p,i)=>{g.fillStyle=N[i][1];g.shadowColor=N[i][1];g.shadowBlur=N[i][2]==="VOID"?0:14;g.beginPath();g.arc(p.x,p.y,(6+3*(p.z+1))*D,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#eee";g.font=`${10*D}px JetBrains Mono`;g.fillText(N[i][0]+" "+N[i][2],p.x+10*D,p.y+3*D)});
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+3 · 2026-12-07 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #b54dff;margin-top:20px"><div class="tag">v0+3 · 2026-12-07 · standard v1.6 · MACI v0.6 shared key log</div>
+<h1 style="font-size:36px">Cancel a key once.<br><i>Every conversation hears about it.</i></h1>
+<div class="orn">[ornament: the headline and the ring of conversations. The results are from tests/sig/keylog.js, with fresh real Ed25519 keys each run.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 4</h2>
+<p>Last time, cancelling a key only worked in the <b>one chat</b> where you wrote it down. Now there's <b>one shared notebook of keys</b> that every chat reads before it trusts anybody. You write "this key is cancelled" in the notebook <b>once</b>, and every chat refuses that key, even a chat that never heard about it.</p>
+<p>Each page of the notebook is signed by the boss and carries the fingerprint of the page before it. We tried a <b>fake page</b>, an <b>edited old page</b>, a <b>cancelled helper writing a page</b>, and <b>cancelling the very last boss key</b>. All four were caught.</p>
+<p>One honest gap is left. If a key was stolen, we'd like to cancel everything the thief signed <b>after</b> the theft. But a sneaky thief can pretend a note was signed <b>before</b>, and only a trusted clock can prove otherwise. We measured that gap, and the trusted clock (R7) is now the top item on the list.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v1.6)</h3>
+<div class="st LIT">LIT · 12/12: one log revocation refused in conversation A and in conversation B (which never saw a KEYRING message)</div>
+<div class="st LIT">LIT · fail-closed: claiming the old head doesn't help; a made-up head is refused</div>
+<div class="st LIT">LIT · log attacks rejected: forged entry, edited entry, revoked writer, lock-out</div>
+<div class="st AMBER">AMBER · measured: cross-conversation compromise voiding misses a thief who claims an old head. R7 closes it.</div></div>
+<div class="w w2"><h3>W2 · Contributions · v0.6 rules</h3>
+<pre>
+log   entry 0 genesis keys
+      entry n = signed KEYRING op
+              + prev = SHA-256(entry n-1)
+      HEAD published (R10)
+replay before trusting any message:
+      V017 sig · V026 sovereign only
+      V027 revoked signs nothing
+      V028 well-formed · V030 no lock-out
+V032  message.keylog = a real head
+V033  revoked anywhere → refused
+      everywhere, any claimed head
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list, refreshed</h3><div style="flex:1;overflow:auto;max-height:360px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation DONE in v0.5 (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps (RFC 3161, or anchoring to a public transparency log) — now the top open item <span style="color:#a99">· ~5</span></div><div class="st"><b>R8</b> Python ports of HACI v0.2 and MACI v0.2–v0.4 next to haci.py and maci.py <span style="color:#a99">· ~5</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` and the keyring anchor outside the repo (a git tag or the next filing) <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> Shared keyring log DONE in v0.6 (12/12) <span style="color:#a99">· —</span></div><div class="st"><b>R14</b> Fold the earlier test suites into one conformance corpus file per member (MACI next, after HACI) <span style="color:#a99">· ~4</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · the backdating gap</h3>
+<pre>log: 0 genesis · 1 revoke k-beta (compromised after 0)
+
+message a9  k-beta  claims head after entry 1 → VOID ✓
+message a8  k-beta  claims head 0 (before)    → kept ✗
+
+a8 could be honest (signed before the theft)
+or a thief lying about when it signed.
+The log can't tell which. A trusted clock can (R7).</pre></div>
+<div class="w w5"><h3>W5 · 3D · one log, many conversations · and what's left out</h3><canvas id="kl" style="width:100%;height:190px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· Trusted time (R7).<br>· Where the log HEAD is published (R10).<br>· Python ports (R8).</div></div>
+</div>
+<footer>LEDGER v0+3 · computed: keylog.js (genesis, append, replay), LogConversation with V032/V033, 12 checks plus 1 measured open gap, spec section, RECOMMENDATIONS (R13 done, R7 promoted), pushed · calls this turn: 4 · wasted: 0 · next: R7 trusted time (about 5 calls).</footer>
+<script>
+(()=>{let t=0;(function loop(){t+=.01;const c=document.getElementById("kl");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;const g=c.getContext("2d"),W=c.width,H=c.height,D=devicePixelRatio;
+ g.fillStyle="#b54dff";g.shadowColor="#b54dff";g.shadowBlur=20;g.beginPath();g.arc(W/2,H/2,12*D,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#eee";g.font=`${10*D}px JetBrains Mono`;g.fillText("key log",W/2-20*D,H/2+26*D);
+ ["conv-A","conv-B","conv-C","conv-D","conv-E"].forEach((n,i)=>{const a=i/5*Math.PI*2+t*.5,x=W/2+Math.cos(a)*W*.35,y=H/2+Math.sin(a)*H*.33;const pulse=(t*2+i*.2)%1;
+  g.strokeStyle=`rgba(181,77,255,${.25+.5*(1-pulse)})`;g.lineWidth=2*D;g.beginPath();g.moveTo(W/2,H/2);g.lineTo(x,y);g.stroke();
+  g.fillStyle="#3d8bff";g.beginPath();g.arc(W/2+(x-W/2)*pulse,H/2+(y-H/2)*pulse,3*D,0,7);g.fill();g.fillStyle="#7dff9a";g.beginPath();g.arc(x,y,6*D,0,7);g.fill();g.fillStyle="#ddd";g.fillText(n,x+9*D,y+3*D)});
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

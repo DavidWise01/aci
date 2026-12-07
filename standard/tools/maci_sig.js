@@ -52,3 +52,11 @@ class SignedConversation extends Conversation{
 SignedConversation.prototype.tainted=function(){const t=new Set();for(const m of this.messages){if(this.void.has(m.id))continue;const st=[...(m.refs||[])],seen=new Set();while(st.length){const r=st.pop();if(seen.has(r))continue;seen.add(r);if(this.void.has(r)){t.add(m.id);break}const x=this.index.get(r);if(x)st.push(...(x.refs||[]))}}return t};
 const keyringAnchor=kr=>crypto.createHash("sha256").update(jcs(kr)).digest("hex");
 module.exports={sign,verify,SignedConversation,keyringAnchor};
+// v0.6: a conversation verified against the shared key log. Messages carry `keylog`: the log HEAD the signer saw.
+//   V032 `keylog` must be a real head of the log.   V033 fail-closed: a key revoked anywhere in the log is refused for every new message,
+//   whatever head the message claims.   Retroactive voiding across conversations uses compromisedAfterSeq and the CLAIMED head (see KNOWN OPEN).
+class LogConversation extends SignedConversation{constructor(state,convId){super({keys:state.keys},convId);this.state=state;for(const[k,v]of state.revoked)this.revoked.set(k,"key log seq "+v.seq)}
+ validate(m){const e=super.validate(m);const hi=this.state.heads.indexOf(m.keylog);if(hi<0)e.push("V032 keylog is not a head of the shared key log");return e}}
+function voidByLog(state,msgs){const out=[];for(const m of msgs){let kid;try{kid=JSON.parse(Buffer.from(m.sig.split(".")[0],"base64url")).kid}catch{continue}const r=state.revoked.get(kid);
+ if(r&&r.compromisedAfterSeq!==undefined&&state.heads.indexOf(m.keylog)>r.compromisedAfterSeq)out.push(m.id)}return out}
+module.exports.LogConversation=LogConversation;module.exports.voidByLog=voidByLog;

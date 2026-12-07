@@ -10,11 +10,11 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R4 | 2026-12-07 | Pick one expansion of HACI (F6) | decision (author) | the namespace PDF and the HACI spec disagree | — |
 | R5 | 2026-12-07 | Rename MACI and DACI while they are still drafts, or keep the disclosed collisions | decision (author) | Minimal Anti-Collusion Infrastructure; Driver/Approver/Contributors/Informed | — |
 | R6 | 2026-12-07 | ~~Key rotation and revocation~~ **DONE in v0.5** (14/14) | upgrade | — | — |
-| R7 | 2026-12-07 | Trusted timestamps (RFC 3161, or anchoring to a public log) | upgrade | `ts` is the sender's claim | ~5 |
+| R7 | 2026-12-07 | **Trusted timestamps** (RFC 3161, or anchoring to a public transparency log) — now the top open item | upgrade | `ts` is the sender's claim; it is the only thing left between a thief and backdating after a compromise (measured in tests/sig/keylog.js) | ~5 |
 | R8 | 2026-12-07 | Python ports of HACI v0.2 and MACI v0.2–v0.4 next to haci.py and maci.py | upgrade | the reference toolchain is Python | ~5 |
 | R9 | 2026-12-07 | Real hand-drawn monoline samples from your device | test | glyph accuracy so far uses simulated distortion | ~2 |
 | R10 | 2026-12-07 | Publish `registry/HEAD` and the keyring anchor outside the repo (a git tag or the next filing) | fix | R5 only protects the newest entry if the HEAD is published somewhere else | ~1 |
 | R11 | 2026-12-07 | Port the checkers to I-13 | upgrade | the standing rule is that I-13 gets the first attempt | needs the I-13 runner |
-| R13 | 2026-12-07 | One shared, append-only keyring log across conversations, anchored like registry/HEAD | upgrade | a revocation in one conversation does not reach the others | ~4 |
+| R13 | 2026-12-07 | ~~Shared keyring log~~ **DONE in v0.6** (12/12) | upgrade | — | — |
 | R14 | 2026-12-07 | Fold the earlier test suites into one conformance corpus file per member (MACI next, after HACI) | upgrade | any implementation could then be graded by one file | ~4 |
 | R12 | 2026-12-07 | Register `variant=HACI` with IANA (RFC 7764) | action (author) | modern media-type alignment | a form |
