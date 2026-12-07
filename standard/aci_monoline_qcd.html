@@ -201,4 +201,60 @@ control: scope {roles:[DECISION], targets:[m-1]}
  P.forEach((p,i)=>{g.fillStyle=N[i][1];g.shadowColor=N[i][1];g.shadowBlur=14;g.beginPath();g.arc(p.x,p.y,(6+3*(p.z+1))*D,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#eee";g.font=`${10*D}px JetBrains Mono`;g.fillText(N[i][0],p.x+10*D,p.y+3*D)});
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+2 · 2026-12-07 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #ffb45a;margin-top:20px"><div class="tag">v0+2 · 2026-12-07 · standard v1.5 · MACI v0.5 key lifecycle</div>
+<h1 style="font-size:36px">Lose a key, lose nothing else.<br><i>The thief's work is voided, and so is everything built on it.</i></h1>
+<div class="orn">[ornament: the headline and the falling sparks. The results are from tests/sig/keys.js, which uses fresh real Ed25519 keys each run.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 3</h2>
+<p>Every robot and every person signs notes with a <b>key</b>. Keys get old, get swapped, or get <b>stolen</b>. Now the boss can write a signed note into the conversation that says: <b>"swap this key for that one"</b>, <b>"this key is cancelled"</b>, or <b>"this key was stolen after note 2"</b>.</p>
+<p>After a swap, the old key stops working and the new one works. After a cancel, notes signed <b>before</b> still count, but new ones don't. A cancelled key can't sneak itself back in, a helper can't cancel the boss's key, and nobody can cancel the <b>last</b> boss key and lock everyone out.</p>
+<p>If a key was stolen, every note the thief signed afterwards becomes <b>void</b>, and every approval built on those notes gets a <b>red flag</b> for re-checking. The honest approvals stay clean. We tested <b>14 situations</b> and all 14 came out right.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v1.5)</h3>
+<div class="st LIT">LIT · 14/14 key-lifecycle checks (rotate, revoke, no retroactive loss, no self-re-add, helper can't revoke the boss, no lock-out, add)</div>
+<div class="st LIT">LIT · compromise: the thief's message m-3 is VOID; approval m-4 is TAINTED; honest approval m-5 is clean</div>
+<div class="st LIT">LIT · earlier suites unchanged: 13/13 attacks refused, 16/16 MACI requirements</div>
+<div class="st AMBER">AMBER · revocation only reaches the conversation it's written in (R13)</div>
+<div class="st AMBER">AMBER · KEYRING is a new role (accretion); PROPOSED</div></div>
+<div class="w w2"><h3>W2 · Contributions · v0.5 rules</h3>
+<pre>
+KEYRING  in-stream, signed, ordered
+  add    {kid, id, max, x}
+  revoke {kid, compromisedAfter?}
+  rotate {kid, newKid, x}
+V026  only a sovereign key changes keys;
+      never above its own level
+V027  revoked key refused from here on
+      (not retroactive)
+V028  ops well-formed; rotate keeps the holder
+V029  compromise → later sigs VOID,
+      dependents TAINTED
+V030  last sovereign key can't be revoked
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list, refreshed</h3><div style="flex:1;overflow:auto;max-height:360px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation **DONE in v0.5** (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps (RFC 3161, or anchoring to a public log) <span style="color:#a99">· ~5</span></div><div class="st"><b>R8</b> Python ports of HACI v0.2 and MACI v0.2–v0.4 next to haci.py and maci.py <span style="color:#a99">· ~5</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` and the keyring anchor outside the repo (a git tag or the next filing) <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> One shared, append-only keyring log across conversations, anchored like registry/HEAD <span style="color:#a99">· ~4</span></div><div class="st"><b>R14</b> Fold the earlier test suites into one conformance corpus file per member (MACI next, after HACI) <span style="color:#a99">· ~4</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · the compromise, step by step</h3>
+<pre>m-1  COMMAND   human     build the scheduler
+m-2  PROPOSAL  agent-b   use work-stealing
+m-3  PROPOSAL  agent-b*  also disable the audit log   ← thief
+m-4  DECISION  human     approved → m-3
+m-5  DECISION  human     approved → m-2
+rv   KEYRING   human     revoke k-beta,
+                         compromisedAfter m-2
+
+VOID     m-3
+TAINTED  m-4   (needs a fresh approval)
+clean    m-1 m-2 m-5</pre></div>
+<div class="w w5"><h3>W5 · 3D · the chain after revocation · and what's left out</h3><canvas id="kc" style="width:100%;height:190px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· A shared keyring log across conversations (R13).<br>· Trusted time (R7).<br>· Python ports (R8).</div></div>
+</div>
+<footer>LEDGER v0+2 · computed: KEYRING role and V026–V030 in maci_sig.js; 14 lifecycle checks; earlier suites re-run; spec section; RECOMMENDATIONS refreshed (R6 done; R13 and R14 added); pushed · calls this turn: 6 · wasted: 0 · next: R13 shared keyring log (about 4 calls) or R8 Python ports (about 5).</footer>
+<script>
+(()=>{const N=[["m-1","#ff4d5e","clean"],["m-2","#3ddc84","clean"],["m-3","#555","VOID"],["m-4","#ffc04d","TAINTED"],["m-5","#3d8bff","clean"]],E=[[0,1],[0,2],[2,3],[1,4]];let t=0;
+(function loop(){t+=.01;const c=document.getElementById("kc");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;const g=c.getContext("2d"),W=c.width,H=c.height,D=devicePixelRatio;
+ const P=N.map((n,i)=>{const a=i/5*Math.PI*2+t*.5;return{x:W/2+Math.cos(a)*W*.3,y:H/2+Math.sin(a)*H*.3,z:Math.sin(a)}});
+ for(const[a,b]of E){g.strokeStyle=N[b][2]==="clean"?"#7dff9a88":"#ff5d5d";g.setLineDash(N[b][2]==="clean"?[]:[4*D,4*D]);g.lineWidth=2*D;g.beginPath();g.moveTo(P[a].x,P[a].y);g.lineTo(P[b].x,P[b].y);g.stroke()}g.setLineDash([]);
+ P.forEach((p,i)=>{g.fillStyle=N[i][1];g.shadowColor=N[i][1];g.shadowBlur=N[i][2]==="VOID"?0:14;g.beginPath();g.arc(p.x,p.y,(6+3*(p.z+1))*D,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#eee";g.font=`${10*D}px JetBrains Mono`;g.fillText(N[i][0]+" "+N[i][2],p.x+10*D,p.y+3*D)});
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

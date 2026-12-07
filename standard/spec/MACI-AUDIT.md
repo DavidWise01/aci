@@ -73,3 +73,24 @@ This closes "authority is self-asserted" and the missing external anchoring (Cor
 - **Delegation scope is free text.** A grant scoped "run benchmarks only" was used to approve "drop the users table", and it was accepted. Scope needs a machine-readable form, for example a list of allowed roles and target ids, checked at decision time.
 - **No key rotation or revocation.** Changing keys today means publishing a new keyring anchor.
 - **Timestamps are the sender's claim.** Nothing proves when a message was signed.
+
+---
+
+## MACI v0.5: key lifecycle (PROPOSED, 2026-12-07)
+
+Keys change through signed **KEYRING** messages written into the conversation itself. The order of the stream decides when a change takes effect, not a claimed time, so a stolen key cannot backdate its way around a revocation. KEYRING is a new role, added by accretion.
+
+- **V026** A KEYRING message MUST be signed by a key whose holder has sovereign authority. A new key MUST NOT be given more authority than its signer holds.
+- **V027** A signature from a revoked key MUST be refused from the revocation onward. Revocation is not retroactive: messages accepted before it stand.
+- **V028** The operations are `add {kid, id, max, x}`, `revoke {kid}` and `rotate {kid, newKid, x}`. A rotation keeps the holder and its authority level.
+- **V029** On compromise, `revoke {kid, compromisedAfter: <message id>}` marks that key's signatures after the named message as VOID. Every message whose reference chain reaches a VOID message is TAINTED and needs a fresh approval.
+- **V030** The last sovereign key MUST NOT be revoked, which prevents locking every authorised person out.
+
+**Tests** (`tests/sig/keys.js`): 14 of 14 checks behave as expected.
+- Rotation: the new key works and the old key is refused.
+- Revocation: messages signed before it stand, and the revoked key cannot re-add itself.
+- An advisory agent cannot revoke the human's key, and the last sovereign key cannot be revoked.
+- An added key works.
+- Compromise: the thief's proposal is VOID, and the human's approval of it is TAINTED. The honest approval stays clean.
+
+**Still open:** revocation is per conversation. A key revoked in one conversation still verifies in another until a shared, append-only keyring log is published, anchored the way `registry/HEAD` is (R13).

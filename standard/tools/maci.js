@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // MACI v0.2 (PROPOSED) reference validator. Keeps maci.py's V001–V008 and adds V009–V016 from the audit (spec/MACI-AUDIT.md).
-const ROLES=new Set(["COMMAND","PROPOSAL","EVIDENCE","QUESTION","CODE","DOCUMENT","DECISION","DELEGATE"]);
+const ROLES=new Set(["COMMAND","PROPOSAL","EVIDENCE","QUESTION","CODE","DOCUMENT","DECISION","DELEGATE","KEYRING"]);  // KEYRING added in v0.5 (accretion)
 const RANK={observer:0,advisory:1,delegated:2,sovereign:3};const STATUS=new Set(["pending","approved","rejected","executed","superseded"]);
 const RFC3339=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
 class Conversation{constructor(){this.messages=[];this.index=new Map();this.decided=new Map()}

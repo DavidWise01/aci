@@ -67,5 +67,10 @@ TRACK 21 gluons ~~> LIT: 3x3bar Casimir = 8 + 1; edge census lists colour pairs
 TRACK 22 antiquarks V025 ~~> LIT: an answered question pairs into a meson; an unanswered one is flagged; V023 alone misses it
 TRACK 23 RECOMMENDATIONS.md [nobody asked] ~~> living list R1-R12, refreshed every turn
 
+v1.5 · 2026-12-07 (appended)
+TRACK 24 key lifecycle (MACI v0.5 PROPOSED) ~~> in-stream signed KEYRING add / revoke / rotate ~~> LIT: 14/14
+           ~~> compromise: revoke with compromisedAfter ~~> the thief's message VOID, the approval built on it TAINTED, the honest approval clean
+           ~~> AMBER: revocation is per conversation (R13)
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.
