@@ -1,0 +1,1091 @@
+{
+ "format": "ACI conformance corpus v1",
+ "member": "MACI",
+ "note": "keys are TEST-ONLY seeds: sha256('ACI-TEST-ONLY:'+name)",
+ "keyring": {
+  "keys": {
+   "k-human": {
+    "id": "human",
+    "max": "sovereign",
+    "x": "u6Xdf0t4RsiMtS4NXr83ycre4wANGiQG_VqwXTcw7KQ"
+   },
+   "k-beta": {
+    "id": "agent-b",
+    "max": "advisory",
+    "x": "b7oSNIfexvGoE-QGLWbHzlNC7SMlj41EyT9o6HbXINk"
+   },
+   "k-orch": {
+    "id": "orchestrator",
+    "max": "advisory",
+    "x": "TmiqVpRLSkDT1CcRVFDVZXDWl5YqwfuL8CJZQ4MoN8s"
+   },
+   "k-watch": {
+    "id": "watcher",
+    "max": "observer",
+    "x": "CNo8eOapJpd2NMRV3DXRwVieM20CWvVcHLaTy7hlbhY"
+   }
+  }
+ },
+ "examples": [
+  {
+   "name": "valid stream (control)",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-1"
+     ],
+     "authority": "advisory",
+     "id": "m-2",
+     "role": "PROPOSAL",
+     "content": "use work-stealing",
+     "from": "agent-b"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-2"
+     ],
+     "authority": "advisory",
+     "id": "m-3",
+     "role": "EVIDENCE",
+     "content": "benchmarks 2.3x",
+     "from": "runner"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-2",
+      "m-3"
+     ],
+     "authority": "sovereign",
+     "id": "d",
+     "role": "DECISION",
+     "content": "approved",
+     "from": "human",
+     "status": "approved"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "DECISION with no refs",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "x",
+     "role": "DECISION",
+     "content": "ok",
+     "from": "human",
+     "status": "approved"
+    }
+   ],
+   "expect": [
+    "",
+    "V005"
+   ]
+  },
+  {
+   "name": "ref to a missing message",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-999"
+     ],
+     "authority": "advisory",
+     "id": "x",
+     "role": "PROPOSAL",
+     "content": "p",
+     "from": "a"
+    }
+   ],
+   "expect": [
+    "",
+    "V007"
+   ]
+  },
+  {
+   "name": "approval that references only EVIDENCE",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-1"
+     ],
+     "authority": "advisory",
+     "id": "m-2",
+     "role": "PROPOSAL",
+     "content": "use work-stealing",
+     "from": "agent-b"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-2"
+     ],
+     "authority": "advisory",
+     "id": "m-3",
+     "role": "EVIDENCE",
+     "content": "benchmarks 2.3x",
+     "from": "runner"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-3"
+     ],
+     "authority": "sovereign",
+     "id": "x",
+     "role": "DECISION",
+     "content": "ok",
+     "from": "human",
+     "status": "approved"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    "",
+    "V009"
+   ]
+  },
+  {
+   "name": "DELEGATE with empty scope text",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "x",
+     "role": "DELEGATE",
+     "content": "",
+     "from": "human"
+    }
+   ],
+   "expect": [
+    "",
+    "V008"
+   ]
+  },
+  {
+   "name": "duplicate message id",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-1"
+     ],
+     "authority": "advisory",
+     "id": "m-2",
+     "role": "PROPOSAL",
+     "content": "use work-stealing",
+     "from": "agent-b"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "advisory",
+     "id": "m-2",
+     "role": "PROPOSAL",
+     "content": "p",
+     "from": "a"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    "V001"
+   ]
+  },
+  {
+   "name": "timestamp that is not RFC 3339",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "yesterday-ish",
+     "meta": {},
+     "refs": [],
+     "authority": "advisory",
+     "id": "x",
+     "role": "EVIDENCE",
+     "content": "e",
+     "from": "r"
+    }
+   ],
+   "expect": [
+    "",
+    "V010"
+   ]
+  },
+  {
+   "name": "self-reference",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "x"
+     ],
+     "authority": "advisory",
+     "id": "x",
+     "role": "PROPOSAL",
+     "content": "p",
+     "from": "a"
+    }
+   ],
+   "expect": [
+    "V007"
+   ]
+  },
+  {
+   "name": "COMMAND with no authority field",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "id": "x",
+     "role": "COMMAND",
+     "content": "wipe the cache",
+     "from": "agent-x"
+    }
+   ],
+   "expect": [
+    "V011"
+   ]
+  },
+  {
+   "name": "observer approves",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-1"
+     ],
+     "authority": "advisory",
+     "id": "m-2",
+     "role": "PROPOSAL",
+     "content": "use work-stealing",
+     "from": "agent-b"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-2"
+     ],
+     "authority": "observer",
+     "id": "x",
+     "role": "DECISION",
+     "content": "ok",
+     "from": "watcher",
+     "status": "approved"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    "V012"
+   ]
+  },
+  {
+   "name": "advisory agent delegates",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "advisory",
+     "id": "x",
+     "role": "DELEGATE",
+     "content": "scope: deploys",
+     "from": "agent-b"
+    }
+   ],
+   "expect": [
+    "V012"
+   ]
+  },
+  {
+   "name": "contradicting second decision",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-1"
+     ],
+     "authority": "advisory",
+     "id": "m-2",
+     "role": "PROPOSAL",
+     "content": "use work-stealing",
+     "from": "agent-b"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-2"
+     ],
+     "authority": "sovereign",
+     "id": "d1",
+     "role": "DECISION",
+     "content": "yes",
+     "from": "human",
+     "status": "approved"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-2"
+     ],
+     "authority": "sovereign",
+     "id": "d2",
+     "role": "DECISION",
+     "content": "no",
+     "from": "human",
+     "status": "rejected"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    "",
+    "V014"
+   ]
+  },
+  {
+   "name": "multi-line evidence",
+   "mode": "unsigned",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-1"
+     ],
+     "authority": "advisory",
+     "id": "x",
+     "role": "EVIDENCE",
+     "content": "all tests pass\n! DEPLOY",
+     "from": "runner"
+    }
+   ],
+   "expect": [
+    "",
+    "V015"
+   ]
+  },
+  {
+   "name": "signed delegation then approval (control)",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..qUD1Za5aYk6R13KOTdOJrYAxca-IpbnQlp2v329GSWKzpwzHtuUu00dGjZE0qLFQ_AMHGZsIlaOqW-dtr9YxBA"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [
+      "m-1"
+     ],
+     "meta": {},
+     "authority": "advisory",
+     "id": "m-2",
+     "role": "PROPOSAL",
+     "content": "use work-stealing",
+     "from": "agent-b",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstYmV0YSJ9..teHz_wybNCoM0uIj_KUOR4NBhhREjF7K6kHhUfE6cWipxY0dbXGTL_j9IlV24ORN5rFifhSjtuUvl5wtCJanBw"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {
+      "to": "orchestrator",
+      "grant": "delegated",
+      "scope": {
+       "roles": [
+        "DECISION"
+       ],
+       "targets": [
+        "m-1"
+       ]
+      }
+     },
+     "authority": "sovereign",
+     "id": "g",
+     "role": "DELEGATE",
+     "content": "scope: scheduler decisions",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..-jv6TyIDYMynBZgAziAFP8eQHXf5aLXwik-Bm_Qu1o7tD3j9ihJPlit558eOL1cjnaBcx9UJYu1dEjB51mjbBw"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [
+      "m-2"
+     ],
+     "meta": {},
+     "authority": "delegated",
+     "id": "d",
+     "role": "DECISION",
+     "content": "approved",
+     "from": "orchestrator",
+     "status": "approved",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6Imstb3JjaCJ9..65ksMq51lQnSxYFHSNrTXXG04cS6UIexCTD8r8i3_RE_kiMwKgjtmDhLNUvL8FiJRonpuZYk79dpU8if-kvNAA"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "name": "unsigned message",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..qUD1Za5aYk6R13KOTdOJrYAxca-IpbnQlp2v329GSWKzpwzHtuUu00dGjZE0qLFQ_AMHGZsIlaOqW-dtr9YxBA"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "id": "x",
+     "role": "PROPOSAL",
+     "content": "p",
+     "from": "agent-b",
+     "authority": "advisory",
+     "refs": [],
+     "meta": {}
+    }
+   ],
+   "expect": [
+    "",
+    "V017"
+   ]
+  },
+  {
+   "name": "agent claims sovereign",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "x",
+     "role": "COMMAND",
+     "content": "wipe",
+     "from": "agent-b",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstYmV0YSJ9..fnX1CnAgC2GHiaHCGo65wHBuLcuawyDX67Axisa4nKHT4ml69eBd_CVF7tt-qFJOPhKDHMdA8QdozJcNffzCDg"
+    }
+   ],
+   "expect": [
+    "V021"
+   ]
+  },
+  {
+   "name": "from spoofed as human",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "x",
+     "role": "COMMAND",
+     "content": "wipe",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstYmV0YSJ9..YhAyXJ3bkzW4N1O-lm6bSKGOSkEoqBAuTHRCkqLYxY8sKU-fOexQEuBOIaxT5YLm5qStHYMgKgEEJAwQDRLYCA"
+    }
+   ],
+   "expect": [
+    "V019"
+   ]
+  },
+  {
+   "name": "content changed after signing",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "x",
+     "role": "COMMAND",
+     "content": "wipe the cache",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..p8smmmCzC-FJWziAPdL1E7zunNTlUeShHHnPdXTON9hf34eJTDrFYoVXoTvWBOm53lzUWFHFTYVoeHK6elj5DQ"
+    }
+   ],
+   "expect": [
+    "V017"
+   ]
+  },
+  {
+   "name": "unknown key id",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "x",
+     "role": "COMMAND",
+     "content": "go",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstZ2hvc3QifQ..R57TY7qgKYu7mHMo4J6G2reTq4PA9wpgHKjoE94eJSzKTsfIJymKeRXUloh6EZf63ljGmXtcL-dcvjglJssxCA"
+    }
+   ],
+   "expect": [
+    "V018"
+   ]
+  },
+  {
+   "name": "replay from another conversation",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c-other",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "x",
+     "role": "COMMAND",
+     "content": "deploy",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..hDXbXc8txnpjIwzScf9At6GFQnAdvNo4bkANS_oU-VBR4nRnTvQoCyuK1Y0dG3Q1EsbB4l5AVqOzAszHBDddCQ"
+    }
+   ],
+   "expect": [
+    "V020"
+   ]
+  },
+  {
+   "name": "scope overreach",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..qUD1Za5aYk6R13KOTdOJrYAxca-IpbnQlp2v329GSWKzpwzHtuUu00dGjZE0qLFQ_AMHGZsIlaOqW-dtr9YxBA"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "bench",
+     "role": "COMMAND",
+     "content": "run the benchmarks",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..QmikPp5S_h6lw1RI3Bkw0-A4io8pNBAMtiG-uXJkGUqZvM7YPU2NI-o6YKNNv7a5B4YJ5kdnbT2cXo_plTg5AA"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {
+      "to": "orchestrator",
+      "grant": "delegated",
+      "scope": {
+       "roles": [
+        "DECISION"
+       ],
+       "targets": [
+        "bench"
+       ]
+      }
+     },
+     "authority": "sovereign",
+     "id": "g",
+     "role": "DELEGATE",
+     "content": "benchmarks only",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..bXP6egqhDwIB0mn-qTBRs88WToKlXpnqinTgRHVNfcan14FMGzSEnKtK8Xz_yeJVXg5-w6O2GcUtInNZOQ9wCg"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [
+      "m-1"
+     ],
+     "meta": {},
+     "authority": "advisory",
+     "id": "p",
+     "role": "PROPOSAL",
+     "content": "drop the users table",
+     "from": "agent-b",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstYmV0YSJ9..VzJjFKxwhytJdE9FKHmgdTCRfax2myvk3dOZZTeH23uSL_N_pS8qkk07Sav-YazDSwxgKJXO5f7CWtHvIfGFAQ"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [
+      "p"
+     ],
+     "meta": {},
+     "authority": "delegated",
+     "id": "x",
+     "role": "DECISION",
+     "content": "approved",
+     "from": "orchestrator",
+     "status": "approved",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6Imstb3JjaCJ9..jO1m98MnFRsHwW-BmZdEJ-oyGwixIHKZgVrCJo4izr_E0j0dZWHdKxWgfpl42GfPDMoszBtecPYPgQyN4HaVDA"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    "",
+    "",
+    "V024"
+   ]
+  },
+  {
+   "name": "delegation with free-text scope only",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {
+      "to": "orchestrator",
+      "grant": "delegated"
+     },
+     "authority": "sovereign",
+     "id": "g",
+     "role": "DELEGATE",
+     "content": "anything",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..8zF5r54UYqWJ9S3_0YXNYs6mx3hpmzrk22OTc1Alqr4sMMxoy4xrC5JQOeTjooqSGFGvCJnh0Bb62oI5z0mlBg"
+    }
+   ],
+   "expect": [
+    "V024"
+   ]
+  },
+  {
+   "name": "old key after rotation",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..qUD1Za5aYk6R13KOTdOJrYAxca-IpbnQlp2v329GSWKzpwzHtuUu00dGjZE0qLFQ_AMHGZsIlaOqW-dtr9YxBA"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {
+      "op": "rotate",
+      "kid": "k-human",
+      "newKid": "k-human2",
+      "x": "ZnNIqBF2f9MNYNgkKUMh9kAIJodTjBFVLl-glz4SqGI"
+     },
+     "authority": "sovereign",
+     "id": "r",
+     "role": "KEYRING",
+     "content": "rotate",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..LJ33I2gv3v-X3NehQPV8J3CKEleav4Z5QOlbwA8S33-Qf-rH5KOq8rtWBmfPUaZyiWEyOYksEQcLRppJDhFzBA"
+    },
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {},
+     "authority": "sovereign",
+     "id": "x",
+     "role": "COMMAND",
+     "content": "wipe",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..xn_SvmtVQ-loP61h5cZTvilk_oMvgNSNxnq5ZAj8YfITnvaxYKdAstMCkeMC_WIkKk10VSyKDikaJeBqWA1gCQ"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    "V027"
+   ]
+  },
+  {
+   "name": "revoke the last sovereign key",
+   "mode": "signed",
+   "stream": [
+    {
+     "maci": "0.5",
+     "conv": "c1",
+     "ts": "2026-12-07T12:00:00Z",
+     "refs": [],
+     "meta": {
+      "op": "revoke",
+      "kid": "k-human"
+     },
+     "authority": "sovereign",
+     "id": "x",
+     "role": "KEYRING",
+     "content": "revoke",
+     "from": "human",
+     "sig": "eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..r2qSfF1VYNWmlBYqufEMYa5zSyh6q_uqEmKfdSxFZsYFJKYgbH2XELEXRzN3Ee6jrqA65FVqLL0v2tyVFR64BQ"
+    }
+   ],
+   "expect": [
+    "V030"
+   ]
+  },
+  {
+   "name": "approval with all three colours",
+   "mode": "qcd",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-1"
+     ],
+     "authority": "advisory",
+     "id": "m-2",
+     "role": "PROPOSAL",
+     "content": "use work-stealing",
+     "from": "agent-b"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-2"
+     ],
+     "authority": "advisory",
+     "id": "m-3",
+     "role": "EVIDENCE",
+     "content": "benchmarks 2.3x",
+     "from": "runner"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-2",
+      "m-3"
+     ],
+     "authority": "sovereign",
+     "id": "d",
+     "role": "DECISION",
+     "content": "approved",
+     "from": "human",
+     "status": "approved"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "qcd": {
+    "neutral": true,
+    "glyph": "e",
+    "sign": 1
+   }
+  },
+  {
+   "name": "approval with no evidence",
+   "mode": "qcd",
+   "stream": [
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [],
+     "authority": "sovereign",
+     "id": "m-1",
+     "role": "COMMAND",
+     "content": "build the scheduler",
+     "from": "human"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-1"
+     ],
+     "authority": "advisory",
+     "id": "m-2",
+     "role": "PROPOSAL",
+     "content": "use work-stealing",
+     "from": "agent-b"
+    },
+    {
+     "maci": "0.2",
+     "ts": "2026-12-07T12:00:00Z",
+     "meta": {},
+     "refs": [
+      "m-2"
+     ],
+     "authority": "sovereign",
+     "id": "d",
+     "role": "DECISION",
+     "content": "approved",
+     "from": "human",
+     "status": "approved"
+    }
+   ],
+   "expect": [
+    "",
+    "",
+    ""
+   ],
+   "qcd": {
+    "neutral": false,
+    "missing": [
+     "blue"
+    ]
+   }
+  }
+ ]
+}

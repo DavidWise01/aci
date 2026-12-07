@@ -98,5 +98,10 @@ TRACK 28 the three limits of a seal
            honesty note   ~~> commits were pushed through Claude's session with Co-Authored-By lines; the log proves co-authorship, not who wrote what
            ~~> one seal manifest was overwritten by the next seal ~~> each seal now has its own dated manifest [P]
 
+v2.0 · 2026-12-07 (appended)
+TRACK 29 MACI conformance corpus (R14) ~~> 26 hand-specified examples, fixed test-only keys ~~> LIT: reference 26/26
+           ~~> CONTROL original maci.py via a Python adapter ~~> 6/13 unsigned [C]: the corpus tells v0.1 from v0.2
+TRACK 28 (cont.) OpenTimestamps ~~> `ots upgrade` attempted: not complete yet (Bitcoin unconfirmed) ~~> R20 stays open
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

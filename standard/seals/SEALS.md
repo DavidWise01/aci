@@ -24,3 +24,4 @@ The commits on branch `standard-v0.4` were pushed through Claude's GitHub sessio
 | 2026-12-07 23:07:30 | registry HEAD (DigiCert) | `b6b64e8fa5fb7433de4a496f11daf44d6daa6f7364c6b0678be6784466b971e4` |
 | 2026-12-07 23:26:23–25 | the same manifest (Sectigo, GlobalSign, SSL.com, Entrust) | `d14abd7e…` |
 | Dec  7 23:28:31 2026 GMT (newest; 5 TSAs + OpenTimestamps pending) | `20261207T232831Z-manifest.json`: the files as pushed in this commit | `553af26c2191fbaab23c3fd26e291ed160595c2a3067b54cbf6be8191a460a85` |
+| Dec  7 23:33:34 2026 GMT (5 TSAs + OpenTimestamps pending) | `20261207T233334Z-manifest.json`: v2.0 as pushed | `b2197a591c074771af402fb6bac1046942fb3aeca8e5fdd2b6d730680ee93d28` |

@@ -133,3 +133,22 @@ Control: the token is a real granted RFC 3161 TimeStampResp, using SHA-256, that
 - **The TSA becomes a trust anchor.** If the TSA is compromised, it can issue false times.
 - **The compromise time T is the revoker's judgment.** Setting T too late keeps the thief's earliest messages.
 - **Precision is one second.** That is the accuracy the TSA declares.
+
+---
+
+## MACI conformance corpus (2026-12-07; closes R14)
+
+`tests/conformance/maci.json` holds 26 examples in the same corpus format as HACI's:
+- 13 unsigned cases (v0.2 rules);
+- 11 signed cases (v0.3–v0.5: signatures, replay, scope, rotation, lock-out);
+- 2 colour-confinement cases (V023).
+
+Every expected outcome was written by hand from the rules in this document, not copied from an implementation.
+
+**Fixed test keys.** Signed cases use test-only keys, each derived as `sha256("ACI-TEST-ONLY:" + name)`. Ed25519 signing is deterministic, so every signature in the corpus can be reproduced by any implementation.
+
+**Running it.** `node tests/conformance/run_maci.js [adapter]` runs the corpus. An adapter supplies `open(mode, keyring)`, which returns an object with `add(msg) -> [errors]`, and may supply `confinement()`. An implementation that does not support a mode skips those cases and says so.
+
+**Results.**
+- Reference implementation: 26/26.
+- Control (the original `maci.py`, through `tests/conformance/maci_py_adapter.js`): 6/13 on the unsigned cases, so the corpus does tell a v0.1 implementation from a v0.2 one.
