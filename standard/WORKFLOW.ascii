@@ -46,5 +46,12 @@ TRACK 13 MACI audit ~~> maci.py run unchanged against 16 requirements ~~> LIT: 5
            ~~> registry entry 7 note said "5 of 15" ~~> probe gained a 16th case ~~> corrected by appended entry 8 [P]
 TRACK 14 authority is self-asserted [nobody asked] ~~> AMBER: v0.2 checks consistency, not truth; needs signatures (JWS/COSE) + RFC 8785 canonical JSON
 
+v1.2 · 2026-12-07 (appended)
+TRACK 15 canonical JSON ~~> RFC 8785 (tools/jcs.js) ~~> LIT: RFC sample vector matches; 2000/2000 identical to the canonicalize package
+TRACK 16 signed MACI v0.3 PROPOSED ~~> detached JWS, EdDSA/Ed25519, keyring with max authority, signed delegations
+           ~~> LIT: 11/11 forgery/escalation/replay attacks refused; control (signed delegation + approval) accepted
+           ~~> AMBER, measured: delegation scope is free text, so "benchmarks only" approved "drop the users table"
+TRACK 14 (closed) authority self-asserted ~~> now checked against keys ~~> LIT
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

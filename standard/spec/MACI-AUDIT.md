@@ -52,3 +52,24 @@ V001–V008 are kept as in maci.py. Added:
 
 - **Authority is still self-asserted.** v0.2 checks that the claims are consistent, not that they are true: an agent can still write `"authority":"sovereign"`. Making the claim true needs each message signed and bound to an identity, for example Ed25519 signatures carried in a JWS or COSE envelope. That is also MACI's missing external anchoring (Core principle 5), and the next design step.
 - **No canonical serialization.** Two encoders can produce different bytes for the same message. Adopting JSON Canonicalization Scheme (RFC 8785) would close this, and it is needed before signatures can work.
+
+---
+
+## MACI v0.3: signed messages (PROPOSED, 2026-12-07)
+
+This closes "authority is self-asserted" and the missing external anchoring (Core principle 5) left open by v0.2.
+
+- **Canonical form.** Messages are signed over their RFC 8785 (JCS) canonical JSON. `tools/jcs.js` matches the RFC's sample vector, and gives output identical to the `canonicalize` reference package on 2,000 of 2,000 random objects.
+- **Signature (V017).** Each message MUST carry `sig`: a detached JWS (RFC 7515, Appendix F) using `alg: EdDSA` with Ed25519 (RFC 8037). The signature covers every field except `sig`.
+- **Keyring (V018).** A keyring maps each key id to a holder `id`, a public key (`x`, base64url) and the holder's maximum authority. The keyring is anchored the same way the registry is: its SHA-256 over the canonical form is published.
+- **V019** `from` MUST be the holder of the signing key.
+- **V020** Every message MUST carry `conv`, the conversation id, inside the signed body. A signed message replayed into another conversation is refused.
+- **V021** Claimed `authority` MUST NOT exceed the sender's effective authority: its keyring maximum, raised only by valid signed DELEGATE grants addressed to it.
+- **V022** A DELEGATE MUST name `meta.to` and `meta.grant`. V013 still applies: the grant MUST NOT exceed the delegator's effective authority.
+
+**Tests** (`tests/sig/attacks.js`): all 11 attacks are refused. They cover an unsigned message, a self-claimed sovereign, a spoofed `from`, content edited after signing, authority raised after signing, a foreign key, an unknown key id, a cross-conversation replay, an observer approving, self-delegation and re-delegation escalation. Control: a signed human-to-orchestrator delegation followed by an approval is accepted.
+
+**Still open, measured, not fixed:**
+- **Delegation scope is free text.** A grant scoped "run benchmarks only" was used to approve "drop the users table", and it was accepted. Scope needs a machine-readable form, for example a list of allowed roles and target ids, checked at decision time.
+- **No key rotation or revocation.** Changing keys today means publishing a new keyring anchor.
+- **Timestamps are the sender's claim.** Nothing proves when a message was signed.

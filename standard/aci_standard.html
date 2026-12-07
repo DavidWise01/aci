@@ -618,4 +618,57 @@ v0.2 →  proposal (x, agent-b): ! WIPE …  → AI ✓</pre></div>
  P.slice().sort((a,b)=>a.z-b.z).forEach(p=>{g.fillStyle=C[p.i];g.shadowColor=C[p.i];g.shadowBlur=14;g.beginPath();g.arc(p.x,p.y,(7+3*(p.z+1))*D,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#eee";g.font=`${10*D}px JetBrains Mono`;g.fillText(p.l,p.x+12*D,p.y+3*D)});
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+5 · 2026-12-07 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #3d8bff;margin-top:20px"><div class="tag">v0+5 · 2026-12-07 · standard v1.2 · MACI v0.3 signed</div>
+<h1 style="font-size:36px">Anyone can say they're the boss.<br><i style="color:#9fc2ff">Now they have to sign it.</i></h1>
+<div class="orn">[ornament: the headline and the turning keys. The results below come from tests/sig/attacks.js, which uses fresh real Ed25519 keys on every run.]</div></header>
+<section class="eli5" style="border-color:#3d8bff;background:linear-gradient(135deg,#0d1e3d,#060b16)"><h2 style="color:#cfe0ff">Explain it like I'm five, part 6</h2>
+<p>Before, a robot could write "I'm the boss" on its note and the checker had to believe it. Now every note gets a <b>signature</b> made with a secret key that only its writer has. The checker holds a <b>list of keys</b> that says whose key is whose and how much power each one has.</p>
+<p>We tried <b>11 tricks</b>: no signature, signing as someone else, changing a note after it was signed, copying a real boss note into a different chat, a helper handing itself power, and more. <b>All 11 were stopped</b>, and a real boss handing a job to a helper still worked.</p>
+<p>One trick still works, and we're saying so: the boss can write "you're in charge of <b>benchmarks only</b>", and the helper can still approve "<b>delete the users table</b>". The "only" is just words the checker can't read yet. That's the next fix.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v1.2)</h3>
+<div class="st LIT">LIT · RFC 8785 canonical JSON: the RFC sample matches; 2000/2000 identical to a reference package</div>
+<div class="st LIT">LIT · 11/11 attacks refused with real Ed25519 signatures</div>
+<div class="st LIT">LIT · control: a signed delegation, then an approval under it, is accepted</div>
+<div class="st AMBER">AMBER · measured: delegation scope isn't enforced ("benchmarks only" approved "drop the users table")</div>
+<div class="st AMBER">AMBER · no key rotation or revocation; timestamps are the sender's claim</div></div>
+<div class="w w2"><h3>W2 · Contributions · v0.3 rules</h3>
+<pre>
+canonical  RFC 8785 (JCS)
+sig        detached JWS, EdDSA/Ed25519
+           header..signature over
+           JCS(message without sig)
+V017 signed and verifies
+V018 key id is in the keyring
+V019 from = key holder
+V020 conv id signed in (stops replay)
+V021 claimed authority ≤ held authority
+     (keyring max, raised only by
+      signed DELEGATE grants)
+V022 DELEGATE names to + grant
+keyring anchored by SHA-256(JCS)
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the 11 attacks</h3><div class="st" style="line-height:1.7">
+✓ unsigned message · V017<br>✓ self-claimed sovereign · V021<br>✓ from: human, agent's key · V019<br>✓ content edited after signing · V017<br>✓ authority raised after signing · V017<br>✓ key not in keyring · V017<br>✓ unknown key id · V018<br>✓ replay into another conversation · V020<br>✓ observer approves · V012<br>✓ self-delegation · V013<br>✓ re-grant sovereign · V013<br><span class="AMBER">✗ scope "benchmarks only" overreach · open</span></div></div>
+<div class="w w4"><h3>W4 · 2D · one signed message</h3>
+<pre>{"maci":"0.3","conv":"conv-1","id":"d",
+ "role":"DECISION","from":"orchestrator",
+ "authority":"delegated","status":"approved",
+ "refs":["m-2"],"ts":"2026-12-07T12:00:00Z",
+ "sig":"eyJhbGciOiJFZERTQSIsImtpZCI6Imstb3JjaCJ9..&lt;64-byte Ed25519 signature&gt;"}
+
+header = {"alg":"EdDSA","kid":"k-orch"}
+signed = header + "." + JCS(message without sig)</pre></div>
+<div class="w w5"><h3>W5 · 3D · keys · and what's left out</h3><canvas id="keys3" style="width:100%;height:170px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· A machine-readable scope for delegations.<br>· Key rotation and revocation.<br>· Trusted timestamps.<br>· Python versions next to maci.py and haci.py.</div></div>
+</div>
+<footer>LEDGER v0+5 · computed: RFC 8785 canonicalizer (RFC vector + 2000-object check against a reference package), signed MACI v0.3, 11 attacks + control + 1 measured open hole, spec section, pushed · calls this turn: 9 · wasted: 1 (a quoting slip in the first canonical-JSON test) · next: machine-readable delegation scope, about 4 calls.</footer>
+<script>
+(()=>{const K=[["human","sovereign","#ff8a1f"],["orchestrator","advisory → delegated","#ffb45a"],["agent-b","advisory","#5a8cff"],["watcher","observer","#8a8f96"]];let t=0;
+(function loop(){t+=.01;const c=document.getElementById("keys3");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;const g=c.getContext("2d"),W=c.width,H=c.height,D=devicePixelRatio;
+ K.map((k,i)=>{const a=i/4*Math.PI*2+t;return{k,x:W/2+Math.cos(a)*W*.3,y:H/2+Math.sin(a)*H*.28,z:Math.sin(a)}}).sort((a,b)=>a.z-b.z).forEach(p=>{const s=(6+3*(p.z+1))*D;g.strokeStyle=p.k[2];g.shadowColor=p.k[2];g.shadowBlur=12;g.lineWidth=2*D;g.beginPath();g.arc(p.x,p.y,s,0,7);g.moveTo(p.x+s,p.y);g.lineTo(p.x+s*3,p.y);g.lineTo(p.x+s*3,p.y+s);g.stroke();g.shadowBlur=0;g.fillStyle="#dde";g.font=`${9*D}px JetBrains Mono`;g.fillText(p.k[0]+" · "+p.k[1],p.x-s,p.y+s*2.4)});
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>
