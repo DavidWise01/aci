@@ -77,5 +77,11 @@ TRACK 25 shared key log (MACI v0.6 PROPOSED) ~~> hash-chained, signed, replayed 
            ~~> one revocation reaches every conversation; fail-closed against claimed old heads; 4 log attacks rejected
            ~~> AMBER, measured: cross-conversation compromise voiding trusts the claimed head; backdating escapes (R7)
 
+v1.7 · 2026-12-07 (appended)
+TRACK 26 trusted time (MACI v0.7 PROPOSED) ~~> RFC 3161 tokens over the canonical body, pinned TSA ~~> LIT: 5/5 + control
+           ~~> closes the v0.6 backdating gap; copied tokens, an unpinned TSA and missing tokens are all VOID
+           ~~> first run: the control crashed (OpenSSL can't read /dev/stdin here) [C] ~~> fixed with a temp file
+           ~~> AMBER: local test TSA only (R15); the TSA is a new trust anchor; T is the revoker's judgment
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

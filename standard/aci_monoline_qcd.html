@@ -308,4 +308,54 @@ The log can't tell which. A trusted clock can (R7).</pre></div>
   g.fillStyle="#3d8bff";g.beginPath();g.arc(W/2+(x-W/2)*pulse,H/2+(y-H/2)*pulse,3*D,0,7);g.fill();g.fillStyle="#7dff9a";g.beginPath();g.arc(x,y,6*D,0,7);g.fill();g.fillStyle="#ddd";g.fillText(n,x+9*D,y+3*D)});
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+4 · 2026-12-07 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #ffcf7a;margin-top:20px"><div class="tag">v0+4 · 2026-12-07 · standard v1.7 · MACI v0.7 trusted time</div>
+<h1 style="font-size:36px">The thief can lie about when.<br><i>The clock can't.</i></h1>
+<div class="orn">[ornament: the headline and the ticking dial. The tokens are real RFC 3161 responses from a local OpenSSL time-stamp authority; the results are from tests/sig/timestamps.js.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 5</h2>
+<p>When a key gets stolen, we want to throw away everything the thief signed <b>after</b> the theft, and keep everything signed <b>before</b>. Last time, a sneaky thief could just <b>say</b> "I signed this a long time ago", and nobody could prove otherwise.</p>
+<p>Now every note can get a <b>stamp from a trusted clock</b>, like a post office stamping a letter with the date. The clock stamps the note's fingerprint and signs it, so the stamp can't be moved to a different note.</p>
+<p>We tried <b>4 tricks</b>: pretending to be early, moving an honest stamp onto a new note, using a stamp from a <b>fake post office</b>, and having <b>no stamp at all</b>. All 4 notes were thrown out. The honest note stamped before the theft was kept.</p>
+<p>The catch: our test post office runs on this machine. For real use, you pick a post office you trust (R15).</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v1.7)</h3>
+<div class="st LIT">LIT · 5/5: honest pre-compromise message kept; backdated, copied-token, unpinned-TSA and no-token messages VOID</div>
+<div class="st LIT">LIT · control: the token is a real granted RFC 3161 TimeStampResp (sha256) that OpenSSL prints</div>
+<div class="st LIT">LIT · earlier suites unchanged: 13/13 attacks, 14/14 lifecycle, 12/12 key log</div>
+<div class="st AMBER">AMBER · local test TSA only; pin an external one (R15)</div>
+<div class="st AMBER">AMBER · the TSA is a new trust anchor; T is the revoker's judgment; 1-second precision</div>
+<div class="st DEAD">first-run slip: the control tried to read /dev/stdin, which isn't readable here. Fixed with a temp file. [caught by the test run]</div></div>
+<div class="w w2"><h3>W2 · Contributions · v0.7 rules</h3>
+<pre>
+tst   RFC 3161 TimeStampResp (DER, base64)
+      over SHA-256(JCS(message − sig − tst))
+      TSA CA pinned in the key-log genesis
+V034  token optional while a key is healthy
+V035  key compromised at T:
+      signature counts only if a valid
+      pinned token says time &lt; T
+      no token / bad token / time ≥ T → VOID
+      dependents → TAINTED (V029)
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list, refreshed</h3><div style="flex:1;overflow:auto;max-height:360px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation DONE in v0.5 (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps DONE in v0.7 (5/5, RFC 3161 via a local test TSA) <span style="color:#a99">· —</span></div><div class="st"><b>R8</b> Python ports of HACI v0.2 and MACI v0.2–v0.4 next to haci.py and maci.py <span style="color:#a99">· ~5</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` and the keyring anchor outside the repo (a git tag or the next filing) <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> Shared keyring log DONE in v0.6 (12/12) <span style="color:#a99">· —</span></div><div class="st"><b>R14</b> Fold the earlier test suites into one conformance corpus file per member (MACI next, after HACI) <span style="color:#a99">· ~4</span></div><div class="st"><b>R15</b> Choose an external RFC 3161 TSA and pin its CA certificate in the key-log genesis <span style="color:#a99">· ~2</span></div><div class="st"><b>R16</b> Timestamp the registry HEAD and key-log HEAD too (this is R10 done with proof of time) <span style="color:#a99">· ~2</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · the timeline</h3><canvas id="tl" style="width:100%;height:230px"></canvas>
+<div class="st">Five messages from the stolen key, against the compromise time T. Only a valid stamp left of T survives.</div></div>
+<div class="w w5"><h3>W5 · 3D · the dial · and what's left out</h3><canvas id="dial" style="width:100%;height:180px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· A real external TSA (R15).<br>· Stamping the registry and key-log HEADs (R16).<br>· A second TSA, so no single clock is trusted alone.</div></div>
+</div>
+<footer>LEDGER v0+4 · computed: a local OpenSSL TSA (CA + timeStamping cert), timestamp.js (stamp/check), V034/V035, 5 cases + control, earlier suites re-run, spec section, RECOMMENDATIONS (R7 done; R15, R16 added), pushed · calls this turn: 6 · wasted: 1 (the /dev/stdin control) · next: R16, stamping the registry and key-log HEADs (about 2 calls), or R8 Python ports (about 5).</footer>
+<script>
+(()=>{const M=[["honest a1",-1,true,"#7dff9a"],["backdated a8",1,false,"#ff5d5d"],["copied token a7",-1,false,"#ff5d5d"],["unpinned TSA a6",1,false,"#ff5d5d"],["no token a5",0,false,"#ff5d5d"]];let t=0;
+(function loop(){t+=.01;const D=devicePixelRatio;
+ {const c=document.getElementById("tl");c.width=c.clientWidth*D;c.height=c.clientHeight*D;const g=c.getContext("2d"),W=c.width,H=c.height;const x0=W*.5;
+  g.strokeStyle="#ffcf7a";g.lineWidth=2*D;g.beginPath();g.moveTo(x0,8*D);g.lineTo(x0,H-8*D);g.stroke();g.fillStyle="#ffcf7a";g.font=`${11*D}px JetBrains Mono`;g.fillText("T (compromise)",x0+4*D,14*D);
+  M.forEach((m,i)=>{const y=30*D+i*(H-40*D)/5,x=m[1]<0?W*.25:m[1]>0?W*.75:x0;g.fillStyle=m[3];g.shadowColor=m[3];g.shadowBlur=10;g.beginPath();g.arc(x,y,6*D,0,7);g.fill();g.shadowBlur=0;
+   g.fillStyle="#ddd";g.font=`${10*D}px JetBrains Mono`;g.fillText(m[0]+(m[2]?" · kept":" · VOID"),Math.min(x+10*D,W-150*D),y+4*D)})}
+ {const c=document.getElementById("dial");c.width=c.clientWidth*D;c.height=c.clientHeight*D;const g=c.getContext("2d"),W=c.width,H=c.height,R=Math.min(W,H)*.38;
+  g.strokeStyle="#ffcf7a55";g.lineWidth=2*D;g.beginPath();g.ellipse(W/2,H/2,R,R*.6,0,0,7);g.stroke();
+  for(let i=0;i<60;i++){const a=i/60*Math.PI*2;g.fillStyle=i%5?"#ffcf7a44":"#ffcf7a";g.fillRect(W/2+Math.cos(a)*R-1,H/2+Math.sin(a)*R*.6-1,2*D,2*D)}
+  const a=t*1.2;g.strokeStyle="#ffcf7a";g.shadowColor="#ffcf7a";g.shadowBlur=12;g.beginPath();g.moveTo(W/2,H/2);g.lineTo(W/2+Math.cos(a)*R*.9,H/2+Math.sin(a)*R*.54);g.stroke();g.shadowBlur=0}
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

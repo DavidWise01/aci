@@ -4,7 +4,7 @@
 // not a claim. Builds on tools/maci.js (V001–V016); adds V017–V022, and V024 (scoped delegation, v0.4).
 const crypto=require("crypto"),{jcs}=require("./jcs.js"),{Conversation,RANK}=require("./maci.js");
 const b64u=b=>Buffer.from(b).toString("base64url");
-const body=m=>{const{sig,...rest}=m;return rest};
+const body=m=>{const{sig,tst,...rest}=m;return rest};  // v0.7: the RFC 3161 token (tst) is added after signing and is not signed
 function sign(m,kid,privateKey){const hdr=b64u(jcs({alg:"EdDSA",kid}));const input=hdr+"."+b64u(jcs(body(m)));
  return{...m,sig:hdr+".."+b64u(crypto.sign(null,Buffer.from(input),privateKey))}}
 function verify(m,keyring){if(typeof m.sig!=="string")return["V017 message is not signed"];const p=m.sig.split(".");

@@ -111,3 +111,25 @@ Keys change through signed **KEYRING** messages written into the conversation it
 - Four attacks on the log itself are rejected: a forged entry, an edited entry, a revoked agent writing an entry, and a lock-out.
 
 **Still open (measured):** voiding messages after a compromise, across conversations, relies on the HEAD that a message *claims*. A message that claims a HEAD from after the compromise is voided. A thief who claims the HEAD from before the compromise is not. Only trusted time (R7) closes this.
+
+---
+
+## MACI v0.7: trusted timestamps (PROPOSED, 2026-12-07; closes R7)
+
+- **V034** A message MAY carry `tst`, an RFC 3161 TimeStampResp (DER, base64). The token covers the SHA-256 of the message's canonical body, meaning every field except `sig` and `tst`. The TSA's CA certificate MUST be pinned, for example in the key-log genesis.
+- **V035** When a key is revoked as compromised at time T, a signature from that key counts only if a valid token from the pinned TSA proves the message existed before T. Otherwise it is VOID, and that includes having no token at all (fail-closed). Messages that depend on a VOID message are TAINTED, as under V029.
+- **This closes the v0.6 backdating gap.** A message's claimed key-log head no longer decides anything after a compromise; the TSA's time does.
+
+**Tests** (`tests/sig/timestamps.js`): 5 of 5 cases behave as expected, against a local OpenSSL TSA. The honest message stamped before the compromise is kept. Each of these is voided:
+- the thief backdating the key-log head (the v0.6 gap);
+- a thief copying an honest token onto a new message;
+- a token from a TSA that isn't pinned;
+- a message with no token.
+
+Control: the token is a real granted RFC 3161 TimeStampResp, using SHA-256, that OpenSSL can print.
+
+**Limits that remain:**
+- **The test TSA is local.** A deployment MUST pin an external TSA that the author trusts (R15).
+- **The TSA becomes a trust anchor.** If the TSA is compromised, it can issue false times.
+- **The compromise time T is the revoker's judgment.** Setting T too late keeps the thief's earliest messages.
+- **Precision is one second.** That is the accuracy the TSA declares.
