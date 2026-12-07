@@ -24,6 +24,9 @@ All members share **ACI Core**.
 | `tools/maci.js` | MACI v0.2 reference validator, `.maci` loader and safe conversion to HACI (16/16) |
 | `tools/jcs.js` | RFC 8785 canonical JSON |
 | `tools/maci_sig.js` | MACI v0.3: signed messages (detached JWS, Ed25519), keyring, signed delegation |
+| `tools/qcd.js` | V023 colour confinement for MACI approvals (QCD layer) |
+| `monoline/` | monoline engine, glyph lattice and the measured role-glyph set |
+| `aci_monoline_qcd.html` | the ACI × monoline × QED/QCD instrument |
 | `tools/append.js` | the only supported way to change the registry: append one entry |
 | `tests/` | known-bad registries, an every-field mutation test, the HACI differential test, and the HACI-vs-Markdown divergence probe |
 | `graveyard/` | one tombstone for each claim or code path that died |

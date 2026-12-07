@@ -138,3 +138,20 @@ This section brings the standard in line with current specification practice. Ea
 - **Conformance corpora.** Every SPECIFIED member SHOULD publish a machine-readable corpus of examples in the form `tests/conformance/<member>.json`: `{name, input, version, roles, warnings}`. The corpus MUST include a control showing that it rejects a wrong implementation.
 - **Status vocabulary (alignment).** The project page uses BUILT. In the registry, BUILT maps to SPECIFIED when a specification and an implementation are in the repository, and to RESERVED when they are not. Pages SHOULD show the registry status.
 - **Lifecycle of a revision.** A member revision is PROPOSED (a document in `spec/`) until the author accepts it. It is then appended to the registry as a new entry with the higher version.
+
+## 11. ACI × monoline, QED and QCD layers (2026-12-07, PROPOSED)
+
+**Word flag:** QED (quantum electrodynamics) and QCD (quantum chromodynamics) are physical theories. In this section only their algebra is used: a conserved U(1) charge, and SU(3) colour with confinement. Nothing here claims physics.
+
+- **Monoline role glyphs.** The 8 MACI roles get one monoline glyph each: DECISION `a`, CODE `b`, COMMAND `c`, DOCUMENT `d`, EVIDENCE `e`, QUESTION `h`, DELEGATE `j`, PROPOSAL `l`.
+  - The set was chosen by measured accuracy on training samples, then scored on 480 fresh distorted samples: 100%. It beats all 200 random 8-glyph sets, whose median is 96.0%. `monoline/role_glyphs2.js`.
+  - The first selection method maximised the minimum distance between glyphs. It scored 89.0%, below the random median, because it picked glyphs that the void well swallows (q, k, v, f, p). That method is DEAD.
+  - The letter-to-role pairing is a mnemonic choice. Only the set of glyphs is measured.
+- **QED layer: authority is a conserved charge.** At every message the charge used or granted MUST NOT exceed the charge held. The residual is charge used minus charge held.
+  - Measured (`tests/qcd/qed.js`): in a legitimate stream every residual is 0. Each of the three escalation attacks creates charge, at +2, +2 and +1.
+  - This is V013 and V021 restated as a balance law. It adds no new enforcement.
+- **QCD layer: an approval must be colour-neutral (V023).** The three colours are COMMAND (red, human intent), PROPOSAL (green, machine proposal) and EVIDENCE (blue, the world). An approving DECISION MUST have a red, a green and a blue message in its reference closure.
+  - **Why colour-neutral means all three:** the 27 monoline glyph slots are the states |i j k⟩ of 3 ⊗ 3 ⊗ 3. The quadratic Casimir splits them as 1 + 8 + 8 + 10 (eigenvalues 0 ×1, 3 ×16, 6 ×10; `tests/qcd/su3.py`).
+  - **The singlet:** there is exactly one colour-neutral state, ε_ijk, spread over slots 5, 7, 11, 15, 19 and 21, which are glyphs e, g, k, o, s and u. A colour tuple overlaps the singlet (overlap 1/6) if and only if its three colours are all different. Also verified: 3 ⊗ 3 has no singlet, and 3 ⊗ 3̄ has one.
+  - **The stamp:** a neutral approval is stamped with the glyph of its colour order and the sign of ε. For example, red-green-blue gives `e` with sign +.
+  - **Tests (`tests/qcd/confinement.js`):** 4 of 4 chains are classified as expected. The design document's own chain is neutral. An approval with no evidence is rejected for having no blue message, and the approval of an unrequested proposal for having no red one.

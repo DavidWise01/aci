@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACI × Monoline — colour, charge and the line</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#ece8f6;--r:#ff4d5e;--g:#3ddc84;--b:#3d8bff}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a1838 0%,#0d0a14 55%,#030206 100%);color:var(--ink);font:13px/1.5 'JetBrains Mono',monospace}
+header{padding:28px 32px 6px}h1{font:700 42px/1.08 'Playfair Display',serif;margin:6px 0}h1 i{font-weight:400;background:linear-gradient(90deg,var(--r),var(--g),var(--b));-webkit-background-clip:text;color:transparent}
+.tag{font-size:10px;letter-spacing:3px;color:#a99cc0;text-transform:uppercase}.orn{font-size:10px;color:#7d7192}
+.eli5{margin:14px 32px;padding:22px 28px;border:2px solid #c9a6ff;border-radius:10px;background:linear-gradient(135deg,#2a1840,#0d0814);box-shadow:0 0 34px #b54dff33}
+.eli5 h2{font:700 26px 'Playfair Display',serif;margin:0 0 8px;color:#ead2ff}.eli5 p{font-size:16px;line-height:1.65;margin:7px 0}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(250px,1fr));gap:10px;padding:10px 32px 24px;overflow-x:auto}
+.w{border-radius:10px;padding:14px;min-height:480px;display:flex;flex-direction:column;gap:7px}.w h3{margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.w1{background:linear-gradient(180deg,#4a3a20,#2b2215);border:1px solid #b08a4a}.w2{background:linear-gradient(180deg,#183a33,#11241f);border:1px solid #3f8f7a}
+.w3{background:linear-gradient(180deg,#3a3d42,#222428);border:1px solid #9aa3ad}.w4{background:linear-gradient(180deg,#4a1d14,#2a120d);border:1px solid #e0702e}
+.w5{background:linear-gradient(180deg,#14203f,#080b16);border:1px solid #4a63c9}
+.st{font-size:11px;margin:1px 0}pre{margin:0;white-space:pre-wrap;font-size:10.5px;background:#0007;padding:8px;border-radius:6px}
+.LIT{color:#7dff9a;text-shadow:0 0 8px #7dff9a88}.AMBER{color:#ffc04d;text-shadow:0 0 8px #ffc04d88}.DEAD{color:#ff5d5d;text-shadow:0 0 8px #ff5d5d88}
+button{font:inherit;font-size:11px;background:#1d0e08;color:var(--ink);border:1px solid #e0702e;border-radius:99px;padding:4px 10px;margin:2px;cursor:pointer}
+#pad{width:100%;aspect-ratio:1;border-radius:8px;background:#05080c;border:1px solid #ffffff22;touch-action:none;cursor:crosshair}
+footer{padding:10px 32px 30px;color:#a99cc0;font-size:11px}
+</style></head><body>
+<header><div class="tag">Claude · ACI × monoline · QED / QCD · v0 · 2026-12-07</div>
+<h1>Red asks. Green proposes. Blue proves.<br><i>Nothing gets approved until all three are in the room.</i></h1>
+<div class="orn">[ornament: the 1960s print-ad headline, the colour gradient and the turning cube. The glyph reader, the ε amplitudes, the Casimir spectrum and every pass or fail are computed: in Node and numpy for the repo, and live in this page.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five</h2>
+<p>There are <b>three kinds of note</b>, and each gets a colour. <b style="color:var(--r)">Red</b> is a person saying what they want. <b style="color:var(--g)">Green</b> is a robot suggesting how to do it. <b style="color:var(--b)">Blue</b> is proof from the real world: a test, a measurement.</p>
+<p>In physics, the bits inside a proton come in three colours, and you can only ever see them <b>in groups where the colours cancel out</b>, one of each. We borrowed that rule. An approval only counts if, somewhere behind it, there's a red note, a green note <b>and</b> a blue note. Approving something with no proof is a lonely colour, and it isn't allowed.</p>
+<p>Here's the part that surprised us. The monoline alphabet has <b>27 letters</b>, and three colours chosen three times also makes <b>27</b> (3 × 3 × 3). We did the real maths: those 27 split into groups of <b>1, 8, 8 and 10</b>, the same groups physicists find. The single colour-neutral group lands on exactly <b>six letters: e, g, k, o, s, u</b>.</p>
+<p>And power works like electric charge: you <b>can't make it out of nothing</b>. Every time a helper tried to give itself more power than it had, the meter showed charge appearing from nowhere, and the checker said no.</p>
+<p>Each kind of note also gets a <b>monoline letter</b> you can draw by hand. We tested lots of letter sets and kept the one the reader never confuses. Our first clever pick did <b>worse than random</b>, so we threw it out.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps</h3>
+<div class="st">Sources: the ACI standard v1.2 (MACI v0.3) and the monoline arcsecond-field engine. Merged as standard v1.3.</div>
+<div class="st LIT">LIT · 27 glyph slots = 3⊗3⊗3; Casimir eigenvalues 0 ×1, 3 ×16, 6 ×10 → 1 + 8 + 8 + 10 (numpy)</div>
+<div class="st LIT">LIT · exactly one colour-neutral state: ε over slots 5, 7, 11, 15, 19, 21 = e g k o s u, signs + − − + + −. Also 3⊗3 has 0 singlets and 3⊗3̄ has 1</div>
+<div class="st LIT">LIT · V023 confinement: 4/4 chains as expected (the design doc's chain is neutral; no evidence → no blue; unrequested proposal → no red)</div>
+<div class="st LIT">LIT · QED: legitimate stream residuals all 0; 3/3 escalations create charge (+2, +2, +1)</div>
+<div class="st LIT">LIT · role glyphs abcdehjl: 100% on 480 fresh distorted samples; beats 200/200 random sets (median 96.0%)</div>
+<div class="st DEAD">DEAD · max-min-distance glyph pick (dfklmpqv): 89.0%, below random. It picked the letters the void swallows (q 23%, k 20%, v 15%, f 13%, p 10%). Caught by the random-set control.</div>
+<div class="st AMBER">AMBER · QED is V013/V021 renamed as a balance law, with no new enforcement. QCD's V023 is a new rule, PROPOSED.</div>
+<div class="st AMBER">AMBER · which letter goes with which role is a mnemonic choice; only the set of glyphs is measured</div></div>
+<div class="w w2"><h3>W2 · Contributions · the merge</h3>
+<pre>
+roles → monoline glyphs (measured set)
+  a DECISION   b CODE      c COMMAND
+  d DOCUMENT   e EVIDENCE  h QUESTION
+  j DELEGATE   l PROPOSAL
+
+QCD  colour = provenance
+  red   COMMAND   (human intent)
+  green PROPOSAL  (machine proposal)
+  blue  EVIDENCE  (the world)
+  V023  approval closure must be r+g+b
+  stamp slot 9i+3j+k of the colour order
+        → one of e g k o s u, sign ε
+
+QED  charge = authority rank
+  residual = used − held ≤ 0
+  at every message
+</pre>
+<div class="st" style="color:#bfe3d6">Word flag: QED and QCD are physical theories. Here only their algebra is used: a conserved U(1) charge, and SU(3) colour with confinement. In standards terms, V023 is a <b>separation-of-duties</b> rule, and the QED law is <b>no privilege escalation</b>.</div></div>
+<div class="w w3"><h3>W3 · 1D · the 27 split</h3><canvas id="spec" style="width:100%;height:200px"></canvas>
+<div class="st">Bars are Casimir eigenvalues across the 27 slots. Height is the multiplet; count is how many slots share it. The single bar at 0 is the colour-neutral state.</div>
+<div id="eps" class="st"></div></div>
+<div class="w w4"><h3>W4 · 2D · draw a role, build a chain</h3>
+<canvas id="pad" width="400" height="400"></canvas>
+<div><button id="add">add to chain</button><button id="clr">clear pad</button><button id="reset">reset chain</button><button id="demo">design-doc chain</button><button id="bad">no-evidence chain</button></div>
+<div class="st" id="read">draw a letter: a b c d e h j l</div><div class="st" id="chain"></div><div class="st" id="verdict"></div></div>
+<div class="w w5"><h3>W5 · 3D · the ε cube · and what's left out</h3><canvas id="cube" style="width:100%;height:220px"></canvas>
+<div class="st" style="color:#aab8f0">The 27 glyph slots as a 3×3×3 cube of colour triples. The six glowing slots carry the singlet: green for +1, red for −1. Every other slot has amplitude 0.</div>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· Antiquarks: what a rejection or a QUESTION would be (3̄).<br>· Gluons: the 8 octet states as reference edges.<br>· Real hand-drawn samples: the glyph test uses simulated distortion.<br>· Signing role glyphs drawn by hand (MACI v0.3 signs messages, not ink).</div></div>
+</div>
+<footer>LEDGER · computed: SU(3) Gell-Mann generators and Casimir on 27 slots, singlet null space, 3⊗3 and 3⊗3̄ checks; V023 confinement plus 4 chains; QED residuals plus 3 attacks; two role-glyph searches (the first DEAD), 480 held-out samples, 200 random-set controls; spec §11; pushed to the branch · calls this turn: 9 · wasted: 1 (the max-min-distance pick) · next: antiquarks and gluons (QUESTION as 3̄, refs as octet edges), about 5 calls.</footer>
+<script>
+// ===== MONOLINE INFERENCE ENGINE · core (shared by the Node test and the page) =====
+// P(letter | ink) ∝ likelihood(ink | letter) · prior(letter); words decoded by Viterbi with letter-pair odds.
+function makeEngine(QP,trainText){
+ const K=Object.keys(QP),N=16;
+ const raster=(polys,deg=0,jit=[0,0],sc=1)=>{const r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r);const tf=p=>{const x=(p[0]-50)*sc,y=(p[1]-50)*sc;return[50+x*c-y*s+jit[0],50+x*s+y*c+jit[1]]};
+  const S=polys.map(([a,b])=>[tf(a),tf(b)]);const img=new Float32Array(N*N);
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const px=-25+(x+.5)*150/N,py=-25+(y+.5)*150/N;let d=1e9;
+   for(const[[x1,y1],[x2,y2]] of S){const dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/L));d=Math.min(d,Math.hypot(px-x1-t*dx,py-y1-t*dy))}
+   img[y*N+x]=Math.max(0,1-d/9)}return img};
+ const segs=k=>QP[k].map(p=>[p.a,p.b]);const protos=K.map(k=>raster(segs(k)));
+ const dist=img=>protos.map(p=>{let d=0;for(let j=0;j<p.length;j++)d+=(p[j]-img[j])**2;return d});
+ // prior + letter pairs from training text (add-one smoothing)
+ const cnt=Object.fromEntries(K.map(k=>[k,1]));const pair=Object.fromEntries(K.map(a=>[a,Object.fromEntries(K.map(b=>[b,1]))]));
+ for(let i=0;i<trainText.length;i++){const c=trainText[i];if(!(c in cnt))continue;cnt[c]++;if(i&&trainText[i-1] in cnt)pair[trainText[i-1]][c]++}
+ const tot=Object.values(cnt).reduce((a,b)=>a+b);const prior=K.map(k=>cnt[k]/tot);
+ const trans=K.map(a=>{const row=K.map(b=>pair[a][b]);const s=row.reduce((x,y)=>x+y);return row.map(v=>v/s)});
+ let TAU=40;                                                       // likelihood temperature, fitted below
+ const post=(d,usePrior=true)=>{const lp=d.map((v,i)=>-v/TAU+(usePrior?Math.log(prior[i]):0));const m=Math.max(...lp);const e=lp.map(v=>Math.exp(v-m));const s=e.reduce((a,b)=>a+b);return e.map(v=>v/s)};
+ const viterbi=D=>{const T=D.length;if(!T)return[];let V=K.map((_,i)=>-D[0][i]/TAU+Math.log(prior[i]));const B=[];
+  for(let t=1;t<T;t++){const nv=[],nb=[];for(let j=0;j<K.length;j++){let best=-1e18,bi=0;for(let i=0;i<K.length;i++){const v=V[i]+Math.log(trans[i][j]);if(v>best){best=v;bi=i}}nv.push(best-D[t][j]/TAU);nb.push(bi)}V=nv;B.push(nb)}
+  let j=V.indexOf(Math.max(...V));const out=[j];for(let t=T-2;t>=0;t--){j=B[t][j];out.unshift(j)}return out.map(i=>K[i])};
+ return{K,raster,segs,dist,post,viterbi,prior,setTau:v=>TAU=v,getTau:()=>TAU}}
+
+
+const QP={" ":[{"a":[0,0],"b":[50,0],"q":[1]}],"a":[{"a":[0,100],"b":[50,100],"q":[3]}],"b":[{"a":[50,50],"b":[50,100],"q":[3,4]},{"a":[50,100],"b":[100,100],"q":[4]}],"c":[{"a":[50,0],"b":[25,50],"q":[1]},{"a":[25,50],"b":[0,100],"q":[3]}],"d":[{"a":[0,0],"b":[25,50],"q":[1]},{"a":[25,50],"b":[50,100],"q":[3]},{"a":[50,100],"b":[50,50],"q":[3,4]}],"e":[{"a":[100,0],"b":[50,50],"q":[2]}],"f":[{"a":[50,0],"b":[100,50],"q":[2]},{"a":[100,50],"b":[50,75],"q":[4]},{"a":[50,75],"b":[0,100],"q":[3]}],"g":[{"a":[0,50],"b":[50,100],"q":[3]},{"a":[50,100],"b":[100,100],"q":[4]}],"h":[{"a":[0,0],"b":[50,50],"q":[1]}],"i":[{"a":[100,50],"b":[50,100],"q":[4]}],"j":[{"a":[50,50],"b":[100,50],"q":[2,4]},{"a":[100,50],"b":[100,100],"q":[4]}],"k":[{"a":[100,0],"b":[50,0],"q":[2]},{"a":[50,0],"b":[0,0],"q":[1]},{"a":[0,0],"b":[0,50],"q":[1]},{"a":[0,50],"b":[0,100],"q":[3]}],"l":[{"a":[50,0],"b":[50,50],"q":[1,2]},{"a":[50,50],"b":[100,100],"q":[4]}],"m":[{"a":[50,0],"b":[0,50],"q":[1]},{"a":[0,50],"b":[50,25],"q":[1]},{"a":[50,25],"b":[100,0],"q":[2]}],"n":[{"a":[0,50],"b":[50,50],"q":[1,3]}],"o":[{"a":[100,0],"b":[75,50],"q":[2]},{"a":[75,50],"b":[50,100],"q":[4]}],"p":[{"a":[50,0],"b":[100,0],"q":[2]},{"a":[100,0],"b":[100,50],"q":[2]},{"a":[100,50],"b":[100,100],"q":[4]}],"q":[{"a":[100,0],"b":[50,50],"q":[2]},{"a":[50,50],"b":[0,100],"q":[3]},{"a":[0,100],"b":[50,100],"q":[3]},{"a":[50,100],"b":[100,100],"q":[4]}],"r":[{"a":[0,0],"b":[0,50],"q":[1]}],"s":[{"a":[0,0],"b":[50,25],"q":[1]},{"a":[50,25],"b":[100,50],"q":[2]}],"t":[{"a":[0,50],"b":[0,100],"q":[3]}],"u":[{"a":[100,50],"b":[50,50],"q":[2,4]},{"a":[50,50],"b":[0,100],"q":[3]}],"v":[{"a":[50,0],"b":[75,50],"q":[2]},{"a":[75,50],"b":[100,100],"q":[4]},{"a":[100,100],"b":[50,75],"q":[4]},{"a":[50,75],"b":[0,50],"q":[3]}],"w":[{"a":[100,0],"b":[100,50],"q":[2]},{"a":[100,50],"b":[50,50],"q":[2,4]}],"x":[{"a":[50,0],"b":[100,50],"q":[2]},{"a":[100,50],"b":[50,50],"q":[2,4]},{"a":[50,50],"b":[0,50],"q":[1,3]}],"y":[{"a":[100,0],"b":[50,0],"q":[2]},{"a":[50,0],"b":[50,50],"q":[1,2]},{"a":[50,50],"b":[50,100],"q":[3,4]}],"z":[{"a":[0,0],"b":[0,50],"q":[1]},{"a":[0,50],"b":[0,100],"q":[3]},{"a":[0,100],"b":[50,75],"q":[3]},{"a":[50,75],"b":[100,50],"q":[4]}]},FF={"lam":0,"tau":0.3,"tauUp":1,"V":5,"beta":0,"angs":[-15,-12.5,-10,-7.5,-5,-2.5,0,2.5,5,7.5,10,12.5,15],"shs":[-6,0,6]},SU3={"casimir": {"0.0": 1, "3.0": 16, "6.0": 10}, "singlet": [[5, [0, 1, 2], 1.0], [7, [0, 2, 1], -1.0], [11, [1, 0, 2], -1.0], [15, [1, 2, 0], 1.0], [19, [2, 0, 1], 1.0], [21, [2, 1, 0], -1.0]]};const E=makeEngine(QP,"");const K=E.K;
+const COLOUR={COMMAND:0,PROPOSAL:1,EVIDENCE:2},NAME=["red","green","blue"];
+const GLYPHS=" abcdefghijklmnopqrstuvwxyz";
+const sign=p=>((p[1]-p[0])*(p[2]-p[0])*(p[2]-p[1]))>0?1:-1;
+function closure(conv,ids){const seen=new Set(),st=[...ids];while(st.length){const id=st.pop();if(seen.has(id))continue;seen.add(id);const m=conv.index.get(id);if(m)st.push(...(m.refs||[]))}return seen}
+// V023 (PROPOSED): an approving DECISION must be colour-neutral: its reference closure holds a red, a green and a blue message.
+function confinement(conv,decision){const ids=closure(conv,decision.refs||[]);const order=conv.messages.filter(m=>ids.has(m.id)&&m.role in COLOUR);
+ const first=[];for(const m of order){const c=COLOUR[m.role];if(!first.includes(c))first.push(c)}
+ if(first.length<3){const miss=[0,1,2].filter(c=>!first.includes(c)).map(c=>NAME[c]);return{neutral:false,overlap:0,missing:miss,error:`V023 free colour charge: the decision's chain has no ${miss.join(" or ")} message`}}
+ const slot=first[0]*9+first[1]*3+first[2];return{neutral:true,overlap:1/6,slot,glyph:GLYPHS[slot],sign:sign(first),order:first.map(c=>NAME[c])}}
+
+const ROLE={a:"DECISION",b:"CODE",c:"COMMAND",d:"DOCUMENT",e:"EVIDENCE",h:"QUESTION",j:"DELEGATE",l:"PROPOSAL"};const SET=Object.keys(ROLE);
+const poses=[];for(const a of FF.angs)for(const x of FF.shs)for(const y of FF.shs)poses.push({a,x,y});
+const WL=SET.map(k=>poses.map(p=>E.raster(E.segs(k),p.a,[p.x,p.y])));const d2=(p,q)=>{let s=0;for(let j=0;j<256;j++)s+=(p[j]-q[j])**2;return s};
+let strokes=[],cur=null,last=null,chain=[];const pad=document.getElementById("pad"),pg=pad.getContext("2d");const RC={COMMAND:"#ff4d5e",PROPOSAL:"#3ddc84",EVIDENCE:"#3d8bff"};
+function drawPad(){pg.clearRect(0,0,400,400);const m=50,s=3;for(let i=0;i<9;i++){pg.fillStyle="#ffffff40";pg.beginPath();pg.arc(m+(i%3)*150,m+Math.floor(i/3)*150,4,0,7);pg.fill()}
+ pg.lineCap="round";pg.lineWidth=12;pg.strokeStyle="#ffb45a";pg.shadowColor="#ffb45a";pg.shadowBlur=12;for(const st of strokes.concat(cur?[cur]:[])){pg.beginPath();st.forEach((p,i)=>i?pg.lineTo(m+p[0]*s,m+p[1]*s):pg.moveTo(m+p[0]*s,m+p[1]*s));pg.stroke()}pg.shadowBlur=0}
+const toBox=e=>{const r=pad.getBoundingClientRect();return[((e.clientX-r.left)/r.width*400-50)/3,((e.clientY-r.top)/r.height*400-50)/3]};
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);cur=[toBox(e)];drawPad()};pad.onpointermove=e=>{if(!cur)return;const p=toBox(e),l=cur[cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>2.5){cur.push(p);drawPad()}};
+pad.onpointerup=()=>{if(cur&&cur.length>1)strokes.push(cur);cur=null;drawPad();read()};
+function read(){const segs=[];for(const st of strokes)for(let i=0;i+1<st.length;i++)segs.push([st[i],st[i+1]]);const img=E.raster(segs);
+ const e=WL.map(w=>Math.min(...w.map(x=>d2(img,x))));const lp=e.map(v=>-v/FF.tau),lv=-FF.V/FF.tau,m=Math.max(...lp,lv);const Z=lp.reduce((a,v)=>a+Math.exp(v-m),0)+Math.exp(lv-m);
+ const pv=Math.exp(lv-m)/Z,bi=lp.indexOf(Math.max(...lp)),pb=Math.exp(lp[bi]-m)/Z;last=pv>=.5?null:SET[bi];
+ document.getElementById("read").innerHTML=last?`<span class="LIT">"${last}" → ${ROLE[last]} · ${(pb*100).toFixed(0)}%</span>`:`<span class="DEAD">unsure: fell into the void (${(pv*100).toFixed(0)}%)</span>`}
+function showChain(){document.getElementById("chain").innerHTML="chain: "+chain.map(r=>`<span style="color:${RC[r]||"#ddd"}">${r}</span>`).join(" → ");
+ const decIdx=chain.lastIndexOf("DECISION");if(decIdx<0){document.getElementById("verdict").textContent="add a DECISION (draw an a) to test it";return}
+ const msgs=chain.slice(0,decIdx).map((r,i)=>({id:"m"+i,role:r,refs:i?["m"+(i-1)]:[]}));const conv={messages:msgs,index:new Map(msgs.map(x=>[x.id,x]))};
+ const v=confinement(conv,{refs:msgs.length?["m"+(msgs.length-1)]:[]});
+ document.getElementById("verdict").innerHTML=v.neutral?`<span class="LIT">colour-neutral approval · order ${v.order.join("-")} · stamped "${v.glyph}" (ε ${v.sign>0?"+":"−"})</span>`:`<span class="DEAD">${v.error}</span>`;hl=v.neutral?v.slot:-1}
+document.getElementById("add").onclick=()=>{if(last){chain.push(ROLE[last]);strokes=[];drawPad();showChain()}};
+document.getElementById("clr").onclick=()=>{strokes=[];drawPad();document.getElementById("read").textContent="draw a letter: a b c d e h j l"};
+document.getElementById("reset").onclick=()=>{chain=[];showChain()};
+document.getElementById("demo").onclick=()=>{chain=["COMMAND","PROPOSAL","EVIDENCE","DECISION"];showChain()};
+document.getElementById("bad").onclick=()=>{chain=["COMMAND","PROPOSAL","DECISION"];showChain()};
+drawPad();showChain();let hl=-1;
+document.getElementById("eps").innerHTML="singlet: "+SU3.singlet.map(([n,d,c])=>`<b style="color:${c>0?"#7dff9a":"#ff5d5d"}">${K[n]}</b>(${d.map(x=>"rgb"[x]).join("")},${c>0?"+":"−"})`).join(" ");
+let t=0;const cv=id=>{const c=document.getElementById(id);c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;return[c.getContext("2d"),c.width,c.height]};
+(function loop(){t+=.008;const D=devicePixelRatio;
+ {const[g,W,H]=cv("spec");const cas=SU3.casimir;const ks=Object.keys(cas).map(Number).sort((a,b)=>a-b);ks.forEach((k,i)=>{const x=W*(.15+i*.3),h=(k/6)*H*.6+8*D,cnt=cas[k.toFixed(1)]||cas[String(k)];
+  g.fillStyle=["#ffffff","#b6c8ff","#ffb45a"][i];g.shadowColor=g.fillStyle;g.shadowBlur=14;g.fillRect(x,H*.82-h,W*.16,h);g.shadowBlur=0;g.fillStyle="#ddd";g.font=`${11*D}px JetBrains Mono`;
+  g.fillText(`C₂=${k} ×${cnt}`,x,H*.82-h-6*D);g.fillText(["1","8+8","10"][i],x,H*.95)})}
+ {const[g,W,H]=cv("cube");const R=t*.7,T=.5;const amp=new Map(SU3.singlet.map(([n,,c])=>[n,c]));const pts=[];
+  for(let n=0;n<27;n++){const i=Math.floor(n/9),j=Math.floor(n/3)%3,k=n%3;let x=i-1,y=j-1,z=k-1;const X=x*Math.cos(R)-z*Math.sin(R),Z=x*Math.sin(R)+z*Math.cos(R),Y=y*Math.cos(T)-Z*Math.sin(T),Z2=y*Math.sin(T)+Z*Math.cos(T);
+   const sc=1/(1+Z2*.18);pts.push({n,X:W/2+X*W*.2*sc,Y:H/2+Y*H*.26*sc,z:Z2,sc})}
+  pts.sort((a,b)=>b.z-a.z).forEach(p=>{const a=amp.get(p.n);const col=a===undefined?"#5a6378":a>0?"#7dff9a":"#ff5d5d";g.globalAlpha=a===undefined?.45:1;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=a===undefined?0:16+(p.n===hl?20*Math.abs(Math.sin(t*6)):0);
+   g.font=`700 ${(a===undefined?12:18)*p.sc*D}px JetBrains Mono`;g.fillText(K[p.n]===" "?"␣":K[p.n],p.X-5*D,p.Y+5*D)});g.globalAlpha=1;g.shadowBlur=0}
+ requestAnimationFrame(loop)})();
+</script></body></html>
