@@ -17,7 +17,10 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R11 | 2026-12-07 | Port the checkers to I-13 | upgrade | the standing rule is that I-13 gets the first attempt | needs the I-13 runner |
 | R13 | 2026-12-07 | ~~Shared keyring log~~ **DONE in v0.6** (12/12) | upgrade | — | — |
 | R14 | 2026-12-07 | Fold the earlier test suites into one conformance corpus file per member (MACI next, after HACI) | upgrade | any implementation could then be graded by one file | ~4 |
-| R15 | 2026-12-07 | Choose the external RFC 3161 TSA to pin for MACI messages; the seals used DigiCert by default | decision (author) | MACI tests still use a local TSA | ~2 |
+| R15 | 2026-12-07 | Choose the external TSA(s) to pin for MACI messages; the seals now use 5 | decision (author) | MACI tests still use a local TSA | ~2 |
 | R16 | 2026-12-07 | ~~Timestamp the standard~~ **DONE**: manifest + registry HEAD sealed by an external TSA (see seals/) | upgrade | — | — |
 | R17 | 2026-12-07 | Re-run tools/seal.sh at every release, and once after the merge | action | a seal covers the files as they were when it was made | 1 |
+| R18 | 2026-12-07 | **Sign the newest manifest with your own SSH key**: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` | action (author) | the only layer that ties the files to *you*; Claude cannot make it | 1 command |
+| R19 | 2026-12-07 | Cite the newest manifest digest in a public filing (Technical Disclosure Commons, as before), and optionally ask Software Heritage to archive the repo (archive.softwareheritage.org/save) | action (author) | a timestamp proves existence; a publication proves priority | 1 filing |
+| R20 | 2026-12-07 | Run `ots upgrade` on the `.ots` files once Bitcoin confirms (a few hours), then commit them | action | turns the pending proof into a complete Bitcoin-anchored proof | 1 command |
 | R12 | 2026-12-07 | Register `variant=HACI` with IANA (RFC 7764) | action (author) | modern media-type alignment | a form |

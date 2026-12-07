@@ -406,4 +406,63 @@ doesn't  survive the TSA's own compromise
  g.shadowBlur=24;g.shadowColor="#7dff9a";g.fillStyle="#1d3a2a";g.beginPath();g.ellipse(W/2,H/2,R*.6,R*.38,0,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#7dff9a";g.font=`700 ${16*D}px JetBrains Mono`;g.fillText("SEALED",W/2-32*D,H/2+6*D);
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+6 · 2026-12-07 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #ffd9b0;margin-top:20px"><div class="tag">v0+6 · 2026-12-07 · standard v1.9 · the three limits, worked</div>
+<h1 style="font-size:36px">Five clocks agree. Bitcoin will too.<br><i>Only you can sign your name.</i></h1>
+<div class="orn">[ornament: the headline and the five orbiting clocks. The tokens are real responses from five public time-stamp authorities; the authorship test uses throwaway keys.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 7</h2>
+<p>The seal had three weak spots. <b>One:</b> we trusted just one clock. Now <b>five different companies'</b> clocks have stamped the same fingerprint, and a public <b>Bitcoin-based</b> clock is stamping it too. That one takes a few hours to finish.</p>
+<p><b>Two:</b> a stamp says <b>when</b>, not <b>who</b>. Only <b>your</b> secret key can fix that. It's the same key GitHub already shows for your account. You run one command, and anyone can check that the signature came from your GitHub key. We built it and tested it with pretend keys: the right key passes, a wrong key fails, and a changed file fails. The real signature has to be yours. I can't make it, and I shouldn't.</p>
+<p><b>Three:</b> proving something <b>existed</b> isn't the same as <b>telling the world</b>. That's your filing, with the fingerprint in it.</p>
+<p>And one honest note: I pushed these commits through my connection, and each one says "Co-Authored-By: Claude". The history shows we worked on it together. Your signature and your filing are what make the claim yours.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v1.9)</h3>
+<div class="st LIT">LIT · 5 independent RFC 3161 tokens on the same manifest (DigiCert, Sectigo, GlobalSign, SSL.com, Entrust), all verified</div>
+<div class="st AMBER">AMBER · Apple's TSA answered but its root isn't in the system bundle, so it isn't counted</div>
+<div class="st AMBER">AMBER · OpenTimestamps submitted to 4 Bitcoin calendars; pending until <code>ots upgrade</code> (R20)</div>
+<div class="st LIT">LIT · authorship mechanism: the right key verifies; a wrong key and an edited manifest fail</div>
+<div class="st AMBER">AMBER · your real signature is missing (R18). Only you can make it.</div>
+<div class="st DEAD">slip: a later seal overwrote the earlier manifest file, so the earlier token could no longer be checked. Each seal now keeps its own dated manifest. [caught by a person]</div></div>
+<div class="w w2"><h3>W2 · Contributions · the layers</h3>
+<pre>
+when   RFC 3161 × 5 TSAs   done
+       OpenTimestamps      pending (R20)
+who    ssh-keygen -Y sign
+       -n aci-seal         your key (R18)
+       check: github.com/DavidWise01.keys
+told   filing cites the
+       manifest digest     your action (R19)
+
+one manifest per seal:
+  seals/&lt;date&gt;-manifest.json
+  seals/&lt;date&gt;-manifest-&lt;tsa&gt;.tsr
+  seals/&lt;date&gt;-manifest.json.ots / .sig
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list, refreshed</h3><div style="flex:1;overflow:auto;max-height:360px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation DONE in v0.5 (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps DONE in v0.7 (5/5, RFC 3161 via a local test TSA) <span style="color:#a99">· —</span></div><div class="st"><b>R8</b> Python ports of HACI v0.2 and MACI v0.2–v0.4 next to haci.py and maci.py <span style="color:#a99">· ~5</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` outside the repo — partly done: an external TSA now vouches for it (R16); still add it to the next defensive-publication filing <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> Shared keyring log DONE in v0.6 (12/12) <span style="color:#a99">· —</span></div><div class="st"><b>R14</b> Fold the earlier test suites into one conformance corpus file per member (MACI next, after HACI) <span style="color:#a99">· ~4</span></div><div class="st"><b>R15</b> Choose the external TSA(s) to pin for MACI messages; the seals now use 5 <span style="color:#a99">· ~2</span></div><div class="st"><b>R16</b> Timestamp the standard DONE: manifest + registry HEAD sealed by an external TSA (see seals/) <span style="color:#a99">· —</span></div><div class="st"><b>R17</b> Re-run tools/seal.sh at every release, and once after the merge <span style="color:#a99">· 1</span></div><div class="st"><b>R18</b> Sign the newest manifest with your own SSH key: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` <span style="color:#a99">· 1 command</span></div><div class="st"><b>R19</b> Cite the newest manifest digest in a public filing (Technical Disclosure Commons, as before), and optionally ask Software Heritage to archive the repo (archive.softwareheritage.org/save) <span style="color:#a99">· 1 filing</span></div><div class="st"><b>R20</b> Run `ots upgrade` on the `.ots` files once Bitcoin confirms (a few hours), then commit them <span style="color:#a99">· 1 command</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · the three commands that are yours</h3>
+<pre># R18: sign (from the standard/ folder)
+sh tools/author_sign.sh ~/.ssh/id_ed25519
+
+# R20: after a few hours
+ots upgrade seals/*.ots
+
+# anyone, to check your signature:
+curl -s https://github.com/DavidWise01.keys \
+ | sed 's/^/DavidWise01 /' &gt; allowed
+ssh-keygen -Y verify -f allowed -I DavidWise01 \
+ -n aci-seal -s seals/&lt;date&gt;-manifest.json.sig \
+ &lt; seals/&lt;date&gt;-manifest.json</pre></div>
+<div class="w w5"><h3>W5 · 3D · five clocks · and what's left out</h3><canvas id="five" style="width:100%;height:190px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· Your signature (R18).<br>· The filing (R19).<br>· The finished Bitcoin proof (R20).</div></div>
+</div>
+<footer>LEDGER v0+6 · computed: 5 more TSA requests (4 verified, Apple not counted), OpenTimestamps submission, the authorship tool and its mechanism test, per-seal manifests, seal_verify rewritten, re-sealed, pushed · calls this turn: 9 · wasted: 1 (the overwritten manifest) · next: R14 MACI test sheet (about 4 calls), after your R18.</footer>
+<script>
+(()=>{const N=["DigiCert","Sectigo","GlobalSign","SSL.com","Entrust"];let t=0;(function loop(){t+=.01;const c=document.getElementById("five");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;const g=c.getContext("2d"),W=c.width,H=c.height,D=devicePixelRatio;
+ g.fillStyle="#7dff9a";g.shadowColor="#7dff9a";g.shadowBlur=18;g.beginPath();g.arc(W/2,H/2,8*D,0,7);g.fill();g.shadowBlur=0;
+ N.map((n,i)=>{const a=i/5*Math.PI*2+t*.5;return{n,x:W/2+Math.cos(a)*W*.33,y:H/2+Math.sin(a)*H*.32,z:Math.sin(a),a}}).sort((p,q)=>p.z-q.z).forEach(p=>{const r=(9+3*(p.z+1))*D;
+  g.strokeStyle="#ffd9b0";g.lineWidth=1.5*D;g.beginPath();g.arc(p.x,p.y,r,0,7);g.stroke();g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x+Math.cos(t*3+p.a)*r*.8,p.y+Math.sin(t*3+p.a)*r*.8);g.stroke();
+  g.strokeStyle="#7dff9a44";g.beginPath();g.moveTo(p.x,p.y);g.lineTo(W/2,H/2);g.stroke();g.fillStyle="#ddd";g.font=`${9*D}px JetBrains Mono`;g.fillText(p.n,p.x+r+3*D,p.y+3*D)});
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

@@ -1,12 +1,26 @@
 # Seals
 
-| sealed (UTC, from the TSA's signed token) | what | digest (SHA-256) | TSA |
-|---|---|---|---|
-| 2026-12-07 23:07:30 | manifest of every file in standard/ (`manifest.json`) | `d14abd7e1de116a3d9e0730fbd255c89897ba74167bdce25b056d77d4d9b1f81` | DigiCert, http://timestamp.digicert.com |
-| 2026-12-07 23:07:30 | registry HEAD (`registry/HEAD`) | `b6b64e8fa5fb7433de4a496f11daf44d6daa6f7364c6b0678be6784466b971e4` | DigiCert, http://timestamp.digicert.com |
+Every seal has its own dated manifest (`<date>-manifest.json`), so older seals keep verifying after the files change.
+Check them all with `node tests/seal_verify.js`. Re-seal with `npm run seal`.
 
-Check: `node tests/seal_verify.js`, or by hand:
+## What each layer proves
 
-    openssl ts -verify -digest <digest> -in <file>.tsr -CAfile /etc/ssl/certs/ca-certificates.crt
+| layer | proves | status |
+|---|---|---|
+| RFC 3161 tokens from **5 independent TSAs**: DigiCert, Sectigo, GlobalSign, SSL.com, Entrust | these exact bytes existed no later than each token's time. No single company has to be trusted. | done, all verify against the system CA bundle (Apple's TSA also answered, but its root isn't in that bundle, so it is not counted) |
+| **OpenTimestamps** (`*.ots`) | the same, anchored in Bitcoin and independent of every company | pending: run `ots upgrade seals/<file>.ots` after a few hours, then `ots verify` |
+| **Author signature** (`<date>-manifest.json.sig`), made with your own SSH key | that *you* vouch for these files. Only your private key can produce it, and anyone can check it against https://github.com/DavidWise01.keys | **your action (R18)**: `sh tools/author_sign.sh ~/.ssh/id_ed25519` |
+| **Publication**: cite the manifest digest in a public filing | priority: the public was told, not just that the files existed | **your action (R19)** |
 
-A seal proves that these exact bytes existed no later than the time shown. It does not prove authorship or publication; for priority, also cite the digests in a defensive-publication filing. Re-seal after every release with `npm run seal`.
+## Honest note on authorship
+
+The commits on branch `standard-v0.4` were pushed through Claude's GitHub session under the account name, and each one carries a `Co-Authored-By: Claude` line. The git history shows the work as co-authored; it does not on its own show who wrote what. Your claim rests on your author signature (R18) and your filing (R19), not on the commit log.
+
+## Seals so far
+
+| sealed (UTC, from each TSA's signed token) | what | digest (SHA-256) |
+|---|---|---|
+| 2026-12-07 23:07:30 | `20261207T230730Z-manifest.json` (DigiCert) | `d14abd7e1de116a3d9e0730fbd255c89897ba74167bdce25b056d77d4d9b1f81` |
+| 2026-12-07 23:07:30 | registry HEAD (DigiCert) | `b6b64e8fa5fb7433de4a496f11daf44d6daa6f7364c6b0678be6784466b971e4` |
+| 2026-12-07 23:26:23–25 | the same manifest (Sectigo, GlobalSign, SSL.com, Entrust) | `d14abd7e…` |
+| Dec  7 23:28:31 2026 GMT (newest; 5 TSAs + OpenTimestamps pending) | `20261207T232831Z-manifest.json`: the files as pushed in this commit | `553af26c2191fbaab23c3fd26e291ed160595c2a3067b54cbf6be8191a460a85` |

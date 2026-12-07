@@ -8,4 +8,4 @@ function manifest(root=ROOT){const files=[];(function w(d){for(const e of fs.rea
  return{format:"ACI seal manifest v1",files}}
 const digest=m=>crypto.createHash("sha256").update(jcs(m)).digest("hex");
 module.exports={manifest,digest};
-if(require.main===module){const m=manifest();if(process.argv[2]==="--write"){fs.writeFileSync(path.join(ROOT,"seals","manifest.json"),JSON.stringify(m,null,1))}console.log(digest(m))}
+if(require.main===module){const m=manifest();if(process.argv[2]==="--write"){fs.writeFileSync(path.join(ROOT,"seals",process.argv[3]+"-manifest.json"),JSON.stringify(m,null,1))}console.log(digest(m))}

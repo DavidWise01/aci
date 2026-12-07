@@ -89,5 +89,14 @@ TRACK 27 seal the standard (R16) ~~> manifest of every file (SHA-256, RFC 8785) 
            ~~> freetsa.org answered 502 ~~> skipped, not retried
            ~~> KNOWN-BAD: one changed file breaks the manifest seal
 
+v1.9 · 2026-12-07 (appended)
+TRACK 28 the three limits of a seal
+           single service ~~> 4 more TSAs (Sectigo, GlobalSign, SSL.com, Entrust) ~~> LIT: 5 independent tokens verify; Apple answered, but its root isn't in the bundle (not counted)
+                          ~~> OpenTimestamps (Bitcoin calendars) ~~> AMBER: pending until upgrade (R20)
+           authorship     ~~> SSH signature with the author's own key, checkable against github.com/<user>.keys ~~> LIT mechanism (control + 2 known-bad); AMBER: real signature is the author's (R18)
+           publication    ~~> cite the digest in a filing ~~> the author's action (R19)
+           honesty note   ~~> commits were pushed through Claude's session with Co-Authored-By lines; the log proves co-authorship, not who wrote what
+           ~~> one seal manifest was overwritten by the next seal ~~> each seal now has its own dated manifest [P]
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.
