@@ -503,4 +503,62 @@ const SC={RESERVED:"#ffc04d",SPECIFIED:"#7dff9a",DEPRECATED:"#9a7a7a"};let t=0;
  P.slice().sort((a,b)=>a.z-b.z).forEach(p=>{const s=(6+4*(p.z+1))*D;g.fillStyle=SC[p.e.status];g.shadowColor=g.fillStyle;g.shadowBlur=14;g.beginPath();g.arc(p.x,p.y,s,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#dde";g.font=`${10*D}px JetBrains Mono`;g.fillText(`${p.e.seq} ${p.e.name}`,p.x+s+3*D,p.y+3*D)});
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+3 · 2026-12-07 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #b54dff;margin-top:20px"><div class="tag">v0+3 · 2026-12-07 · standard v1.0 · HACI v0.2 proposed</div>
+<h1 style="font-size:36px">What you see is what it means.<br><i style="color:#d9a6ff">Now it's written into the standard.</i></h1>
+<div class="orn">[ornament: the headline. The numbers come from the Node tests, which run in the repository.]</div></header>
+<section class="eli5" style="border-color:#b54dff;background:linear-gradient(135deg,#25143a,#0c0814)"><h2 style="color:#ead2ff">Explain it like I'm five, part 4</h2>
+<p>The old rulebook read every line <b>alone</b>, like reading a comic one word at a time. The new one first looks at the <b>whole page the way your eyes do</b>, sees which bits are boxes, quotes, code and hidden notes, and only then gives each line its job.</p>
+<p>So a boss's order can't hide inside a code box or a hidden note any more. All <b>7 sneaky tricks</b> now come out the same way a person would read them.</p>
+<p>Old notes still work. A note only uses the new rules if its first line says <b>v0.2</b>. We checked all 98 of your notes: just <b>1 line in 1 note</b> would read differently. It was an order written right under a quote, so on screen it already <b>looked</b> like part of the quote.</p>
+<p>We also tidied the rulebook into the shape modern standards use: <b>standard words</b> for "must" and "should", <b>standard version numbers</b>, a <b>machine-checkable form</b> for the registry, and a <b>test sheet</b> any reader program can be graded against. A wrong reader scores 9 out of 18, so the sheet can tell right from wrong.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v1.0)</h3>
+<div class="st LIT">LIT · HACI v0.2 agrees with the CommonMark reader on 9 of 9 cases (7 tricks + 2 controls)</div>
+<div class="st LIT">LIT · conformance corpus: v0.2 18/18; control (the v0.1 parser labelled as v0.2) 9/18</div>
+<div class="st LIT">LIT · migration: 1 of 825 blocks across 98 repo documents changes role</div>
+<div class="st LIT">LIT · registry is valid against JSON Schema 2020-12; the schema alone catches 6/10 bad registries, so the chain rules are still needed</div>
+<div class="st AMBER">AMBER · HACI v0.2 is PROPOSED; you are the author, so adopting it is your call</div>
+<div class="st AMBER">AMBER · v0.2 depends on a CommonMark parser, so it's no longer the "single pass, no lookahead" scanner v0.1 promised. The parse is still linear time.</div></div>
+<div class="w w2"><h3>W2 · Contributions · what changed</h3>
+<pre>
+BCP 14     MUST/SHOULD/MAY (RFC 2119+8174)
+SemVer     2.0.0 for every version
+schema     registry.schema.json (2020-12)
+media      text/markdown; variant=HACI
+version    &lt;!-- HACI v0.2 --&gt; opts in
+roles      on top of a CommonMark parse:
+  code / indented code  → CODE
+  HTML block           → META
+  ATX/setext heading   → HEADING
+  inside a quote       → EVIDENCE (+warn if ! or ?)
+  paragraph / list     → v0.1 ! ? case
+anchor     SHA-256 of the LF-normalized bytes
+names      HACI = Human Artfully Crafted Intelligence
+           format = Human-AI Collaborative Interchange
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · v0.1 vs v0.2, same input</h3><div id="cmp" style="flex:1"></div>
+<div class="st">The 7 tricks. The left role is v0.1; the right is v0.2, which matches what a reader sees.</div></div>
+<div class="w w4"><h3>W4 · 2D · the one line that changes</h3>
+<pre>haci git hook/orders.haci
+ 6 ? should base check-in be per-tick or on-event
+ 7 &gt; tick cadence measured at 3-2-1-0 descending, …
+ 8 ! CONFIRM grid 7 acquired, hold position
+
+v0.1: line 8 HUMAN (an order)
+v0.2: line 8 EVIDENCE + warning
+Markdown shows line 8 inside the quote.
+fix: put a blank line before line 8.</pre></div>
+<div class="w w5"><h3>W5 · 3D · and what's left out</h3><canvas id="v3" style="width:100%;height:170px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· A Python port of v0.2 to sit next to haci.py.<br>· Registering HACI as a Markdown variant with IANA (RFC 7764). That's a form you would submit.<br>· MACI and DACI under the same treatment.<br>· The page you uploaded still says BUILT for DACI, and nothing for DACI is in this repo.</div></div>
+</div>
+<footer>LEDGER v0+3 · computed: HACI v0.2 on markdown-it, 9 divergence cases, 98-document migration, 18-example conformance corpus plus control, JSON Schema 2020-12 checked with Ajv, spec §10 and the v0.2 proposal, pushed to the branch · calls this turn: 11 · wasted: 0 · next: Python port of v0.2 (about 4 calls) or the MACI audit (about 6).</footer>
+<script>
+(()=>{const rows=[["lazy continuation","HUMAN","EVIDENCE"],["indented code","HUMAN","CODE"],["longer outer fence","HUMAN","CODE"],["mismatched fence","HUMAN","CODE"],["multi-line comment","AI","META"],["command in a list","DOCUMENTATION","HUMAN"],["setext heading","DOCUMENTATION","HEADING"]];
+document.getElementById("cmp").innerHTML=rows.map(r=>`<div class="st"><b>${r[0]}</b><br><span class="DEAD">${r[1]}</span> → <span class="LIT">${r[2]}</span></div>`).join("");
+let t=0;(function loop(){t+=.01;const c=document.getElementById("v3");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;const g=c.getContext("2d"),W=c.width,H=c.height,D=devicePixelRatio;
+ [["v0.1",-1,"#ff5d5d"],["v0.2",1,"#7dff9a"]].forEach(([lab,side,col])=>{for(let i=0;i<7;i++){const a=i/7*Math.PI*2+t;const x=W/2+side*W*.22+Math.cos(a)*W*.12,y=H/2+Math.sin(a)*H*.25,z=Math.sin(a);g.globalAlpha=.4+.6*(z+1)/2;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=10;g.beginPath();g.arc(x,y,(4+3*(z+1))*D,0,7);g.fill()}g.globalAlpha=1;g.shadowBlur=0;g.fillStyle="#dde";g.font=`${11*D}px JetBrains Mono`;g.fillText(lab,W/2+side*W*.22-14*D,H/2+4*D)});
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

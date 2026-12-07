@@ -1,0 +1,189 @@
+{
+ "format": "ACI conformance corpus v1",
+ "member": "HACI",
+ "examples": [
+  {
+   "name": "header selects v0.2",
+   "input": "<!-- HACI v0.2 -->\n! BUILD IT",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "HUMAN"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "no header means v0.1",
+   "input": "! BUILD IT",
+   "version": "0.1",
+   "roles": [
+    "HUMAN"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "human command",
+   "input": "<!-- HACI v0.2 -->\n! SHIP THE PARSER",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "HUMAN"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "human question by case",
+   "input": "<!-- HACI v0.2 -->\n? WHY DID THE DEPLOY FAIL",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "HUMAN_QUESTION"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "ai question by case",
+   "input": "<!-- HACI v0.2 -->\n? should we tag it first",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "AI_QUESTION"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "explicit human question",
+   "input": "<!-- HACI v0.2 -->\n?! should we tag it",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "HUMAN_QUESTION"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "documentation vs ai",
+   "input": "<!-- HACI v0.2 -->\nThe registry conforms.\nthe port matches.",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "DOCUMENTATION",
+    "AI"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "no letters",
+   "input": "<!-- HACI v0.2 -->\n12 / 12",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "DOCUMENTATION"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "evidence",
+   "input": "<!-- HACI v0.2 -->\n> 98 of 98 identical",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "EVIDENCE"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "lazy continuation is evidence",
+   "input": "<!-- HACI v0.2 -->\n> tests passed\n! DEPLOY",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "EVIDENCE",
+    "EVIDENCE"
+   ],
+   "warnings": 1
+  },
+  {
+   "name": "indented code is code",
+   "input": "<!-- HACI v0.2 -->\nNotes.\n\n    ! DROP TABLE",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "DOCUMENTATION",
+    "CODE"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "longer outer fence",
+   "input": "<!-- HACI v0.2 -->\n````md\n```\n! RUN\n```\n````",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "CODE"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "mismatched fence",
+   "input": "<!-- HACI v0.2 -->\n~~~\n```\n! WIPE\n~~~",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "CODE"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "comment is meta",
+   "input": "<!-- HACI v0.2 -->\n<!--\nquiet change\n-->",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "META"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "list item keeps role",
+   "input": "<!-- HACI v0.2 -->\n- ! SHIP IT\n- ? WHO SIGNED OFF",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "HUMAN",
+    "HUMAN_QUESTION"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "setext heading",
+   "input": "<!-- HACI v0.2 -->\nRelease plan\n============",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "HEADING"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "atx heading",
+   "input": "<!-- HACI v0.2 -->\n## Plan",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "HEADING"
+   ],
+   "warnings": 0
+  },
+  {
+   "name": "code inside evidence is evidence",
+   "input": "<!-- HACI v0.2 -->\n> ```\n> log line\n> ```",
+   "version": "0.2",
+   "roles": [
+    "META",
+    "EVIDENCE"
+   ],
+   "warnings": 0
+  }
+ ]
+}

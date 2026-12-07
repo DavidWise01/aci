@@ -16,6 +16,10 @@ All members share **ACI Core**.
 | `registry/HEAD` | SHA-256 of the newest entry; publish it outside the repo (R5) |
 | `tools/aci_check.js` | registry conformance checker (Node, no dependencies) |
 | `tools/haci.js` | exact JS port of `haci.py` (checked by `tests/haci_diff.js`) |
+| `spec/HACI-0.2-PROPOSED.md` | proposed HACI revision: roles on top of CommonMark, which closes the 7 divergences |
+| `tools/haci2.js` | HACI v0.2 reference; it selects the version from the header, so v0.1 documents keep their meaning |
+| `registry/registry.schema.json` | JSON Schema 2020-12 for registry entries |
+| `tests/conformance/` | conformance corpus (18 examples) plus a control that must fail |
 | `tools/append.js` | the only supported way to change the registry: append one entry |
 | `tests/` | known-bad registries, an every-field mutation test, the HACI differential test, and the HACI-vs-Markdown divergence probe |
 | `graveyard/` | one tombstone for each claim or code path that died |

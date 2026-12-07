@@ -32,5 +32,11 @@ SCOREBOARD v0.4
   caught by a control: 2   (fuzz: character classes; fuzz: lone CR)
   caught by a person:  1   (the draft was superseded by the real spec)
 
+v1.0 · 2026-12-07 (appended)
+TRACK 10 modernize ~~> BCP 14 (RFC 2119 + 8174), SemVer 2.0.0, JSON Schema 2020-12 registry, RFC 7763 media type ~~> LIT: registry valid against the schema; the schema alone catches 6/10 bad registries, chain rules 10/10
+TRACK 11 HACI v0.2 PROPOSED ~~> roles on top of CommonMark ~~> LIT: 9/9 divergence cases now agree; 18/18 conformance; control (v0.1 labelled as v0.2) 9/18 [C]
+           ~~> migration: 1 of 825 blocks in 98 docs changes (orders.haci line 8: an order under evidence that already renders as quoted)
+TRACK 12 alignment ~~> HACI member name vs format name both kept; BUILT mapped to registry statuses ~~> AMBER: the author decides on the proposal
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

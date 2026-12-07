@@ -126,3 +126,15 @@ HACI's `core` declarations are left for the HACI specification to fill. Until th
 
   Cases 2–5 are a security concern: text that a reviewer sees as code or as nothing carries authority in the parse. The fix belongs in the HACI spec: fences close only on the same character with at least the same length (as in CommonMark), indented code and HTML comments are tracked, and list markers are stripped before the role symbol.
 - **Universal newlines.** `haci.py` opens files in Python text mode, so a lone CR also ends a line. The port matches this. The HACI spec does not say so, and it should.
+
+## 10. v1.0 modernization (2026-12-07)
+
+This section brings the standard in line with current specification practice. Earlier sections are not edited (append-only); where they differ, this section governs.
+
+- **Requirement words.** MUST, SHOULD and MAY are used as BCP 14 defines them (RFC 2119 as updated by RFC 8174): they carry requirement meaning only when written in capitals.
+- **Versions.** Version strings follow Semantic Versioning 2.0.0. The `version` field in the registry matches `MAJOR.MINOR[.PATCH][-pre]`.
+- **Registry schema.** `registry/registry.schema.json` (JSON Schema 2020-12) is normative for the shape of each entry. It checks shape only; the chain rules R1–R5 are checked by `tools/aci_check.js`. On their own, the schema rejects 6 of 10 known-bad registries and the chain rules reject 10 of 10. Both layers are required.
+- **Media types.** A member whose format is a Markdown profile SHOULD declare `text/markdown; variant=<MEMBER>` (RFC 7763 and RFC 7764).
+- **Conformance corpora.** Every SPECIFIED member SHOULD publish a machine-readable corpus of examples in the form `tests/conformance/<member>.json`: `{name, input, version, roles, warnings}`. The corpus MUST include a control showing that it rejects a wrong implementation.
+- **Status vocabulary (alignment).** The project page uses BUILT. In the registry, BUILT maps to SPECIFIED when a specification and an implementation are in the repository, and to RESERVED when they are not. Pages SHOULD show the registry status.
+- **Lifecycle of a revision.** A member revision is PROPOSED (a document in `spec/`) until the author accepts it. It is then appended to the registry as a new entry with the higher version.
