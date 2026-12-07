@@ -358,4 +358,52 @@ V035  key compromised at T:
   const a=t*1.2;g.strokeStyle="#ffcf7a";g.shadowColor="#ffcf7a";g.shadowBlur=12;g.beginPath();g.moveTo(W/2,H/2);g.lineTo(W/2+Math.cos(a)*R*.9,H/2+Math.sin(a)*R*.54);g.stroke();g.shadowBlur=0}
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+5 · 2026-12-07 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #7dff9a;margin-top:20px"><div class="tag">v0+5 · 2026-12-07 · standard v1.8 · sealed</div>
+<h1 style="font-size:36px">Every file. One fingerprint.<br><i>Stamped by a clock that isn't ours.</i></h1>
+<div class="orn">[ornament: the headline and the wax-seal glow. The seal tokens are real RFC 3161 responses from an external time-stamp authority; the exact time is in seals/ and in tests/seal_verify.js output. It's deliberately not written here, because changing this page would change the sealed files.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 6</h2>
+<p>A defensive publication says <b>"I had this idea first"</b>. That only works if you can prove <b>when</b>. So we took every file in the standard, made a <b>fingerprint</b> of each one, then made one fingerprint of the whole list.</p>
+<p>We sent just that fingerprint, not the files, to a real <b>outside timestamp service</b>, the kind companies use to date-stamp signed software. It sent back a signed stamp saying "this fingerprint existed at this moment". We did the same for the registry's fingerprint.</p>
+<p>Anyone can check the stamp against the list of trusted certificate authorities that comes with ordinary computers. Change <b>even one letter</b> in any file and the fingerprint stops matching. We tested that too.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v1.8)</h3>
+<div class="st LIT">LIT · external RFC 3161 token for the registry HEAD: Status Granted, sha256, verifies against the system CA bundle</div>
+<div class="st LIT">LIT · control: the same token with a wrong digest fails to verify</div>
+<div class="st LIT">LIT · the manifest seal covers every file in standard/ except seals/; one changed file breaks it (known-bad)</div>
+<div class="st AMBER">AMBER · one outside TSA answered (DigiCert); freetsa.org returned 502 and wasn't retried. A second TSA would remove the single point of trust.</div>
+<div class="st AMBER">AMBER · a timestamp proves existence, not authorship. Put the HEAD in your next filing too (R10).</div></div>
+<div class="w w2"><h3>W2 · Contributions · how a seal works</h3>
+<pre>
+manifest = [{path, sha256}] for every file
+           (seals/ and node_modules excluded)
+digest   = SHA-256(JCS(manifest))
+query    = RFC 3161 TimeStampReq(digest, sha256)
+token    = TSA's signed TimeStampResp
+verify   = openssl ts -verify -digest &lt;digest&gt;
+           -in token -CAfile &lt;system CAs&gt;
+re-seal  = npm run seal  (after every release)
+check    = node tests/seal_verify.js
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list, refreshed</h3><div style="flex:1;overflow:auto;max-height:360px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation DONE in v0.5 (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps DONE in v0.7 (5/5, RFC 3161 via a local test TSA) <span style="color:#a99">· —</span></div><div class="st"><b>R8</b> Python ports of HACI v0.2 and MACI v0.2–v0.4 next to haci.py and maci.py <span style="color:#a99">· ~5</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` outside the repo — partly done: an external TSA now vouches for it (R16); still add it to the next defensive-publication filing <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> Shared keyring log DONE in v0.6 (12/12) <span style="color:#a99">· —</span></div><div class="st"><b>R14</b> Fold the earlier test suites into one conformance corpus file per member (MACI next, after HACI) <span style="color:#a99">· ~4</span></div><div class="st"><b>R15</b> Choose the external RFC 3161 TSA to pin for MACI messages; the seals used DigiCert by default <span style="color:#a99">· ~2</span></div><div class="st"><b>R16</b> Timestamp the standard DONE: manifest + registry HEAD sealed by an external TSA (see seals/) <span style="color:#a99">· —</span></div><div class="st"><b>R17</b> Re-run tools/seal.sh at every release, and once after the merge <span style="color:#a99">· 1</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · what the stamp proves, and what it doesn't</h3>
+<pre>proves   these exact bytes existed no later
+         than the stamp time
+proves   nobody changed them since
+         (any edit breaks the digest)
+doesn't  who wrote them
+doesn't  that they were published
+doesn't  survive the TSA's own compromise
+         (use two TSAs; R15)</pre></div>
+<div class="w w5"><h3>W5 · 3D · the seal · and what's left out</h3><canvas id="seal" style="width:100%;height:190px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· A second TSA.<br>· Sealing after the merge (R17).<br>· Putting the HEAD in the next defensive filing (R10).</div></div>
+</div>
+<footer>LEDGER v0+5 · computed: one probe of 2 external TSAs (DigiCert answered, freetsa 502), seal.js manifest, seal.sh, seal_verify.js with a known-bad, RECOMMENDATIONS (R16 done; R10 partly; R17 added), sealed, pushed · calls this turn: 6 · wasted: 0 · next: R8 Python ports (about 5 calls) or R14 MACI test sheet (about 4).</footer>
+<script>
+(()=>{let t=0;(function loop(){t+=.01;const c=document.getElementById("seal");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;const g=c.getContext("2d"),W=c.width,H=c.height,D=devicePixelRatio,R=Math.min(W,H)*.32;
+ for(let i=0;i<24;i++){const a=i/24*Math.PI*2+t*.4;const r=R*(1+.08*Math.sin(t*3+i));g.fillStyle=`hsla(${140+i*3},80%,60%,.8)`;g.shadowColor=g.fillStyle;g.shadowBlur=10;g.beginPath();g.arc(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r*.6,3*D,0,7);g.fill()}
+ g.shadowBlur=24;g.shadowColor="#7dff9a";g.fillStyle="#1d3a2a";g.beginPath();g.ellipse(W/2,H/2,R*.6,R*.38,0,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#7dff9a";g.font=`700 ${16*D}px JetBrains Mono`;g.fillText("SEALED",W/2-32*D,H/2+6*D);
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

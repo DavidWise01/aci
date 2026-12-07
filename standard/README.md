@@ -29,6 +29,7 @@ All members share **ACI Core**.
 | `aci_monoline_qcd.html` | the ACI × monoline × QED/QCD instrument |
 | `tools/keylog.js` | MACI v0.6 shared key log: hash-chained, signed, replayed |
 | `tools/timestamp.js`, `tools/tsa/` | MACI v0.7 RFC 3161 timestamps (OpenSSL `ts`), plus a local test TSA |
+| `tools/seal.js`, `tools/seal.sh`, `seals/` | seal the standard: file manifest + registry HEAD, timestamped by an external RFC 3161 TSA; `node tests/seal_verify.js` checks them |
 | `tools/append.js` | the only supported way to change the registry: append one entry |
 | `tests/` | known-bad registries, an every-field mutation test, the HACI differential test, and the HACI-vs-Markdown divergence probe |
 | `graveyard/` | one tombstone for each claim or code path that died |

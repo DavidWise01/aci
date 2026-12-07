@@ -83,5 +83,11 @@ TRACK 26 trusted time (MACI v0.7 PROPOSED) ~~> RFC 3161 tokens over the canonica
            ~~> first run: the control crashed (OpenSSL can't read /dev/stdin here) [C] ~~> fixed with a temp file
            ~~> AMBER: local test TSA only (R15); the TSA is a new trust anchor; T is the revoker's judgment
 
+v1.8 · 2026-12-07 (appended)
+TRACK 27 seal the standard (R16) ~~> manifest of every file (SHA-256, RFC 8785) + registry HEAD
+           ~~> external RFC 3161 TSA (DigiCert) ~~> LIT: both tokens verify against the system CA bundle; a wrong digest fails
+           ~~> freetsa.org answered 502 ~~> skipped, not retried
+           ~~> KNOWN-BAD: one changed file breaks the manifest seal
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.
