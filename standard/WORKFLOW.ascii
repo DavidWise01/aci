@@ -60,5 +60,12 @@ TRACK 18 QCD ~~> 27 glyph slots = 3x3x3 ~~> LIT: Casimir 1 + 8 + 8 + 10; one sin
            ~~> V023 colour confinement for approvals ~~> LIT: 4/4 chains as expected
 TRACK 19 QED ~~> authority as a conserved charge ~~> LIT: legitimate residuals all 0; 3/3 attacks create charge (+2, +2, +1) · AMBER: a restatement of V013/V021
 
+v1.4 · 2026-12-07 (appended)
+TRACK 20 scoped delegation V024 ~~> LIT: the open hole closed; 13/13 attacks refused; scoped control accepted
+           ~~> first V024 run reported exit 1 although 13/13 were refused (an exit code computed before the new rows) [C] ~~> fixed
+TRACK 21 gluons ~~> LIT: 3x3bar Casimir = 8 + 1; edge census lists colour pairs
+TRACK 22 antiquarks V025 ~~> LIT: an answered question pairs into a meson; an unanswered one is flagged; V023 alone misses it
+TRACK 23 RECOMMENDATIONS.md [nobody asked] ~~> living list R1-R12, refreshed every turn
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

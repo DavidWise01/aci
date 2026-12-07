@@ -30,6 +30,7 @@ All members share **ACI Core**.
 | `tools/append.js` | the only supported way to change the registry: append one entry |
 | `tests/` | known-bad registries, an every-field mutation test, the HACI differential test, and the HACI-vs-Markdown divergence probe |
 | `graveyard/` | one tombstone for each claim or code path that died |
+| `RECOMMENDATIONS.md` | living list of upgrades and fixes, refreshed every turn |
 | `WORKFLOW.ascii` | the board: tracks, stamps, scoreboard |
 
 This folder sits inside the `aci` repository, next to `haci/` and `maci/`. From this folder, run `npm install && npm test`.

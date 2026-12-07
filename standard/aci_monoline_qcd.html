@@ -143,4 +143,62 @@ let t=0;const cv=id=>{const c=document.getElementById(id);c.width=c.clientWidth*
   pts.sort((a,b)=>b.z-a.z).forEach(p=>{const a=amp.get(p.n);const col=a===undefined?"#5a6378":a>0?"#7dff9a":"#ff5d5d";g.globalAlpha=a===undefined?.45:1;g.fillStyle=col;g.shadowColor=col;g.shadowBlur=a===undefined?0:16+(p.n===hl?20*Math.abs(Math.sin(t*6)):0);
    g.font=`700 ${(a===undefined?12:18)*p.sc*D}px JetBrains Mono`;g.fillText(K[p.n]===" "?"␣":K[p.n],p.X-5*D,p.Y+5*D)});g.globalAlpha=1;g.shadowBlur=0}
  requestAnimationFrame(loop)})();
-</script></body></html>
+</script>
+<!-- ================= v0+1 · 2026-12-07 · appended; v0 above untouched ================= -->
+<header style="border-top:2px dashed #3ddc84;margin-top:20px"><div class="tag">v0+1 · 2026-12-07 · standard v1.4</div>
+<h1 style="font-size:36px">"Benchmarks only" now means benchmarks only.<br><i>And every question has to be answered.</i></h1>
+<div class="orn">[ornament: the headline and the glowing edges. Every result is from the Node and numpy tests.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 2</h2>
+<p>Last time one trick still worked. The boss said "you're in charge of <b>benchmarks only</b>", and the helper used that to approve "<b>delete the users table</b>". The word "only" was just text. Now the boss has to write the permission in a form the checker can read: <b>which kinds of note</b>, and <b>which job</b>. The helper tried the trick again and was stopped. A properly written permission still works.</p>
+<p>We also added two more colour ideas. <b>Gluons</b>: each link between two notes carries a pair of colours, red to green, green to blue. The maths says the 9 possible pairs split into <b>8 + 1</b>, and we checked it. <b>Antiquarks</b>: a question is a hole waiting for an answer. Answer it and the hole closes, like a matched pair. Approve something while a question is still open, and the checker warns you. The three-colour rule alone couldn't see that.</p>
+<p>And from now on there's a <b>to-do list</b> of upgrades and fixes, refreshed every time.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v1.4)</h3>
+<div class="st LIT">LIT · V024 scoped delegation: the "benchmarks only" overreach is refused; 13/13 attacks refused; a scoped delegation is accepted</div>
+<div class="st LIT">LIT · 3⊗3̄ Casimir: 3 ×8, 0 ×1 (8 gluons + 1 singlet)</div>
+<div class="st LIT">LIT · V025: an answered question is a meson; an unanswered one is flagged even when V023 passes</div>
+<div class="st AMBER">AMBER · the first V024 run exited with failure although 13/13 were refused: the exit code was computed before the new rows. Caught by the test harness, fixed.</div>
+<div class="st AMBER">AMBER · V024, V025 and the gluon census are PROPOSED or measurement only; adopting them is your call</div></div>
+<div class="w w2"><h3>W2 · Contributions · v1.4 rules</h3>
+<pre>
+V024  DELEGATE meta.scope = {
+        roles:   ["DECISION", …],
+        targets: ["bench", …] }
+      a grant applies only to messages
+      whose role is listed AND whose refs
+      lead back to a listed target
+      free-text-only scope is refused
+gluon ref edge = colour pair i→j
+      3⊗3̄ = 8 ⊕ 1
+V025  QUESTION = open anti-colour
+      answered → meson (neutral)
+      DECISION over an open question → warn
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list (R1–R12)</h3><div style="flex:1;overflow:auto;max-height:360px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· action (author) · 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· fix (author) · 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· decision (author) · 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· decision (author) · —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· decision (author) · —</span></div><div class="st"><b>R6</b> Key rotation and revocation for MACI v0.3+ <span style="color:#a99">· upgrade · ~5</span></div><div class="st"><b>R7</b> Trusted timestamps (RFC 3161, or anchoring to a public log) <span style="color:#a99">· upgrade · ~5</span></div><div class="st"><b>R8</b> Python ports of HACI v0.2 and MACI v0.2–v0.4 next to haci.py and maci.py <span style="color:#a99">· upgrade · ~5</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· test · ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` and the keyring anchor outside the repo (a git tag or the next filing) <span style="color:#a99">· fix · ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· upgrade · needs the I-13 runner</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· action (author) · a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · the scope attack, replayed</h3>
+<pre>human → orchestrator: DELEGATE delegated
+  scope {roles:[DECISION], targets:[bench]}
+
+agent-b: PROPOSAL "drop the users table" (refs m-1)
+orchestrator: DECISION approved (refs that proposal)
+
+v0.3: accepted   ✗  (scope was text)
+v0.4: V024 orchestrator holds delegated
+      only for another scope   ✓ refused
+
+control: scope {roles:[DECISION], targets:[m-1]}
+         approve the scheduler proposal ✓ accepted</pre></div>
+<div class="w w5"><h3>W5 · 3D · gluon edges · and what's left out</h3><canvas id="glu" style="width:100%;height:190px"></canvas>
+<div class="st" style="color:#aab8f0">The answered-question chain: COMMAND (red) → PROPOSAL (green) → QUESTION → EVIDENCE (blue). Each edge is coloured by the pair it carries.</div>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· Scope by time window.<br>· Revoking a grant.<br>· Python ports (R8).</div></div>
+</div>
+<footer>LEDGER v0+1 · computed: V024 in maci_sig.js plus 2 new attacks and a scoped control; 3⊗3̄ Casimir; gluon census; V025 meson check; spec §12; RECOMMENDATIONS.md; pushed · calls this turn: 8 · wasted: 1 (the wrong exit code) · next: R6 key rotation and revocation (about 5), or R8 Python ports (about 5).</footer>
+<script>
+(()=>{const N=[["m-1","#ff4d5e"],["m-2","#3ddc84"],["q","#c9a6ff"],["a","#3d8bff"],["m-3","#3d8bff"]],E=[[0,1],[1,2],[2,3],[1,4]];let t=0;
+(function loop(){t+=.01;const c=document.getElementById("glu");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;const g=c.getContext("2d"),W=c.width,H=c.height,D=devicePixelRatio;
+ const P=N.map((n,i)=>{const a=i/N.length*Math.PI*2+t*.6;return{x:W/2+Math.cos(a)*W*.32,y:H/2+Math.sin(a)*H*.3,z:Math.sin(a)}});
+ for(const[a,b]of E){const gr=g.createLinearGradient(P[a].x,P[a].y,P[b].x,P[b].y);gr.addColorStop(0,N[a][1]);gr.addColorStop(1,N[b][1]);g.strokeStyle=gr;g.lineWidth=3*D;g.shadowColor="#fff";g.shadowBlur=6;g.beginPath();g.moveTo(P[a].x,P[a].y);g.lineTo(P[b].x,P[b].y);g.stroke()}
+ P.forEach((p,i)=>{g.fillStyle=N[i][1];g.shadowColor=N[i][1];g.shadowBlur=14;g.beginPath();g.arc(p.x,p.y,(6+3*(p.z+1))*D,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#eee";g.font=`${10*D}px JetBrains Mono`;g.fillText(N[i][0],p.x+10*D,p.y+3*D)});
+ requestAnimationFrame(loop)})()})();
+</script>
+</body></html>

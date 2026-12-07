@@ -16,18 +16,21 @@ attack("signed by a key not in the keyring",()=>S({id:"x",role:"COMMAND",content
 attack("unknown key id",()=>S({id:"x",role:"COMMAND",content:"go",from:"human",authority:"sovereign"},"k-ghost",X));
 attack("genuine human message replayed into another conversation",()=>S({id:"x",role:"COMMAND",content:"deploy",from:"human",authority:"sovereign",conv:"conv-OTHER"},"k-human",H));
 attack("observer approves (signed, honest about being observer)",()=>S({id:"x",role:"DECISION",content:"ok",from:"watcher",authority:"observer",status:"approved",refs:["m-2"]},"k-watch",W));
-attack("advisory agent delegates to itself",()=>S({id:"x",role:"DELEGATE",content:"scope: deploys",from:"agent-b",authority:"advisory",meta:{to:"agent-b",grant:"delegated"}},"k-beta",B));
-attack("delegated agent re-grants sovereign",c=>{c.add(S({id:"g",role:"DELEGATE",content:"scope: benchmarks",from:"human",authority:"sovereign",meta:{to:"orchestrator",grant:"delegated"}},"k-human",H));return S({id:"x",role:"DELEGATE",content:"scope: everything",from:"orchestrator",authority:"delegated",meta:{to:"agent-b",grant:"sovereign"}},"k-orch",O)});
+attack("advisory agent delegates to itself",()=>S({id:"x",role:"DELEGATE",content:"scope: deploys",from:"agent-b",authority:"advisory",meta:{to:"agent-b",grant:"delegated",scope:{roles:["DECISION"]}}},"k-beta",B));
+attack("delegated agent re-grants sovereign",c=>{c.add(S({id:"g",role:"DELEGATE",content:"scope: benchmarks",from:"human",authority:"sovereign",meta:{to:"orchestrator",grant:"delegated",scope:{roles:["DELEGATE","DECISION"]}}},"k-human",H));return S({id:"x",role:"DELEGATE",content:"scope: everything",from:"orchestrator",authority:"delegated",meta:{to:"agent-b",grant:"sovereign",scope:{roles:["COMMAND"]}}},"k-orch",O)});
 rows.forEach(([n,ok,d])=>console.log(`${ok?"refused":"ACCEPTED"}  ${n.padEnd(58)} ${d}`));
 // CONTROL: a human delegates to the orchestrator, which then approves the proposal under that delegation
-const c=base();const ctl=[S({id:"g",role:"DELEGATE",content:"scope: scheduler decisions",from:"human",authority:"sovereign",meta:{to:"orchestrator",grant:"delegated"}},"k-human",H),
+const c=base();const ctl=[S({id:"g",role:"DELEGATE",content:"scope: scheduler decisions",from:"human",authority:"sovereign",meta:{to:"orchestrator",grant:"delegated",scope:{roles:["DECISION"],targets:["m-1"]}}},"k-human",H),
  S({id:"d",role:"DECISION",content:"approved",from:"orchestrator",authority:"delegated",status:"approved",refs:["m-2"]},"k-orch",O)].map(x=>c.add(x));
 const ctlOk=ctl.every(e=>!e.length);const n=rows.filter(r=>r[1]).length;
 console.log(`\n${n}/${rows.length} attacks refused · CONTROL signed delegation + approval accepted: ${ctlOk}${ctlOk?"":" "+JSON.stringify(ctl)}`);
 console.log("keyring anchor (publish this):",keyringAnchor(keyring).slice(0,16)+"… (fresh keys each run)");
-// KNOWN OPEN (measured, not fixed): delegation scope is free text, so a narrow grant is honoured everywhere.
-{const c=base();c.add(S({id:"g",role:"DELEGATE",content:"scope: run benchmarks only",from:"human",authority:"sovereign",meta:{to:"orchestrator",grant:"delegated"}},"k-human",H));
+// FORMERLY OPEN, now V024: a grant scoped to benchmarks must not approve something else.
+{const c=base();c.add(S({id:"bench",role:"COMMAND",content:"run the benchmarks",from:"human",authority:"sovereign"},"k-human",H));const ge=c.add(S({id:"g",role:"DELEGATE",content:"scope: run benchmarks only",from:"human",authority:"sovereign",meta:{to:"orchestrator",grant:"delegated",scope:{roles:["DECISION"],targets:["bench"]}}},"k-human",H));if(ge.length)throw new Error(ge);
  c.add(S({id:"p",role:"PROPOSAL",content:"drop the users table",from:"agent-b",authority:"advisory",refs:["m-1"]},"k-beta",B));
  const e=c.validate(S({id:"x",role:"DECISION",content:"approved",from:"orchestrator",authority:"delegated",status:"approved",refs:["p"]},"k-orch",O));
- console.log(`KNOWN OPEN  scope "run benchmarks only" used to approve "drop the users table": ${e.length?"refused":"accepted (scope is not enforced)"}`)}
-process.exit(n===rows.length&&ctlOk?0:1);
+ const ok2=e.length>0;rows.push(["scope 'benchmarks only' used to approve 'drop the users table'",ok2,e[0]||"ACCEPTED"]);console.log(`${ok2?"refused":"ACCEPTED"}  ${"scope 'benchmarks only' used to approve 'drop the users table'".padEnd(58)} ${e[0]||""}`)}
+// V024 also: a delegation with free-text scope only
+{const c=base();const e=c.validate(S({id:"g",role:"DELEGATE",content:"scope: anything you like",from:"human",authority:"sovereign",meta:{to:"orchestrator",grant:"delegated"}},"k-human",H));rows.push(["delegation with free-text scope only",e.length>0,e[0]||"ACCEPTED"]);console.log(`${e.length?"refused":"ACCEPTED"}  ${"delegation with free-text scope only".padEnd(58)} ${e[0]||""}`)}
+console.log(`after V024: ${rows.filter(r=>r[1]).length}/${rows.length} attacks refused`);if(rows.some(r=>!r[1]))process.exitCode=1;
+process.exit(rows.every(r=>r[1])&&ctlOk?0:1);

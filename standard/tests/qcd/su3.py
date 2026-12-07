@@ -27,3 +27,7 @@ def on2(t,u): return np.kron(t,I)+np.kron(I,u)
 nul=lambda G: 9-np.linalg.matrix_rank(np.vstack(G),tol=1e-9)
 print("singlets in 3x3 (two quarks):",nul([on2(t,t) for t in T]),"· in 3x3bar (quark + antiquark):",nul([on2(t,-t.conj()) for t in T]))
 json.dump({"casimir":{str(float(v)):int(c) for v,c in zip(vals,counts)},"singlet":[[n,list(d),c] for n,d,c in slots]},open("su3.json","w"))
+# gluons: quark (x) antiquark = 9 colour pairs; Casimir should split 8 + 1
+G2=[np.kron(t,I)+np.kron(I,-t.conj()) for t in T];C=sum(g@g for g in G2)
+ev2=np.round(np.linalg.eigvalsh(C),9);v2,c2=np.unique(ev2,return_counts=True)
+print("3 x 3bar (one ref edge = colour pair):",{float(v):int(c) for v,c in zip(v2,c2)})

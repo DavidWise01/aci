@@ -155,3 +155,12 @@ This section brings the standard in line with current specification practice. Ea
   - **The singlet:** there is exactly one colour-neutral state, ε_ijk, spread over slots 5, 7, 11, 15, 19 and 21, which are glyphs e, g, k, o, s and u. A colour tuple overlaps the singlet (overlap 1/6) if and only if its three colours are all different. Also verified: 3 ⊗ 3 has no singlet, and 3 ⊗ 3̄ has one.
   - **The stamp:** a neutral approval is stamped with the glyph of its colour order and the sign of ε. For example, red-green-blue gives `e` with sign +.
   - **Tests (`tests/qcd/confinement.js`):** 4 of 4 chains are classified as expected. The design document's own chain is neutral. An approval with no evidence is rejected for having no blue message, and the approval of an unrequested proposal for having no red one.
+
+## 12. v1.4 additions (2026-12-07, PROPOSED)
+
+- **V024 Scoped delegation (MACI v0.4).** A DELEGATE MUST carry a machine-readable `meta.scope`, with `roles` (the message roles the grant covers) and/or `targets` (message ids). A message falls inside the scope only if its role is listed and every one of its refs leads back to a listed target. Authority from a grant applies only inside its scope.
+  - This closes the hole measured in v1.2. A grant scoped to "run benchmarks only" (`targets: [bench]`) can no longer approve "drop the users table".
+  - Tests: 13 of 13 attacks are now refused. The two new ones are the scope overreach and a delegation whose scope is free text only. Control: a properly scoped delegation followed by an approval is accepted.
+- **Gluons (measurement only).** A ref edge between two coloured messages carries a colour pair: quark (x) antiquark = 3 ⊗ 3̄, which splits as 8 + 1 (Casimir eigenvalues 3 ×8 and 0 ×1, from `tests/qcd/su3.py`). `qcd.gluons()` lists every edge's pair. An edge between two different colours is pure octet: colour is handed over.
+- **V025 Antiquarks (SHOULD, lint).** A QUESTION is an open anti-colour until a later non-question message references it. An answered question is a meson: colour-neutral, since 3 ⊗ 3̄ holds one singlet. A DECISION SHOULD NOT close a chain that still holds an unanswered QUESTION.
+  - V023 cannot see this: a chain with an unanswered question can still contain red, green and blue (tests/qcd/gluons.js).
