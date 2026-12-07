@@ -1,0 +1,69 @@
+[
+ {
+  "name": "ACI Core",
+  "letter": "",
+  "status": "SPECIFIED",
+  "version": "0.2",
+  "spec": "spec/ACI-CORE.md",
+  "ext": null,
+  "collides": [
+   "ACI: Application Centric Infrastructure (networking)",
+   "ACI: three other AI-literature expansions listed in v0.1 §5"
+  ],
+  "core": null,
+  "seq": 0,
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "name": "HACI",
+  "letter": "H",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "HACI Defensive Publication (companion filing)",
+  "ext": ".haci",
+  "collides": [],
+  "core": "pending companion spec",
+  "seq": 1,
+  "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"
+ },
+ {
+  "name": "MACI",
+  "letter": "M",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".maci",
+  "collides": [
+   "MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"
+  ],
+  "core": null,
+  "seq": 2,
+  "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "core": null,
+  "seq": 3,
+  "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"
+ },
+ {
+  "name": "HACI",
+  "letter": "H",
+  "status": "RESERVED",
+  "version": "0.1",
+  "spec": "HACI Defensive Publication (companion filing)",
+  "ext": ".haci",
+  "collides": [],
+  "core": "pending companion spec",
+  "seq": 4,
+  "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"
+ }
+]

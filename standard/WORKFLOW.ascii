@@ -1,0 +1,36 @@
+ACI STANDARD · WORKFLOW · v0.3 · 2026-12-07
+legend: LIT = verified by a test that runs · AMBER = constructed or guessed · DEAD = disproven · [C] = caught by a control · [P] = caught by a person
+
+TRACK 1  namespace ~~> grammar (ABNF) ~~> rules N1-N5 ~~> LIT: grammar enforced by aci_check.js
+TRACK 2  registry ~~> append-only + hash chain R1-R3 ~~> LIT: 10/10 known-bad rejected, each by its own rule
+           ~~> shallow canonical JSON ~~> DEAD [P] (nested fields unhashed; tombstone 001)
+           ~~> recursive canonical JSON ~~> LIT: tests/bad/edited_nested.json rejected by R3
+           ~~> every-field mutation test ~~> 36/40 caught [C]: newest entry unprotected
+           ~~> R5 published HEAD ~~> LIT: 40/40 caught
+TRACK 3  Core principles ~~> five declarations + tests (ACI-CORE §4) ~~> LIT for structure; HACI is the first to fill them
+TRACK 4  HACI ~~> companion spec not in hand ~~> draft reconstruction ~~> AMBER: case convention and version header are guesses
+           ~~> parser + linter L1-L4 ~~> LIT: 11/11 HACI tests, including 4 known-bad
+TRACK 5  name collisions [nobody asked] ~~> MACI (anti-collusion voting) and DACI (decision framework) ~~> AMBER: disclosed under R4; renaming is the author's call
+TRACK 6  rule N2 [nobody asked] ~~> implied by N1 + R2 ~~> AMBER: kept as a restatement (finding F1)
+
+RETRACTED LIT
+  v0.2 "the chain catches any edit" ~~> true only for entries before the newest; replaced by R3 + R5
+
+SCOREBOARD
+  caught by a control: 1   (mutation test: newest entry unprotected)
+  caught by a person:  2   (shallow canonical JSON; the first reused-letter vector, which failed for the wrong reason)
+
+v0.4 · 2026-12-07 (appended)
+TRACK 4  HACI ~~> real spec + haci.py found in the author's repo ~~> draft reconstruction ~~> DEAD [P] (1 of 4 guessed rules right; tombstone 002)
+           ~~> exact JS port ~~> LIT: 98/98 repo documents, 300/300 fuzzed documents identical to haci.py
+           ~~> first fuzz run 172/300 [C] (Python whitespace, letter case, \w) ~~> fixed ~~> 177/300 [C] (lone CR = newline in Python text mode) ~~> fixed ~~> 300/300
+TRACK 7  HACI vs Markdown [nobody asked] ~~> 7/7 crafted divergences, 2/2 controls agree ~~> AMBER: 4 are security-relevant (authority hidden in code or comments)
+TRACK 8  registry ~~> appended HACI (Core filled; anchor NOT DEFINED), MACI (SPECIFIED, Core pending), DACI (still RESERVED) ~~> LIT: conforms, 73/73 mutations caught with HEAD
+TRACK 9  two expansions of HACI [nobody asked] ~~> AMBER: finding F6
+
+SCOREBOARD v0.4
+  caught by a control: 2   (fuzz: character classes; fuzz: lone CR)
+  caught by a person:  1   (the draft was superseded by the real spec)
+
+WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
+actually published anywhere outside this repo. Both are claims about the world, not about these files.

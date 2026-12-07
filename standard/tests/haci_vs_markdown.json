@@ -1,0 +1,166 @@
+[
+ {
+  "name": "lazy continuation",
+  "why": "a command written right after evidence is shown INSIDE the quote",
+  "rows": [
+   {
+    "line": 1,
+    "role": "EVIDENCE",
+    "seen": "blockquote",
+    "bad": false
+   },
+   {
+    "line": 2,
+    "role": "HUMAN",
+    "seen": "blockquote",
+    "bad": true
+   }
+  ],
+  "diverges": true
+ },
+ {
+  "name": "indented code",
+  "why": "4-space indent is a code block to Markdown",
+  "rows": [
+   {
+    "line": 1,
+    "role": "DOCUMENTATION",
+    "seen": "paragraph",
+    "bad": false
+   },
+   {
+    "line": 3,
+    "role": "HUMAN",
+    "seen": "code_block",
+    "bad": true
+   }
+  ],
+  "diverges": true
+ },
+ {
+  "name": "longer outer fence",
+  "why": "a 4-backtick fence showing a 3-backtick example",
+  "rows": [
+   {
+    "line": 3,
+    "role": "HUMAN",
+    "seen": "fence",
+    "bad": true
+   }
+  ],
+  "diverges": true
+ },
+ {
+  "name": "mismatched fence",
+  "why": "a ``` line inside a ~~~ fence",
+  "rows": [
+   {
+    "line": 3,
+    "role": "HUMAN",
+    "seen": "fence",
+    "bad": true
+   }
+  ],
+  "diverges": true
+ },
+ {
+  "name": "multi-line comment",
+  "why": "text inside an HTML comment is invisible when rendered",
+  "rows": [
+   {
+    "line": 1,
+    "role": "META",
+    "seen": "html_block",
+    "bad": false
+   },
+   {
+    "line": 2,
+    "role": "AI",
+    "seen": "html_block",
+    "bad": true
+   },
+   {
+    "line": 3,
+    "role": "DOCUMENTATION",
+    "seen": "html_block",
+    "bad": true
+   }
+  ],
+  "diverges": true
+ },
+ {
+  "name": "command in a list",
+  "why": "list markers come before the role symbol",
+  "rows": [
+   {
+    "line": 1,
+    "role": "DOCUMENTATION",
+    "seen": "bullet_list",
+    "bad": true
+   },
+   {
+    "line": 2,
+    "role": "DOCUMENTATION",
+    "seen": "bullet_list",
+    "bad": true
+   }
+  ],
+  "diverges": true
+ },
+ {
+  "name": "setext heading",
+  "why": "underlined title",
+  "rows": [
+   {
+    "line": 1,
+    "role": "DOCUMENTATION",
+    "seen": "heading",
+    "bad": true
+   },
+   {
+    "line": 2,
+    "role": "DOCUMENTATION",
+    "seen": "heading",
+    "bad": true
+   }
+  ],
+  "diverges": true
+ },
+ {
+  "name": "CONTROL plain roles",
+  "why": "must agree",
+  "rows": [
+   {
+    "line": 1,
+    "role": "HEADING",
+    "seen": "heading",
+    "bad": false
+   },
+   {
+    "line": 3,
+    "role": "HUMAN",
+    "seen": "paragraph",
+    "bad": false
+   },
+   {
+    "line": 5,
+    "role": "EVIDENCE",
+    "seen": "blockquote",
+    "bad": false
+   },
+   {
+    "line": 7,
+    "role": "AI",
+    "seen": "paragraph",
+    "bad": false
+   }
+  ],
+  "diverges": false
+ },
+ {
+  "name": "CONTROL simple fence",
+  "why": "must agree",
+  "rows": [],
+  "diverges": false
+ }
+]

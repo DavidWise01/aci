@@ -1,0 +1,128 @@
+# ACI Core — Namespace and Conformance Specification
+
+**Status:** Draft v0.2 (formalizes Defensive Publication v0.1, disclosed 2026-06-26)
+**Author:** David Lee Wise / Bridge-Burners LLC
+**Change log:** v0.1 (2026-06-26) prose disclosure · v0.2 (2026-12-07) normative form, grammar, registry, conformance tests. Append-only: earlier text is never edited; later versions add.
+
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read as described in RFC 2119.
+
+---
+
+## 1. Scope
+
+This document defines:
+- the ACI namespace (Artfully Crafted Intelligence);
+- the grammar of member names;
+- the registry that records members;
+- the five Core principles, restated as requirements a member specification can be checked against.
+
+It does not define any member's format. HACI is defined in its own companion specification.
+
+## 2. Member names
+
+### 2.1 Grammar (ABNF, RFC 5234)
+
+```
+member-name   = core-name / role-name
+core-name     = "ACI Core"             ; the empty role prefix
+role-name     = role-letter "ACI"
+role-letter   = %x41-5A                ; exactly one uppercase ASCII letter A–Z
+extension     = "." lower-role "aci"   ; e.g. .haci
+lower-role    = %x61-7A                ; the role letter, lowercased
+tool-name     = role-name SP tool-word *(SP tool-word)   ; e.g. "HACI Linter"
+tool-word     = %x41-5A *(%x61-7A / %x41-5A)
+```
+
+### 2.2 Rules
+
+- **N1.** A member name MUST match `role-name` or be exactly `ACI Core`.
+- **N2.** Each role letter MUST identify at most one member, forever. A letter MUST NOT be reused, even after deprecation.
+- **N3.** A member's file extension MUST be its role letter lowercased, followed by `aci`. ACI Core defines no file extension.
+- **N4.** A tool (Parser, Linter, Script, Language Server) is not a member. It MUST be named `<member> <Tool>` and MUST NOT take a role letter.
+- **N5.** At most 26 role members can exist. Any extension beyond 26 requires a new major version of this document.
+
+## 3. Registry
+
+### 3.1 Form
+
+The registry is an ordered list of entries. Each entry has these fields:
+
+| field     | type                         | rule |
+|-----------|------------------------------|------|
+| `seq`     | integer                      | starts at 0 and increases by 1 with each entry |
+| `name`    | member-name                  | N1 |
+| `letter`  | A–Z, or `""` for Core        | must match the name |
+| `status`  | `RESERVED` \| `SPECIFIED` \| `DEPRECATED` | see 3.2 |
+| `version` | string                       | each member is versioned independently |
+| `spec`    | URI or `null`                | MUST be non-null when `status` is `SPECIFIED` |
+| `collides`| list of strings              | known outside uses of the same name (see 3.3) |
+| `core`    | object                       | the declarations of section 4; MUST be present when `SPECIFIED` |
+| `prev`    | hex SHA-256                  | hash of the previous entry's canonical JSON; 64 zeros for `seq` 0 |
+
+### 3.2 Append-only rules
+
+- **R1.** Entries MUST NOT be deleted, edited or reordered. A change is made by appending a new entry with the same `name`.
+- **R2.** Status MAY move only forward: `RESERVED → SPECIFIED → DEPRECATED`, or `RESERVED → DEPRECATED`. It MUST NOT move backward.
+- **R3.** Each `prev` MUST equal the SHA-256 of the previous entry's canonical JSON (keys sorted, no whitespace). A broken chain means the registry has been edited and is non-conforming.
+
+### 3.3 Name collisions
+
+- **R4.** The `collides` field records known outside uses of the same name. A collision does not invalidate a member. It MUST be disclosed so that a reader can tell the meanings apart.
+
+## 4. Core principles as testable declarations
+
+Every `SPECIFIED` member MUST declare the following in its `core` object, and its specification MUST back each one:
+
+| Principle (v0.1)                 | Declaration key  | What it MUST state | How it is tested |
+|----------------------------------|------------------|--------------------|------------------|
+| 1. Deterministic communication   | `determinism`    | a parse function from bytes to attributed units | parsing the same bytes twice gives identical output, byte for byte |
+| 2. Explicit attribution          | `attribution`    | the closed set of roles, and how each unit gets exactly one role | every unit in the test vectors has exactly one role |
+| 3. Intent separated from evidence | `intentEvidence` | which constructs carry intent and which carry evidence | no construct appears in both sets |
+| 4. Minimal syntax, maximal compatibility | `compat` | the base format, and whether the member is a profile (every valid member document is a valid base document) | a profile's test documents load in a base-format parser |
+| 5. External anchoring            | `anchor`         | the hash or signature used to tie a document to outside proof | the stated digest of each test document reproduces |
+
+## 5. Conformance
+
+- A **registry** conforms when every entry passes N1–N3 and R1–R3, which `tools/aci_check.js` checks.
+- A **member specification** conforms when its registry entry has all five declarations and its test vectors pass the tests in section 4.
+- A conformance checker MUST reject the known-bad vectors in `tests/bad/`. A checker that accepts any of them is itself non-conforming.
+
+## 6. Initial registry (v0.2)
+
+| seq | name     | letter | status    | collides (disclosed) |
+|-----|----------|--------|-----------|----------------------|
+| 0   | ACI Core | —      | SPECIFIED | ACI (Application Centric Infrastructure, networking); ACI in AI literature (three expansions, listed in v0.1 §5) |
+| 1   | HACI     | H      | SPECIFIED | none known |
+| 2   | MACI     | M      | RESERVED  | MACI, Minimal Anti-Collusion Infrastructure (zero-knowledge private voting on Ethereum) |
+| 3   | DACI     | D      | RESERVED  | DACI, the Driver/Approver/Contributors/Informed decision framework |
+
+HACI's `core` declarations are left for the HACI specification to fill. Until then its entry is marked `"core": "pending companion spec"`, and the checker reports this as a warning rather than an error.
+
+## 7. Findings made while formalizing (v0.2)
+
+- **F1. N2 is not an independent rule.** The letter is the first character of the name (N1), so two members can share a letter only by sharing a name. Re-using a deprecated name means moving it from DEPRECATED back to RESERVED, and R2 already forbids that. N2 is kept as a readable restatement. The test `reused_letter` is caught by R2.
+- **F2. The v0.1 Core principles were not testable as written.** Section 4 turns each one into a declaration plus a test.
+- **F3. Two reserved names collide with established outside uses** (MACI, DACI). They are disclosed under R4. Renaming them is the author's decision.
+- **F4. The v0.1 tooling list (Script, Parser, Linter, Language Server, Registry) mixed tools in with members.** N4 separates them.
+
+## 8. Additions in v0.3 (2026-12-07)
+
+- **R5. Published HEAD.** The SHA-256 of the newest entry's canonical JSON (the HEAD) MUST be published somewhere outside the registry file, for example a git tag, a release note or the defensive-publication record. A checker given the published HEAD MUST reject a registry whose newest entry does not hash to it.
+- **F5. Why R5 exists.** R3 protects each entry through the entry that comes after it, so the newest entry has nothing protecting it. A test that changed every field of every entry, one at a time, caught 36 of 40 changes without a published HEAD; the 4 it missed were all in the newest entry. With the HEAD it caught 40 of 40 (`tests/mutate.js`).
+
+## 9. Additions in v0.4 (2026-12-07): HACI against its reference
+
+- **HACI conformance target.** The normative HACI text is `../haci/haci-spec.haci`; its reference implementation is `../haci/haci.py`. The `tools/haci.js` port MUST stay identical to the reference, which `tests/haci_diff.js` checks on every `.haci`, `.maci` and `.daci` file in the repository plus 300 fuzzed documents. Current result: 98/98 and 300/300.
+- **F6. Two expansions of HACI.** The namespace disclosure expands HACI as *Human Artfully Crafted Intelligence*; the HACI spec expands it as *Human-AI Collaborative Interchange*. The registry records both. The author should pick one.
+- **F7. HACI v0.1 does not define external anchoring** (Core principle 5). Its registry entry says so, and the checker warns.
+- **F8. Seven places where the role HACI assigns differs from what a Markdown reader sees** (`tests/haci_vs_markdown.js`, with 2 agreeing controls):
+  1. A `!` line written right after a `>` line renders inside the quote. The display shows a command as evidence.
+  2. A `!` line indented 4 spaces renders as a code block, yet HACI gives it HUMAN authority.
+  3. Inside a ```` fence, a ``` line closes HACI's fence early, so a `!` line shown as code gets HUMAN authority.
+  4. Inside a `~~~` fence, a ``` line does the same.
+  5. Lines inside a multi-line HTML comment are invisible when rendered, yet HACI gives them AI or DOCUMENTATION roles.
+  6. `- ! SHIP IT` in a list loses its command role and becomes DOCUMENTATION.
+  7. A setext heading (a title underlined with `===`) is read as DOCUMENTATION.
+
+  Cases 2–5 are a security concern: text that a reviewer sees as code or as nothing carries authority in the parse. The fix belongs in the HACI spec: fences close only on the same character with at least the same length (as in CommonMark), indented code and HTML comments are tracked, and list markers are stripped before the role symbol.
+- **Universal newlines.** `haci.py` opens files in Python text mode, so a lone CR also ends a line. The port matches this. The HACI spec does not say so, and it should.

@@ -1,0 +1,4 @@
+const fs=require("fs"),{check}=require("../tools/aci_check.js");let pass=0,fail=0;
+const good=check(JSON.parse(fs.readFileSync("registry/registry.json")));console.log(`registry.json -> ${good.ok?"CONFORMS":"FAILS"} (${good.warn.length} warning)`);good.ok?pass++:fail++;
+for(const f of fs.readdirSync("tests/bad").sort()){const r=check(JSON.parse(fs.readFileSync("tests/bad/"+f)));const want={deleted_entry:"R1",edited_history:"R3",edited_nested:"R3",letter_stolen:"N1",lowercase_letter:"N1",reused_letter:"R2",specified_no_spec:"3.1",status_backward:"R2",two_letter_prefix:"N1",wrong_extension:"N3"}[f.replace(".json","")];const caught=!r.ok&&r.err.some(e=>e.includes(want));caught?pass++:fail++;console.log(`known-bad ${f.padEnd(24)} -> ${caught?"rejected by "+want+": "+r.err.find(e=>e.includes(want)).split(": ").slice(1).join(": "):"WRONGLY ACCEPTED"}`)}
+console.log(`\n${pass} pass, ${fail} fail`);process.exit(fail?1:0);

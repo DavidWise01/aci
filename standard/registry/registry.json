@@ -1,0 +1,108 @@
+[
+ {
+  "name": "ACI Core",
+  "letter": "",
+  "status": "SPECIFIED",
+  "version": "0.2",
+  "spec": "spec/ACI-CORE.md",
+  "ext": null,
+  "collides": [
+   "ACI: Application Centric Infrastructure (networking)",
+   "ACI: three other AI-literature expansions listed in v0.1 §5"
+  ],
+  "core": null,
+  "seq": 0,
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "name": "HACI",
+  "letter": "H",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "HACI Defensive Publication (companion filing)",
+  "ext": ".haci",
+  "collides": [],
+  "core": "pending companion spec",
+  "seq": 1,
+  "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"
+ },
+ {
+  "name": "MACI",
+  "letter": "M",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".maci",
+  "collides": [
+   "MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"
+  ],
+  "core": null,
+  "seq": 2,
+  "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "core": null,
+  "seq": 3,
+  "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"
+ },
+ {
+  "name": "HACI",
+  "letter": "H",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "../haci/haci-spec.haci",
+  "ext": ".haci",
+  "collides": [
+   ".haci: binary formats (3D model data, humidity input) named in the HACI spec itself"
+  ],
+  "notes": "Expansion differs between documents: the namespace disclosure says Human Artfully Crafted Intelligence; the HACI spec says Human-AI Collaborative Interchange (finding F6). Reference parser ../haci/haci.py; the JS port tools/haci.js is identical on 98 repository documents and 300 fuzzed documents.",
+  "core": {
+   "determinism": "single pass, line by line, no lookahead (spec: Parser Behaviour); haci.py and tools/haci.js agree on 398 of 398 documents",
+   "attribution": "nine roles: HUMAN, HUMAN_QUESTION, AI, AI_QUESTION, DOCUMENTATION, EVIDENCE, CODE, HEADING, META; the first matching rule decides each line",
+   "intentEvidence": "intent = HUMAN, HUMAN_QUESTION, AI_QUESTION, AI; evidence = EVIDENCE (spec Rule 3: never a proposal or a command)",
+   "compat": "Markdown profile (spec: Compatibility); 7 known places where the parser role and the rendered Markdown disagree (tests/haci_vs_markdown.js, finding F8)",
+   "anchor": "NOT DEFINED in HACI v0.1 (finding F7)"
+  },
+  "seq": 4,
+  "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"
+ },
+ {
+  "name": "MACI",
+  "letter": "M",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "../maci/maci-design.haci",
+  "ext": ".maci",
+  "collides": [
+   "MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"
+  ],
+  "notes": "Design and reference implementation ../maci/maci.py present in this repository; Core declarations not yet audited.",
+  "core": "pending audit of maci-design.haci",
+  "seq": 5,
+  "prev": "dd718e2e6fdab87d35240aef272617080b4581c4dfe29a899c49c5d615df68a9"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "notes": "The project page marks DACI as BUILT in another domain of the corpus; no DACI specification or implementation is in this repository, so the registry keeps it RESERVED until one is linked.",
+  "core": null,
+  "seq": 6,
+  "prev": "e89cd9edc92115abea4eb97882a87a10454ffdc6a2bd861ae30aca621ce924b5"
+ }
+]

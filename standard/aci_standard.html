@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACI Core — the standard, formalized</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f1e9df}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0%,#3a2a1c 0%,#16110d 55%,#070504 100%);color:var(--ink);font:13px/1.5 'JetBrains Mono',monospace}
+header{padding:28px 32px 6px}h1{font:700 42px/1.08 'Playfair Display',serif;margin:6px 0}h1 i{font-weight:400;color:#ffcf7a}
+.tag{font-size:10px;letter-spacing:3px;color:#c2a98c;text-transform:uppercase}.orn{font-size:10px;color:#8f7a64}
+.eli5{margin:14px 32px;padding:22px 28px;border:2px solid #ffcf7a;border-radius:10px;background:linear-gradient(135deg,#3a2810,#140e07);box-shadow:0 0 34px #ffb43a33}
+.eli5 h2{font:700 26px 'Playfair Display',serif;margin:0 0 8px;color:#ffe2ad}.eli5 p{font-size:16px;line-height:1.65;margin:7px 0}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(250px,1fr));gap:10px;padding:10px 32px 24px;overflow-x:auto}
+.w{border-radius:10px;padding:14px;min-height:460px;display:flex;flex-direction:column;gap:7px}.w h3{margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.w1{background:linear-gradient(180deg,#4a3a20,#2b2215);border:1px solid #b08a4a}.w2{background:linear-gradient(180deg,#183a33,#11241f);border:1px solid #3f8f7a}
+.w3{background:linear-gradient(180deg,#3a3d42,#222428);border:1px solid #9aa3ad}.w4{background:linear-gradient(180deg,#4a1d14,#2a120d);border:1px solid #e0702e}
+.w5{background:linear-gradient(180deg,#14203f,#080b16);border:1px solid #4a63c9}
+.st{font-size:11px;margin:1px 0}pre{margin:0;white-space:pre-wrap;font-size:10.5px;background:#0007;padding:8px;border-radius:6px}
+.LIT{color:#7dff9a;text-shadow:0 0 8px #7dff9a88}.AMBER{color:#ffc04d;text-shadow:0 0 8px #ffc04d88}.DEAD{color:#ff5d5d;text-shadow:0 0 8px #ff5d5d88}
+button,input,select{font:inherit;font-size:11px;background:#1d0e08;color:var(--ink);border:1px solid #e0702e;border-radius:99px;padding:4px 10px;margin:2px;cursor:pointer}
+input{border-radius:6px;width:90px;cursor:text}button:hover{background:#3a1a0e}
+#log{flex:1;overflow:auto;max-height:200px}details{margin:6px 32px 20px}summary{cursor:pointer;color:#c2a98c}
+footer{padding:10px 32px 30px;color:#c2a98c;font-size:11px}
+</style></head><body>
+<header><div class="tag">Claude · formal standard · v0 · 2026-12-07</div>
+<h1>One letter. One meaning. Forever.<br><i>And a chain that tells on anyone who cheats.</i></h1>
+<div class="orn">[ornament: the 1960s print-ad headline, the warm glow and the spin of the ring and the helix. The checker, the hashes and every pass or fail are real and run in this page.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five</h2>
+<p>ACI is a <b>family name</b>. Each family member gets <b>one capital letter</b> in front: H for the one that talks to humans (HACI), M for machines (MACI), D for big groups (DACI). The letters are like <b>name tags</b>. Once a tag is given out, nobody else can ever wear it, even after the first owner retires.</p>
+<p>All the members are written in one <b>book</b>, the registry. You may only ever <b>add a page</b>, never erase one. Each page carries a <b>fingerprint of the page before it</b>. If someone sneaks back and changes an old page, its fingerprint stops matching, and the checker shouts.</p>
+<p>We tried to cheat the book <b>ten ways</b>: erasing a page, changing an old page, stealing a letter, using two letters, using a small letter, giving a retired name back, and more. The checker caught <b>every one</b>, each for its own reason.</p>
+<p>One cheat almost got through. The first fingerprint machine <b>skipped what was written inside the boxes</b> on a page, so you could change a member's promises without anyone noticing. We found it, fixed it, and buried the old machine in the graveyard with a note.</p>
+<p>Two of the reserved names are <b>already used by other people</b> for other things: MACI is a private-voting system, and DACI is a way teams decide things. That's allowed, but the book now says so out loud.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps</h3>
+<div class="st">Source: Defensive Publication v0.1, disclosed 2026-06-26. Formalized here as v0.2: grammar, registry, Core-as-tests.</div>
+<div class="st LIT">LIT · the registry conforms (1 warning: HACI's Core declarations wait for the companion spec)</div>
+<div class="st LIT">LIT · 10 of 10 known-bad registries rejected, each on its own named rule (tests/run.js, in Node, and again live in W4)</div>
+<div class="st LIT">LIT · the in-page SHA-256 matches Node's crypto on 7 of 7 test strings</div>
+<div class="st DEAD">DEAD · shallow canonical JSON: the first hash ignored nested keys, so Core declarations could be forged without breaking the chain. Caught by a person reviewing, not by a control. Tombstone 001.</div>
+<div class="st AMBER">AMBER · MACI and DACI both collide with established outside names. They are disclosed under R4; renaming is your call.</div>
+<div class="st AMBER">AMBER · rule N2 (no letter reuse) is not independent: N1 and R2 already imply it (finding F1)</div>
+<div class="st AMBER">AMBER · the HACI grammar is not formalized here; its companion spec and haci.py weren't in hand</div></div>
+<div class="w w2"><h3>W2 · Contributions · the rules</h3>
+<pre>
+member-name = "ACI Core" / role-letter "ACI"
+role-letter = %x41-5A        ; one A–Z
+extension   = "." lower-role "aci"
+tool-name   = role-name SP Tool  ; not a member
+
+N1 name fits the grammar; letter = first char
+N2 a letter is never reused   (= N1 + R2)
+N3 extension = letter + "aci"
+N4 tools are not members
+N5 26 members at most
+R1 append-only: no delete, edit, reorder
+R2 RESERVED → SPECIFIED → DEPRECATED, forward only
+R3 prev = SHA-256(canonical JSON of the previous entry)
+R4 disclose known name collisions
+§4 each Core principle → a declaration + a test
+</pre>
+<div class="st" style="color:#bfe3d6">Word flag: in standards writing, your "namespace" with "role-prefix letters" is a <b>controlled vocabulary</b> recorded in a <b>registry</b> (the way IANA keeps registries), and "grows by accretion, not revision" is an <b>append-only log</b>. Your terms fit, and the spec uses both.</div></div>
+<div class="w w3"><h3>W3 · 1D · the 26 letters</h3><canvas id="ring" style="width:100%;height:250px"></canvas>
+<div class="st">The whole alphabet of possible members on one ring. <span style="color:#7dff9a">green</span> = specified · <span style="color:#ffc04d">amber</span> = reserved · <span style="color:#ff5d5d">red outline</span> = collides with an outside name · grey = free. 23 letters remain.</div></div>
+<div class="w w4"><h3>W4 · 2D · run the checker, try to cheat</h3>
+<div><input id="nm" value="QACI"><select id="stt"><option>RESERVED</option><option>SPECIFIED</option><option>DEPRECATED</option></select><button id="add">append</button></div>
+<div><button id="tamper">edit an old page</button><button id="del">delete a page</button><button id="reset">reset</button></div>
+<div><select id="badsel"></select><button id="loadbad">load known-bad</button><button id="all">run all 10</button></div>
+<div id="log"></div></div>
+<div class="w w5"><h3>W5 · 3D · the chain · and what's left out</h3><canvas id="helix" style="width:100%;height:220px"></canvas>
+<div class="st" style="color:#aab8f0">Each bead is one registry page, and each link is a matching fingerprint. A broken link turns red.</div>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· HACI's grammar and its five Core declarations: they need the companion spec.<br>· External anchoring of the registry itself, for example sealing the newest hash somewhere public. R3 shows tampering inside the book, not a whole book swapped for another.<br>· The checker is in JavaScript. An I-13 port is the next first attempt if you want it.</div></div>
+</div>
+<details><summary>Full specification text (spec/ACI-CORE.md)</summary><pre id="spec"></pre></details>
+<footer>LEDGER · computed: 1 PDF read, 2 searches to confirm the name collisions, 1 GitHub account check, spec v0.2, checker, 10 known-bad vectors, in-page SHA-256 checked against Node, 1 nested-hash bug found and fixed · calls this turn: 17 · wasted: 2 (the first reused-letter test, which failed for the wrong reason; the run-all crash on one unbracketed message) · next: creating the repo and pushing these files, 2 calls once you approve.</footer>
+<script>
+function sha256hex(str){const b=new TextEncoder().encode(str);const K=[];let n=2;const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i==0)return false;return true};const H=[];
+ while(K.length<64){if(isP(n)){if(H.length<8)H.push((Math.sqrt(n)%1*2**32)>>>0);K.push((Math.cbrt(n)%1*2**32)>>>0)}n++}
+ const l=b.length,pad=new Uint8Array(((l+9+63)>>6)<<6);pad.set(b);pad[l]=0x80;const dv=new DataView(pad.buffer);dv.setUint32(pad.length-4,l*8>>>0);dv.setUint32(pad.length-8,Math.floor(l*8/2**32));
+ const r=(x,k)=>(x>>>k)|(x<<(32-k));const W=new Uint32Array(64);
+ for(let o=0;o<pad.length;o+=64){for(let i=0;i<16;i++)W[i]=dv.getUint32(o+i*4);for(let i=16;i<64;i++){const s0=r(W[i-15],7)^r(W[i-15],18)^(W[i-15]>>>3),s1=r(W[i-2],17)^r(W[i-2],19)^(W[i-2]>>>10);W[i]=(W[i-16]+s0+W[i-7]+s1)>>>0}
+  let[a,b2,c,d,e,f,g,h]=H;for(let i=0;i<64;i++){const t1=(h+(r(e,6)^r(e,11)^r(e,25))+((e&f)^(~e&g))+K[i]+W[i])>>>0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&b2)^(a&c)^(b2&c)))>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b2;b2=a;a=(t1+t2)>>>0}
+  [a,b2,c,d,e,f,g,h].forEach((v,i)=>H[i]=(H[i]+v)>>>0)}return H.map(v=>v.toString(16).padStart(8,"0")).join("")}
+
+
+const canon=o=>Array.isArray(o)?"["+o.map(canon).join(",")+"]":o&&typeof o==="object"?"{"+Object.keys(o).sort().map(k=>JSON.stringify(k)+":"+canon(o[k])).join(",")+"}":JSON.stringify(o);
+const sha=o=>sha256hex(canon(o));
+const NAME=/^(ACI Core|[A-Z]ACI)$/,ORDER={RESERVED:0,SPECIFIED:1,DEPRECATED:2};
+const CORE_KEYS=["determinism","attribution","intentEvidence","compat","anchor"];
+function check(reg){const err=[],warn=[];const letters=new Map(),last=new Map();
+ reg.forEach((e,i)=>{const at=`entry ${i} (${e.name})`;
+  if(e.seq!==i)err.push(`${at}: seq ${e.seq}, expected ${i} [R1]`);
+  if(!NAME.test(e.name||""))err.push(`${at}: name does not match the grammar [N1]`);
+  const L=e.name==="ACI Core"?"":(e.name||"")[0];if(e.letter!==L)err.push(`${at}: letter "${e.letter}" does not match name [N1]`);
+  if(letters.has(e.letter)&&letters.get(e.letter)!==e.name)err.push(`${at}: letter ${e.letter} already belongs to ${letters.get(e.letter)} [N2]`);letters.set(e.letter,e.name);
+  if(!(e.status in ORDER))err.push(`${at}: unknown status [3.1]`);
+  if(last.has(e.name)&&ORDER[e.status]<ORDER[last.get(e.name)])err.push(`${at}: status moved backward ${last.get(e.name)} → ${e.status} [R2]`);last.set(e.name,e.status);
+  if(e.status==="SPECIFIED"&&!e.spec)err.push(`${at}: SPECIFIED with no spec [3.1]`);
+  if(e.status==="SPECIFIED"&&e.name!=="ACI Core"){if(typeof e.core==="string")warn.push(`${at}: Core declarations ${e.core} [4]`);else{const miss=CORE_KEYS.filter(k=>!(e.core&&e.core[k]));if(miss.length)err.push(`${at}: missing Core declarations ${miss.join(", ")} [4]`)}}
+  if(e.ext!==undefined&&e.ext!==(L?"."+L.toLowerCase()+"aci":null))err.push(`${at}: extension ${e.ext} breaks the extension rule [N3]`);
+  const want=i===0?"0".repeat(64):sha(reg[i-1]);if(e.prev!==want)err.push(`${at}: hash chain broken [R3]`)});
+ return{ok:!err.length,err,warn}}
+function seal(entries){const out=[];entries.forEach((e,i)=>{out.push({...e,seq:i,prev:i?sha(out[i-1]):"0".repeat(64)})});return out}
+
+const REG0=[
+ {
+  "name": "ACI Core",
+  "letter": "",
+  "status": "SPECIFIED",
+  "version": "0.2",
+  "spec": "spec/ACI-CORE.md",
+  "ext": null,
+  "collides": [
+   "ACI: Application Centric Infrastructure (networking)",
+   "ACI: three other AI-literature expansions listed in v0.1 §5"
+  ],
+  "core": null,
+  "seq": 0,
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "name": "HACI",
+  "letter": "H",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "HACI Defensive Publication (companion filing)",
+  "ext": ".haci",
+  "collides": [],
+  "core": "pending companion spec",
+  "seq": 1,
+  "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"
+ },
+ {
+  "name": "MACI",
+  "letter": "M",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".maci",
+  "collides": [
+   "MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"
+  ],
+  "core": null,
+  "seq": 2,
+  "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "core": null,
+  "seq": 3,
+  "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"
+ }
+],BAD={"deleted_entry": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}], "edited_history": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "9.9", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 2, "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}], "edited_nested": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 2, "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}, {"name": "ZACI", "letter": "Z", "status": "SPECIFIED", "version": "1", "spec": "z.md", "ext": ".zaci", "collides": [], "core": {"determinism": "a", "attribution": "b", "intentEvidence": "c", "compat": "d", "anchor": "forged"}, "seq": 4, "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"}, {"name": "DACI", "letter": "D", "status": "DEPRECATED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 5, "prev": "383a21df57c62eeda35a88220a5f6c6a02e1e24689105c7d742f5725a8e11415"}], "letter_stolen": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 2, "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}, {"name": "HACI", "letter": "H", "status": "DEPRECATED", "version": "0.1", "spec": "x", "collides": [], "core": null, "seq": 4, "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"}, {"name": "MACI", "letter": "H", "status": "RESERVED", "version": "0", "spec": null, "collides": [], "core": null, "seq": 5, "prev": "211797e6dc24213921d5236d36baa1239081b3cee9a7ecd67c69ca4bcba1e5ce"}], "lowercase_letter": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 2, "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}, {"name": "xACI", "letter": "x", "status": "RESERVED", "version": "0", "spec": null, "collides": [], "core": null, "seq": 4, "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"}], "reused_letter": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 2, "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}, {"name": "MACI", "letter": "M", "status": "DEPRECATED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 4, "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0", "spec": null, "ext": ".maci", "collides": [], "core": null, "seq": 5, "prev": "c86505e639dbe9fd247e9ed964361d3428ab5c690c066ec5212ee4ac08b31136"}], "specified_no_spec": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 2, "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}, {"name": "DACI", "letter": "D", "status": "SPECIFIED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 4, "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"}], "status_backward": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 2, "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}, {"name": "HACI", "letter": "H", "status": "RESERVED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 4, "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"}], "two_letter_prefix": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 2, "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}, {"name": "QXACI", "letter": "Q", "status": "RESERVED", "version": "0", "spec": null, "collides": [], "core": null, "seq": 4, "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"}], "wrong_extension": [{"name": "ACI Core", "letter": "", "status": "SPECIFIED", "version": "0.2", "spec": "spec/ACI-CORE.md", "ext": null, "collides": ["ACI: Application Centric Infrastructure (networking)", "ACI: three other AI-literature expansions listed in v0.1 \u00a75"], "core": null, "seq": 0, "prev": "0000000000000000000000000000000000000000000000000000000000000000"}, {"name": "HACI", "letter": "H", "status": "SPECIFIED", "version": "0.1", "spec": "HACI Defensive Publication (companion filing)", "ext": ".haci", "collides": [], "core": "pending companion spec", "seq": 1, "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"}, {"name": "MACI", "letter": "M", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".maci", "collides": ["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"], "core": null, "seq": 2, "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"}, {"name": "DACI", "letter": "D", "status": "RESERVED", "version": "0.0", "spec": null, "ext": ".daci", "collides": ["DACI: Driver/Approver/Contributors/Informed decision framework"], "core": null, "seq": 3, "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"}, {"name": "TACI", "letter": "T", "status": "RESERVED", "version": "0", "spec": null, "ext": ".tac", "collides": [], "core": null, "seq": 4, "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"}]};document.getElementById("spec").textContent="# ACI Core \u2014 Namespace and Conformance Specification\n\n**Status:** Draft v0.2 (formalizes Defensive Publication v0.1, disclosed 2026-06-26)\n**Author:** David Lee Wise / Bridge-Burners LLC\n**Change log:** v0.1 (2026-06-26) prose disclosure \u00b7 v0.2 (2026-12-07) normative form, grammar, registry, conformance tests. Append-only: earlier text is never edited; later versions add.\n\nThe key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read as described in RFC 2119.\n\n---\n\n## 1. Scope\n\nThis document defines:\n- the ACI namespace (Artfully Crafted Intelligence);\n- the grammar of member names;\n- the registry that records members;\n- the five Core principles, restated as requirements a member specification can be checked against.\n\nIt does not define any member's format. HACI is defined in its own companion specification.\n\n## 2. Member names\n\n### 2.1 Grammar (ABNF, RFC 5234)\n\n```\nmember-name   = core-name / role-name\ncore-name     = \"ACI Core\"             ; the empty role prefix\nrole-name     = role-letter \"ACI\"\nrole-letter   = %x41-5A                ; exactly one uppercase ASCII letter A\u2013Z\nextension     = \".\" lower-role \"aci\"   ; e.g. .haci\nlower-role    = %x61-7A                ; the role letter, lowercased\ntool-name     = role-name SP tool-word *(SP tool-word)   ; e.g. \"HACI Linter\"\ntool-word     = %x41-5A *(%x61-7A / %x41-5A)\n```\n\n### 2.2 Rules\n\n- **N1.** A member name MUST match `role-name` or be exactly `ACI Core`.\n- **N2.** Each role letter MUST identify at most one member, forever. A letter MUST NOT be reused, even after deprecation.\n- **N3.** A member's file extension MUST be its role letter lowercased, followed by `aci`. ACI Core defines no file extension.\n- **N4.** A tool (Parser, Linter, Script, Language Server) is not a member. It MUST be named `<member> <Tool>` and MUST NOT take a role letter.\n- **N5.** At most 26 role members can exist. Any extension beyond 26 requires a new major version of this document.\n\n## 3. Registry\n\n### 3.1 Form\n\nThe registry is an ordered list of entries. Each entry has these fields:\n\n| field     | type                         | rule |\n|-----------|------------------------------|------|\n| `seq`     | integer                      | starts at 0 and increases by 1 with each entry |\n| `name`    | member-name                  | N1 |\n| `letter`  | A\u2013Z, or `\"\"` for Core        | must match the name |\n| `status`  | `RESERVED` \\| `SPECIFIED` \\| `DEPRECATED` | see 3.2 |\n| `version` | string                       | each member is versioned independently |\n| `spec`    | URI or `null`                | MUST be non-null when `status` is `SPECIFIED` |\n| `collides`| list of strings              | known outside uses of the same name (see 3.3) |\n| `core`    | object                       | the declarations of section 4; MUST be present when `SPECIFIED` |\n| `prev`    | hex SHA-256                  | hash of the previous entry's canonical JSON; 64 zeros for `seq` 0 |\n\n### 3.2 Append-only rules\n\n- **R1.** Entries MUST NOT be deleted, edited or reordered. A change is made by appending a new entry with the same `name`.\n- **R2.** Status MAY move only forward: `RESERVED \u2192 SPECIFIED \u2192 DEPRECATED`, or `RESERVED \u2192 DEPRECATED`. It MUST NOT move backward.\n- **R3.** Each `prev` MUST equal the SHA-256 of the previous entry's canonical JSON (keys sorted, no whitespace). A broken chain means the registry has been edited and is non-conforming.\n\n### 3.3 Name collisions\n\n- **R4.** The `collides` field records known outside uses of the same name. A collision does not invalidate a member. It MUST be disclosed so that a reader can tell the meanings apart.\n\n## 4. Core principles as testable declarations\n\nEvery `SPECIFIED` member MUST declare the following in its `core` object, and its specification MUST back each one:\n\n| Principle (v0.1)                 | Declaration key  | What it MUST state | How it is tested |\n|----------------------------------|------------------|--------------------|------------------|\n| 1. Deterministic communication   | `determinism`    | a parse function from bytes to attributed units | parsing the same bytes twice gives identical output, byte for byte |\n| 2. Explicit attribution          | `attribution`    | the closed set of roles, and how each unit gets exactly one role | every unit in the test vectors has exactly one role |\n| 3. Intent separated from evidence | `intentEvidence` | which constructs carry intent and which carry evidence | no construct appears in both sets |\n| 4. Minimal syntax, maximal compatibility | `compat` | the base format, and whether the member is a profile (every valid member document is a valid base document) | a profile's test documents load in a base-format parser |\n| 5. External anchoring            | `anchor`         | the hash or signature used to tie a document to outside proof | the stated digest of each test document reproduces |\n\n## 5. Conformance\n\n- A **registry** conforms when every entry passes N1\u2013N3 and R1\u2013R3, which `tools/aci_check.js` checks.\n- A **member specification** conforms when its registry entry has all five declarations and its test vectors pass the tests in section 4.\n- A conformance checker MUST reject the known-bad vectors in `tests/bad/`. A checker that accepts any of them is itself non-conforming.\n\n## 6. Initial registry (v0.2)\n\n| seq | name     | letter | status    | collides (disclosed) |\n|-----|----------|--------|-----------|----------------------|\n| 0   | ACI Core | \u2014      | SPECIFIED | ACI (Application Centric Infrastructure, networking); ACI in AI literature (three expansions, listed in v0.1 \u00a75) |\n| 1   | HACI     | H      | SPECIFIED | none known |\n| 2   | MACI     | M      | RESERVED  | MACI, Minimal Anti-Collusion Infrastructure (zero-knowledge private voting on Ethereum) |\n| 3   | DACI     | D      | RESERVED  | DACI, the Driver/Approver/Contributors/Informed decision framework |\n\nHACI's `core` declarations are left for the HACI specification to fill. Until then its entry is marked `\"core\": \"pending companion spec\"`, and the checker reports this as a warning rather than an error.\n\n## 7. Findings made while formalizing (v0.2)\n\n- **F1. N2 is not an independent rule.** The letter is the first character of the name (N1), so two members can share a letter only by sharing a name. Re-using a deprecated name means moving it from DEPRECATED back to RESERVED, and R2 already forbids that. N2 is kept as a readable restatement. The test `reused_letter` is caught by R2.\n- **F2. The v0.1 Core principles were not testable as written.** Section 4 turns each one into a declaration plus a test.\n- **F3. Two reserved names collide with established outside uses** (MACI, DACI). They are disclosed under R4. Renaming them is the author's decision.\n- **F4. The v0.1 tooling list (Script, Parser, Linter, Language Server, Registry) mixed tools in with members.** N4 separates them.\n";
+let reg=JSON.parse(JSON.stringify(REG0));const log=document.getElementById("log");
+const show=(title,r)=>{log.innerHTML=`<div class="st"><b>${title}</b></div>`+(r.ok?`<div class="st LIT">CONFORMS</div>`:`<div class="st DEAD">DOES NOT CONFORM</div>`)+r.err.map(e=>`<div class="st DEAD">✗ ${e}</div>`).join("")+r.warn.map(w=>`<div class="st AMBER">⚠ ${w}</div>`).join("")+`<div class="st" style="color:#c9b">${reg.length} pages</div>`+log.innerHTML.slice(0,0)};
+const run=t=>show(t,check(reg));
+document.getElementById("add").onclick=()=>{const n=document.getElementById("nm").value,L=n==="ACI Core"?"":n[0];const e={name:n,letter:L,status:document.getElementById("stt").value,version:"0",spec:document.getElementById("stt").value==="SPECIFIED"?"spec.md":null,ext:L?"."+L.toLowerCase()+"aci":null,collides:[],core:null,seq:reg.length};e.prev=sha(reg[reg.length-1]);reg.push(e);run(`appended ${n}`)};
+document.getElementById("tamper").onclick=()=>{reg[1]={...reg[1],version:"9.9"};run("edited page 1 (HACI version → 9.9)")};
+document.getElementById("del").onclick=()=>{reg.splice(2,1);run("deleted page 2")};
+document.getElementById("reset").onclick=()=>{reg=JSON.parse(JSON.stringify(REG0));run("the shipped registry")};
+const bs=document.getElementById("badsel");Object.keys(BAD).forEach(k=>bs.add(new Option(k,k)));
+document.getElementById("loadbad").onclick=()=>{reg=JSON.parse(JSON.stringify(BAD[bs.value]));run("known-bad: "+bs.value)};
+document.getElementById("all").onclick=()=>{const rows=Object.entries(BAD).map(([k,v])=>{const r=check(v);return`<div class="st ${r.ok?"DEAD":"LIT"}">${r.ok?"✗ ACCEPTED":"✓ rejected"} · ${k} · ${r.err[0]?(r.err[0].match(/\[[^\]]+\]$/)||[""])[0]:""}</div>`});const caught=Object.values(BAD).filter(v=>!check(v).ok).length;log.innerHTML=`<div class="st"><b>${caught} / ${rows.length} known-bad registries rejected</b></div>`+rows.join("")};
+run("the shipped registry");
+const cv=id=>{const c=document.getElementById(id);c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;return[c.getContext("2d"),c.width,c.height]};let t=0;
+(function loop(){t+=.008;const D=devicePixelRatio;
+ {const[g,W,H]=cv("ring");const st={};reg.forEach(e=>{if(e.letter)st[e.letter]={s:e.status,c:(e.collides||[]).length>0}});
+  const items=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map((L,i)=>{const a=i/26*Math.PI*2+t;return{L,x:Math.cos(a),z:Math.sin(a),y:Math.sin(a*2+t)*.15}}).sort((a,b)=>a.z-b.z);
+  for(const o of items){const s=.55+.45*(o.z+1)/2,X=W/2+o.x*W*.4,Y=H/2+o.z*H*.22+o.y*H*.2,S=st[o.L];g.globalAlpha=.35+.65*(o.z+1)/2;
+   g.fillStyle=!S?"#8a8f96":S.s==="SPECIFIED"?"#7dff9a":S.s==="RESERVED"?"#ffc04d":"#9a7a7a";g.shadowColor=g.fillStyle;g.shadowBlur=S?14:0;g.font=`700 ${22*s*D}px JetBrains Mono`;g.fillText(o.L,X-7*D,Y);
+   if(S&&S.c){g.strokeStyle="#ff5d5d";g.lineWidth=1.5*D;g.beginPath();g.arc(X,Y-7*D*s,15*s*D,0,7);g.stroke()}}g.globalAlpha=1;g.shadowBlur=0;
+  g.fillStyle="#f1e9df";g.font=`${11*D}px JetBrains Mono`;g.fillText("ACI Core",W/2-28*D,H/2+4*D)}
+ {const[g,W,H]=cv("helix");const n=reg.length;const ok=reg.map((e,i)=>e.prev===(i===0?"0".repeat(64):sha(reg[i-1])));
+  const P=reg.map((e,i)=>{const a=i*1.3+t*1.5;return{X:W*.12+i*(W*.76)/Math.max(1,n-1),Y:H/2+Math.sin(a)*H*.25,z:Math.cos(a)}});
+  for(let i=1;i<n;i++){g.strokeStyle=ok[i]?"#5a8cff":"#ff5d5d";g.shadowColor=g.strokeStyle;g.shadowBlur=10;g.lineWidth=(ok[i]?2:4)*D;g.beginPath();g.moveTo(P[i-1].X,P[i-1].Y);g.lineTo(P[i].X,P[i].Y);g.stroke()}
+  P.forEach((p,i)=>{g.fillStyle=ok[i]?"#cfe0ff":"#ff5d5d";g.shadowBlur=14;g.beginPath();g.arc(p.X,p.Y,(5+3*(p.z+1))*D,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#aab8f0";g.font=`${10*D}px JetBrains Mono`;g.fillText(reg[i].name,p.X-14*D,p.Y+22*D)})}
+ requestAnimationFrame(loop)})();
+</script>
+<!-- ================= v0+1 · 2026-12-07 · appended; v0 above untouched ================= -->
+<header style="border-top:2px dashed #e0702e;margin-top:20px"><div class="tag">v0+1 · 2026-12-07 · standard v0.3</div>
+<h1 style="font-size:36px">The last page had no guard.<br><i>Now it does. And HACI can talk.</i></h1>
+<div class="orn">[ornament: the headline, the glow, the turning board. The parser, the mutation counts and the hashes are real and run in this page.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 2</h2>
+<p>Each page in the book carries the fingerprint of the page before it. So who guards the <b>newest page</b>? <b>Nobody</b> did. We changed every box on every page, one at a time, <b>40 changes</b>. The book caught <b>36</b>. The 4 it missed were all on the newest page.</p>
+<p>The fix: write the newest page's fingerprint <b>somewhere else</b>, outside the book, like a sticky note on the fridge. That note is the <b>HEAD</b>. With the HEAD, the book catches <b>40 out of 40</b>.</p>
+<p>We also taught the family's first member, <b>HACI</b>, to read. Every line of a HACI note gets <b>one job</b>: a <b>!</b> line is a person giving an order, a <b>?</b> line is a question, a <b>&gt;</b> line is proof, a <b>#</b> line is a title. A plain line starting with a <b>capital</b> letter is documentation; one starting with a <b>small</b> letter is the AI talking.</p>
+<p>Big honest catch: HACI's real rulebook wasn't in our hands, only a short description of it. So the capital-letter versus small-letter rule is <b>our best guess</b>. The real rulebook wins wherever it disagrees.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v0.3)</h3>
+<div class="st LIT">LIT · every-field mutation test: 36 of 40 caught without a published HEAD, 40 of 40 with it (tests/mutate.js)</div>
+<div class="st DEAD">RETRACTED LIT · v0.2's "the chain catches any edit" was true only for pages before the newest. Replaced by R3 + R5. [caught by a control]</div>
+<div class="st LIT">LIT · HACI draft: 11 of 11 tests pass, including determinism, CRLF/LF giving the same parse, markdown-it compatibility, and 4 known-bad files rejected by L1–L4</div>
+<div class="st AMBER">AMBER · HACI's case convention (capital = documentation, small = AI) and its version header are guesses from the namespace PDF</div>
+<div class="st AMBER">AMBER · the repo isn't created yet: GitHub refused (403, "Resource not accessible by integration"). The files are ready to push.</div>
+<div class="st LIT">LIT · L3 rests on real Markdown behaviour: a "!" line written right under a "&gt;" line renders inside the quote (lazy continuation), so intent would hide in evidence</div></div>
+<div class="w w2"><h3>W2 · Contributions · v0.3</h3>
+<pre>
+R5  HEAD = SHA-256(canonical JSON of the newest entry)
+    published outside the registry;
+    a checker given HEAD must reject a mismatch
+F5  R3 guards entry i by entry i+1,
+    so the newest entry has no guard
+
+HACI draft roles (first matching rule wins):
+ ```  CODE      #  HEADING
+ &gt;    EVIDENCE  !  COMMAND   ?  QUESTION
+ Aa…  DOC [guess]   aa…  AI [guess]
+lint  L1 no header  L2 open fence
+      L3 intent inside evidence
+      L4 no letters to attribute
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the 40 mutations</h3><canvas id="mut1" style="width:100%;height:120px"></canvas>
+<div><button id="hd">published HEAD: ON</button></div><div class="st" id="mutres"></div>
+<div class="st">Each tick is one changed field. <span class="LIT">green</span> = the checker caught it, <span class="DEAD">red</span> = it got through. Turn HEAD off to watch the newest page lose its guard.</div></div>
+<div class="w w4"><h3>W4 · 2D · write HACI, watch every line get its job</h3>
+<textarea id="hx" spellcheck="false" style="width:100%;height:150px;background:#0008;color:#f1e9df;border:1px solid #e0702e;border-radius:6px;font:11px JetBrains Mono"></textarea>
+<div id="hout" style="flex:1;overflow:auto;max-height:190px"></div></div>
+<div class="w w5"><h3>W5 · 3D · the mutation board · and what's left out</h3><canvas id="mut3" style="width:100%;height:200px"></canvas>
+<div class="st" style="color:#aab8f0">4 registry pages × 10 fields, turning. Red cubes are changes that slipped through.</div>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· Where HEAD gets published: a git tag on the repo once it exists, and a line in the next defensive-publication filing.<br>· HACI's real companion spec.<br>· MACI and DACI: reserved, nothing to test yet.</div></div>
+</div>
+<footer>LEDGER v0+1 · computed: repo creation tried (refused, 403), every-field mutation test, R5 + HEAD, HACI draft spec, parser and 11 tests, markdown-it compatibility check, WORKFLOW.ascii, README, package.json · calls this turn: 9 · wasted: 1 (the refused repo creation) · next: pushing about 30 files once the empty repo exists, 2 calls.</footer>
+<script>
+const HDR=/^<!--\s*haci:\s*0\.1\s*-->$/;
+function parse(text){const src=text.replace(/\r\n/g,"\n"),lines=src.split("\n"),units=[],errs=[];let fence=null,buf=null,start=0,seenHdr=false,inEv=false;
+ lines.forEach((raw,i)=>{const n=i+1,l=raw.replace(/^ {0,3}/,"");
+  if(fence){buf.push(raw);if(l.startsWith(fence)&&l.slice(fence.length).trim()===""){units.push({line:start,role:"CODE",text:buf.join("\n")});fence=null}return}
+  if(raw.trim()===""){inEv=false;return}
+  if(!seenHdr&&!units.length&&HDR.test(raw.trim())){seenHdr=true;return}
+  const f=l.match(/^(`{3,}|~{3,})/);if(f){fence=f[1];buf=[raw];start=n;return}
+  let role;if(l.startsWith("#"))role="HEADING";else if(l.startsWith(">")){role="EVIDENCE";inEv=true}
+  else if(l.startsWith("!")||l.startsWith("?")){role=l[0]==="!"?"COMMAND":"QUESTION";if(inEv)errs.push({code:"L3",line:n,msg:"intent line inside an evidence block"})}
+  else{const m=l.match(/\p{L}/u);if(!m){errs.push({code:"L4",line:n,msg:"no alphabetic character; the case convention cannot attribute this line"});return}
+   role=m[0]!==m[0].toUpperCase()?"AI":"DOC"}
+  if(role!=="EVIDENCE")inEv=false;units.push({line:n,role,text:raw})});
+ if(fence)errs.push({code:"L2",line:start,msg:"code fence never closed"});
+ if(!seenHdr)errs.unshift({code:"L1",line:1,msg:"missing version header <!-- haci: 0.1 -->"});
+ return{units,errs,anchor:sha256hex(src)}}
+
+(()=>{const R=[
+ {
+  "name": "ACI Core",
+  "letter": "",
+  "status": "SPECIFIED",
+  "version": "0.2",
+  "spec": "spec/ACI-CORE.md",
+  "ext": null,
+  "collides": [
+   "ACI: Application Centric Infrastructure (networking)",
+   "ACI: three other AI-literature expansions listed in v0.1 §5"
+  ],
+  "core": null,
+  "seq": 0,
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "name": "HACI",
+  "letter": "H",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "HACI Defensive Publication (companion filing)",
+  "ext": ".haci",
+  "collides": [],
+  "core": "pending companion spec",
+  "seq": 1,
+  "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"
+ },
+ {
+  "name": "MACI",
+  "letter": "M",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".maci",
+  "collides": [
+   "MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"
+  ],
+  "core": null,
+  "seq": 2,
+  "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "core": null,
+  "seq": 3,
+  "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"
+ }
+];const HEAD=sha(R[R.length-1]);let useHead=true;const COL={CODE:"#9aa3ad",HEADING:"#ffcf7a",EVIDENCE:"#5a8cff",COMMAND:"#ff8a1f",QUESTION:"#b54dff",DOC:"#f1e9df",AI:"#7dff9a"};
+const bump=v=>v===null?"x":typeof v==="string"?v+"·":typeof v==="number"?v+1:Array.isArray(v)?[...v,"x"]:typeof v==="object"?{...v,x:1}:!v;
+const ck=(m)=>{const r=check(m);if(useHead&&sha(m[m.length-1])!==HEAD)r.ok=false;return r.ok};
+let cells=[];const runMut=()=>{cells=[];R.forEach((e,i)=>Object.keys(e).forEach((k,j)=>{const m=JSON.parse(JSON.stringify(R));m[i]={...m[i],[k]:bump(m[i][k])};cells.push({i,j,k,caught:!ck(m)})}));
+ const c=cells.filter(x=>x.caught).length;document.getElementById("mutres").innerHTML=`<b class="${c===cells.length?"LIT":"DEAD"}">${c} / ${cells.length} caught</b> · missed: ${cells.filter(x=>!x.caught).map(x=>R[x.i].name+"."+x.k).join(", ")||"none"}`};
+document.getElementById("hd").onclick=e=>{useHead=!useHead;e.target.textContent="published HEAD: "+(useHead?"ON":"OFF");runMut()};runMut();
+const hx=document.getElementById("hx");hx.value="<!-- haci: 0.1 -->\n# Build notes\n\n! Formalize the registry and run the checker.\n? Does the chain catch an edit to the newest entry?\nthe newest entry was unprotected until a published HEAD was added.\n> field mutations caught: 40/40 with HEAD, 36/40 without\nResults are recorded in the spec, section 8.\n\n```js\nnode tests/mutate.js\n```\n";const lint=()=>{const r=parse(hx.value);document.getElementById("hout").innerHTML=r.units.map(u=>`<div class="st"><span style="color:${COL[u.role]};text-shadow:0 0 6px ${COL[u.role]}">${u.role.padEnd(9," ").replace(/ /g,"&nbsp;")}</span> ${u.text.split("\n")[0].replace(/</g,"&lt;")}</div>`).join("")+r.errs.map(e=>`<div class="st DEAD">${e.code} line ${e.line}: ${e.msg.replace(/</g,"&lt;")}</div>`).join("")+`<div class="st" style="color:#8f7a64">anchor ${r.anchor.slice(0,24)}…</div>`};hx.oninput=lint;lint();
+const cv=id=>{const c=document.getElementById(id);c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;return[c.getContext("2d"),c.width,c.height]};let t=0;
+(function loop(){t+=.01;const D=devicePixelRatio;
+ {const[g,W,H]=cv("mut1");const n=cells.length;cells.forEach((c,x)=>{const X=8*D+x*(W-16*D)/n,h=H*.55*(.7+.3*Math.sin(t*2+x*.4));g.fillStyle=c.caught?"#7dff9a":"#ff5d5d";g.shadowColor=g.fillStyle;g.shadowBlur=c.caught?4:14;g.fillRect(X,(H-h)/2,(W-16*D)/n-2*D,h)});g.shadowBlur=0}
+ {const[g,W,H]=cv("mut3");const pr=(x,y,z)=>{const a=t*.5,X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),s=1/(1+Z*.25);return[W/2+X*W*.09*s,H/2+(y-Z*.35)*H*.11*s,Z]};
+  cells.map(c=>({c,p:pr(c.j-4.5,c.i*1.4-2.1,0)})).sort((a,b)=>b.p[2]-a.p[2]).forEach(({c,p})=>{const s=(c.caught?5:8)*D;g.fillStyle=c.caught?"#3f8f5a":"#ff5d5d";g.shadowColor=g.fillStyle;g.shadowBlur=c.caught?0:16;g.fillRect(p[0]-s/2,p[1]-s/2,s,s)});g.shadowBlur=0;
+  R.forEach((e,i)=>{const p=pr(-6,i*1.4-2.1,0);g.fillStyle="#aab8f0";g.font=`${9*D}px JetBrains Mono`;g.fillText(e.name,p[0]-30*D,p[1]+3*D)})}
+ requestAnimationFrame(loop)})()})();
+</script>
+
+<!-- ================= v0+2 · 2026-12-07 · appended; v0 and v0+1 above untouched ================= -->
+<header style="border-top:2px dashed #73b3a3;margin-top:20px"><div class="tag">v0+2 · 2026-12-07 · standard v0.4 · moved into the aci repository</div>
+<h1 style="font-size:36px">We stopped guessing.<br><i style="color:#9fe0cf">We found the real rulebook, and matched it line for line.</i></h1>
+<div class="orn">[ornament: the headline and the turning letters. Every parse below is the exact port of the reference parser, running in this page.]</div></header>
+<section class="eli5" style="border-color:#73b3a3;background:linear-gradient(135deg,#10302a,#08120f)"><h2 style="color:#c8f2e6">Explain it like I'm five, part 3</h2>
+<p>Last time we had to <b>guess</b> HACI's rules. Then we found the real rulebook in your own repository. Our guesses got <b>1 rule right out of 4</b>. So we threw the guesses in the graveyard.</p>
+<p>We rewrote the reader to copy the real one <b>exactly</b>. Then we fed both readers the same <b>398 documents</b>: 98 real ones from the repo and 300 made of random junk. They gave <b>the same answer every single time</b>. Getting there took two tries: Python treats some odd spaces and letters differently, and treats a lone "carriage return" as a new line.</p>
+<p>Then we found something sneaky. HACI looks at each line by itself, but Markdown (the way the page actually <b>looks</b>) sometimes groups lines. So a line can be a <b>boss's order</b> to the parser while it <b>looks like a code example</b>, or is <b>completely invisible</b>, on the screen. We found <b>7 such tricks</b>. 4 of them could hide an order where a person checking the page wouldn't see one.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v0.4)</h3>
+<div class="st LIT">LIT · JS port = haci.py on 98/98 repo documents and 300/300 fuzzed documents</div>
+<div class="st DEAD">DEAD · my HACI draft: 1 of 4 guessed rules right (tombstone 002) [caught by a person]</div>
+<div class="st LIT">LIT · registry appended: HACI (Core filled), MACI (specified), DACI (reserved); conforms; 73/73 mutations caught</div>
+<div class="st AMBER">AMBER · HACI v0.1 defines no external anchoring (Core principle 5), finding F7</div>
+<div class="st AMBER">AMBER · HACI has two expansions: "Human Artfully Crafted Intelligence" and "Human-AI Collaborative Interchange", finding F6</div>
+<div class="st AMBER">AMBER · the project page says DACI is BUILT, but nothing for DACI is in this repo, so the registry keeps it RESERVED</div></div>
+<div class="w w2"><h3>W2 · Contributions · the real rules</h3>
+<pre>
+order (first match wins)
+ 1 !  HUMAN    (!? → HUMAN_QUESTION)
+ 2 ?  case of body: Aa → HUMAN_QUESTION
+                    aa → AI_QUESTION
+      ?! → HUMAN_QUESTION
+ 3 &gt;  EVIDENCE
+ 4 ```/~~~ CODE  (any fence closes)
+ 5 #{1,6}+space  HEADING
+ + &lt;!--  META   (in the code, not the spec)
+ 6 first letter Aa → DOCUMENTATION
+              aa → AI
+ 7 no letters → DOCUMENTATION
+header  &lt;!-- HACI v0.1 --&gt;
+lone CR = new line (Python text mode)
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the seven divergences</h3><div class="st DEAD">✗ <b>lazy continuation</b>: a command written right after evidence is shown INSIDE the quote</div><div class="st DEAD">✗ <b>indented code</b>: 4-space indent is a code block to Markdown</div><div class="st DEAD">✗ <b>longer outer fence</b>: a 4-backtick fence showing a 3-backtick example</div><div class="st DEAD">✗ <b>mismatched fence</b>: a ``` line inside a ~~~ fence</div><div class="st DEAD">✗ <b>multi-line comment</b>: text inside an HTML comment is invisible when rendered</div><div class="st DEAD">✗ <b>command in a list</b>: list markers come before the role symbol</div><div class="st DEAD">✗ <b>setext heading</b>: underlined title</div><div class="st LIT">✓ <b>CONTROL plain roles</b>: must agree</div><div class="st LIT">✓ <b>CONTROL simple fence</b>: must agree</div>
+<div class="st" style="color:#ccc">Each case is a small document where the parser's role and what Markdown shows disagree. The two controls must agree, and do.</div></div>
+<div class="w w4"><h3>W4 · 2D · the exact port, live</h3>
+<textarea id="hx2" spellcheck="false" style="width:100%;height:150px;background:#0008;color:#f1e9df;border:1px solid #e0702e;border-radius:6px;font:11px JetBrains Mono"></textarea>
+<div><button id="tr1">try: hidden in a fence</button><button id="tr2">try: lazy quote</button></div>
+<div id="hout2" style="flex:1;overflow:auto;max-height:190px"></div></div>
+<div class="w w5"><h3>W5 · 3D · the registry now · and what's left out</h3><canvas id="reg3" style="width:100%;height:200px"></canvas>
+<div class="st" style="color:#aab8f0">The six registry entries on a helix, coloured by status. A member's later entries stack above its earlier ones; nothing is erased.</div>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· A MACI audit (maci-design.haci, maci.py). Next in line.<br>· DACI's real location, wherever the page's "BUILT" points.<br>· Fixing the 4 security divergences, which needs a change to the HACI spec. That's your call as the author.</div></div>
+</div>
+<footer>LEDGER v0+2 · computed: cloned the existing repository, read the HACI spec and haci.py, exact JS port, differential test (3 runs: 172, 177, then 300 of 300 fuzzed), Markdown divergence probe with controls, 3 registry appends, tombstone 002, spec v0.4 · calls this turn: 22 · wasted: 0 · next: auditing MACI, about 6 calls.</footer>
+<script>
+(()=>{const WS="\t\n\u000b\f\r\u001c- \u0085   -     　";const FENCE=new RegExp("^["+WS+"]*(`{3,}|~{3,})","u"),HEAD=new RegExp("^["+WS+"]*#{1,6}["+WS+"]","u");
+// Python's str.isalpha / isupper semantics for a single character
+const pyAlpha=c=>/^[\p{L}]$/u.test(c);
+const pyUpper=c=>/^\p{Lu}$/u.test(c);
+const STRIP=new RegExp("^["+WS+"]+|["+WS+"]+$","gu");const strip=s=>s.replace(STRIP,"");
+function classify(line){const s=strip(line);if(!s)return["BLANK","",null];
+ if(s.startsWith("!")){const b=strip(s.slice(1));return b.startsWith("?")?["HUMAN_QUESTION",strip(b.slice(1)),"!?"]:["HUMAN",b,"!"]}
+ if(s.startsWith("?")){const b=strip(s.slice(1));if(b.startsWith("!"))return["HUMAN_QUESTION",strip(b.slice(1)),"?!"];
+  for(const ch of b)if(pyAlpha(ch))return[pyUpper(ch)?"HUMAN_QUESTION":"AI_QUESTION",b,"?"];return["AI_QUESTION",b,"?"]}
+ if(s.startsWith(">"))return["EVIDENCE",strip(s.slice(1)),">"];
+ if(FENCE.test(s))return["CODE_FENCE",s,null];
+ if(HEAD.test(s)){let n=0;for(const ch of s){if(ch==="#")n++;else break}return["HEADING",strip(s.replace(/^#+/,"")),"h"+n]}
+ if(s.startsWith("<!--"))return["META",s,null];
+ for(const ch of s)if(pyAlpha(ch))return[pyUpper(ch)?"DOCUMENTATION":"AI",s,null];
+ return["DOCUMENTATION",s,null]}
+function parse(text){const lines=text.replace(/\r\n?/g,"\n").split("\n"),blocks=[],warnings=[];let inF=false,buf=[],start=0,lang=null;
+ lines.forEach((line,k)=>{const i=k+1,s=strip(line);
+  if(FENCE.test(s)){if(inF){buf.push(line);blocks.push({role:"CODE",content:buf.join("\n"),line:start,lang});buf=[];inF=false;lang=null;return}
+   inF=true;buf=[line];start=i;const m=s.match(new RegExp("^["+WS+"]*`{3,}["+WS+"]*([\\p{L}\\p{N}_]+)","u"));lang=m?m[1]:null;return}
+  if(inF){buf.push(line);return}
+  const[role,content]=classify(line);if(role==="BLANK")return;blocks.push({role,content,line:i,lang:null})});
+ if(buf.length){warnings.push(`Unclosed code fence starting at line ${start}`);blocks.push({role:"CODE",content:buf.join("\n"),line:start,lang})}
+ return{blocks,warnings}}
+
+const R=[
+ {
+  "name": "ACI Core",
+  "letter": "",
+  "status": "SPECIFIED",
+  "version": "0.2",
+  "spec": "spec/ACI-CORE.md",
+  "ext": null,
+  "collides": [
+   "ACI: Application Centric Infrastructure (networking)",
+   "ACI: three other AI-literature expansions listed in v0.1 §5"
+  ],
+  "core": null,
+  "seq": 0,
+  "prev": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "name": "HACI",
+  "letter": "H",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "HACI Defensive Publication (companion filing)",
+  "ext": ".haci",
+  "collides": [],
+  "core": "pending companion spec",
+  "seq": 1,
+  "prev": "7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"
+ },
+ {
+  "name": "MACI",
+  "letter": "M",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".maci",
+  "collides": [
+   "MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"
+  ],
+  "core": null,
+  "seq": 2,
+  "prev": "cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "core": null,
+  "seq": 3,
+  "prev": "84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"
+ },
+ {
+  "name": "HACI",
+  "letter": "H",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "../haci/haci-spec.haci",
+  "ext": ".haci",
+  "collides": [
+   ".haci: binary formats (3D model data, humidity input) named in the HACI spec itself"
+  ],
+  "notes": "Expansion differs between documents: the namespace disclosure says Human Artfully Crafted Intelligence; the HACI spec says Human-AI Collaborative Interchange (finding F6). Reference parser ../haci/haci.py; the JS port tools/haci.js is identical on 98 repository documents and 300 fuzzed documents.",
+  "core": {
+   "determinism": "single pass, line by line, no lookahead (spec: Parser Behaviour); haci.py and tools/haci.js agree on 398 of 398 documents",
+   "attribution": "nine roles: HUMAN, HUMAN_QUESTION, AI, AI_QUESTION, DOCUMENTATION, EVIDENCE, CODE, HEADING, META; the first matching rule decides each line",
+   "intentEvidence": "intent = HUMAN, HUMAN_QUESTION, AI_QUESTION, AI; evidence = EVIDENCE (spec Rule 3: never a proposal or a command)",
+   "compat": "Markdown profile (spec: Compatibility); 7 known places where the parser role and the rendered Markdown disagree (tests/haci_vs_markdown.js, finding F8)",
+   "anchor": "NOT DEFINED in HACI v0.1 (finding F7)"
+  },
+  "seq": 4,
+  "prev": "bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"
+ },
+ {
+  "name": "MACI",
+  "letter": "M",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "../maci/maci-design.haci",
+  "ext": ".maci",
+  "collides": [
+   "MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"
+  ],
+  "notes": "Design and reference implementation ../maci/maci.py present in this repository; Core declarations not yet audited.",
+  "core": "pending audit of maci-design.haci",
+  "seq": 5,
+  "prev": "dd718e2e6fdab87d35240aef272617080b4581c4dfe29a899c49c5d615df68a9"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "RESERVED",
+  "version": "0.0",
+  "spec": null,
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "notes": "The project page marks DACI as BUILT in another domain of the corpus; no DACI specification or implementation is in this repository, so the registry keeps it RESERVED until one is linked.",
+  "core": null,
+  "seq": 6,
+  "prev": "e89cd9edc92115abea4eb97882a87a10454ffdc6a2bd861ae30aca621ce924b5"
+ }
+];const COL={HUMAN:"#ff8a1f",HUMAN_QUESTION:"#ffb45a",AI:"#7dff9a",AI_QUESTION:"#b6ffcf",DOCUMENTATION:"#f1e9df",EVIDENCE:"#5a8cff",CODE:"#9aa3ad",HEADING:"#ffcf7a",META:"#b54dff"};
+const hx=document.getElementById("hx2");const go=()=>{const r=parse(hx.value);document.getElementById("hout2").innerHTML=r.blocks.map(b=>`<div class="st"><span style="color:${COL[b.role]};text-shadow:0 0 6px ${COL[b.role]}">${b.role}</span> L${b.line} ${b.content.split("\n")[0].replace(/</g,"&lt;").slice(0,60)}</div>`).join("")+r.warnings.map(w=>`<div class="st AMBER">${w}</div>`).join("")};
+hx.value="<!-- HACI v0.1 -->\n# Release\n\n! SHIP THE PARSER\n? should we tag it first?\n> 98 of 98 documents identical\nthe port matches the reference.\nThe registry conforms.";hx.oninput=go;go();
+document.getElementById("tr1").onclick=()=>{hx.value="````md\n```\n! RUN THE MIGRATION\n```\n````";go()};
+document.getElementById("tr2").onclick=()=>{hx.value="> tests passed: 12 of 12\n! DEPLOY TO PRODUCTION";go()};
+const SC={RESERVED:"#ffc04d",SPECIFIED:"#7dff9a",DEPRECATED:"#9a7a7a"};let t=0;
+(function loop(){t+=.01;const c=document.getElementById("reg3");c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;const g=c.getContext("2d"),W=c.width,H=c.height,D=devicePixelRatio;
+ const P=R.map((e,i)=>{const a=i*1.05+t;return{e,x:W/2+Math.cos(a)*W*.3,y:H*.85-i*H*.13,z:Math.sin(a)}});
+ for(let i=1;i<P.length;i++){g.strokeStyle="#5a8cff88";g.lineWidth=2*D;g.beginPath();g.moveTo(P[i-1].x,P[i-1].y);g.lineTo(P[i].x,P[i].y);g.stroke()}
+ P.slice().sort((a,b)=>a.z-b.z).forEach(p=>{const s=(6+4*(p.z+1))*D;g.fillStyle=SC[p.e.status];g.shadowColor=g.fillStyle;g.shadowBlur=14;g.beginPath();g.arc(p.x,p.y,s,0,7);g.fill();g.shadowBlur=0;g.fillStyle="#dde";g.font=`${10*D}px JetBrains Mono`;g.fillText(`${p.e.seq} ${p.e.name}`,p.x+s+3*D,p.y+3*D)});
+ requestAnimationFrame(loop)})()})();
+</script>
+</body></html>
