@@ -24,3 +24,18 @@ jobs:
         run: pip install -q markdown-it-py zfec numpy opentimestamps-client cryptography
       - run: npm ci
       - run: npm test
+  browser:
+    # R59: the parts of the stone only a browser can show (cracks, verdict, menu, signed run on WebCrypto Ed25519).
+    # Kept out of npm test so the local pre-push hook doesn't need Chromium.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: standard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: npm run test:browser

@@ -7,7 +7,8 @@
     "check": "node tools/aci_check.js",
     "seal": "sh tools/seal.sh",
     "sign": "sh tools/author_sign.sh",
-    "holo": "python3 tools/holo.py encode"
+    "holo": "python3 tools/holo.py encode",
+    "test:browser": "python3 tests/browser/monolith_browser_test.py"
   },
   "devDependencies": {
     "ajv": "^8.12.0",
