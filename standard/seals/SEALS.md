@@ -35,3 +35,5 @@ The commits on branch `standard-v0.4` were pushed through Claude's GitHub sessio
 
 **Bitcoin, update 2026-12-08:** the seals of 20261208T000709Z and 20261208T001359Z are anchored in block 979217 (00:28 UTC). Check with `python3 tests/ots_verify.py`.
 | 20261208T012440Z (5 TSAs + OpenTimestamps pending) | `20261208T012440Z-manifest.json`: **main** after the merge, tagged aci-standard-v2.4.0 | `4255b5d85cc7134daf4b1f6738b3e122bf0b02f146aed16e1d4656cc37615697` |
+
+**Bitcoin, update 2026-12-08 (v0+n, append-only):** the last four seals (20261208T004705Z, 005450Z, 005845Z and 012440Z) are anchored in block 979227 (02:37 UTC). **All 9 OpenTimestamps proofs are now complete**, spread over blocks 979215, 979217 and 979227. Each one was checked against two independent block explorers (`python3 tests/ots_verify.py`), and a known-bad control (one flipped byte) still fails. The word "pending" in the rows above is historical, and those rows are left unedited. Correction to the 012440Z row: the published release `aci-standard-v2.4.0` points at 03a486b, which is main plus the homepage link. The `standard/` files are identical at both commits, so this seal covers the release.
