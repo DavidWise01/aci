@@ -1,0 +1,26 @@
+# Runs the full standard test suite on every push and pull request.
+# The local pre-push hook only protects clones that installed it; this protects every clone.
+name: standard-tests
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: standard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: system tools (openssl ts, ssh-keygen)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq openssl openssh-client
+      - name: python packages
+        run: pip install -q markdown-it-py zfec numpy opentimestamps-client cryptography
+      - run: npm ci
+      - run: npm test

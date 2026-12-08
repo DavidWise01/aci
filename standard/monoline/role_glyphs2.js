@@ -17,3 +17,9 @@ const g=acc(set,TE);const pct=rnd.filter(v=>v<g).length/rnd.length;
 console.log(`greedy set (chosen on train) ${set.map(i=>K[i]).join("")}: held-out accuracy ${(g*100).toFixed(1)}%  (beats ${(pct*100).toFixed(0)}% of 200 random sets; random median ${(rnd[100]*100).toFixed(1)}%)`);
 console.log(`mnemonic set cpeqkdvg: held-out ${(acc(mn,TE)*100).toFixed(1)}% · max-min-distance set dfklmpqv: held-out ${(acc(old,TE)*100).toFixed(1)}%`);
 fs.writeFileSync(__dirname+"/role_glyphs2.json",JSON.stringify({set:set.map(i=>K[i]),heldOut:g,randomMedian:rnd[100],beats:pct,mnemonic:acc(mn,TE),maxmin:acc(old,TE),swallowed:solo.slice(0,6)}));
+// R36 (2026-12-08): this step had no way to fail. It now checks the claims the spec makes about it.
+const claims=r=>{const bad=[];if(r.set.join("")!=="abcdehjl")bad.push("set is not abcdehjl");if(r.heldOut<1)bad.push("held-out accuracy below 100%");if(r.beats<0.95)bad.push("beats fewer than 95% of random sets");if(!(r.heldOut>r.maxmin))bad.push("does not beat the max-min-distance set");return bad};
+const res={set:set.map(i=>K[i]),heldOut:g,beats:pct,maxmin:acc(old,TE)};
+const kb=claims({set:["d","f","k","l","m","p","q","v"],heldOut:acc(old,TE),beats:0.5,maxmin:acc(old,TE)});
+console.log(`KNOWN-BAD (the dead max-min set) rejected for ${kb.length} reason(s): ${kb.join("; ")}`);
+const fails=claims(res);if(fails.length||!kb.length){console.log("FAIL",fails.join("; ")||"known-bad was not rejected");process.exit(1)}console.log("pass  role-glyph claims hold");

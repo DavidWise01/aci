@@ -31,3 +31,13 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R27 | 2026-12-08 | ~~Second explorer~~ **DONE** (blockstream.info + mempool.space must agree); your own node remains the strongest check | upgrade | — | — |
 | R28 | 2026-12-08 | Cut a tagged release (v2.4.0) on `main` after the merge, with the newest seal and shards attached as release assets | action | a tag gives the defensive filing a stable, citable URL | ~2 |
 | R12 | 2026-12-07 | Register `variant=HACI` with IANA (RFC 7764) | action (author) | modern media-type alignment | a form |
+
+## v0+n · 2026-12-08 · status of R20–R36
+- R20 done: all 9 OpenTimestamps proofs are in Bitcoin (blocks 979215, 979217, 979227), commit 3df8f4d.
+- R31 done: `tools/hooks/pre-push`. The push guard's known-bad check found tombstones 005 and 006.
+- R32 done: package-lock.json (e80c8d3). R33 done: release note line.
+- R35 done: `.github/workflows/standard-tests.yml` runs `npm test` on every push and pull request.
+- R36 done: a scan of all 27 steps. One step could never fail (`monoline/role_glyphs2.js`); it now checks its claims and has a known-bad case. Five steps rewrite sealed report files with identical content; `seal_verify` runs after them, so if a rerun ever produced different content, the seal check would fail. Kept that way on purpose.
+- R30: the BUILT page isn't in this repository. A corrected copy (BUILT kept, registry status added) was handed to the author.
+- R34: release aci-standard-v2.4.1 on main.
+- R18 and R19 stay with the author: a signature, and the filing.
