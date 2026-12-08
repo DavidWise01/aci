@@ -42,3 +42,10 @@ The person who owns each item decides. The cost is the estimated number of tool 
 - R34: release aci-standard-v2.4.1 on main.
 - R18 and R19 stay with the author: a signature, and the filing.
 - Correction (same day): the suite has 29 steps, not 27. All 29 were scanned.
+
+## v0+n · 2026-12-08 · R37–R44
+- R37 done (8ec7693). R39 done: seal 20261208T133232Z, manifest 7477a883…, 5/5 TSAs, shards (51cc5f4). R40 and R41 done (e2f7053).
+- R38 done, with the author's yes: branch `ci-known-bad-r38` (43e82f9) changed one byte of registry/HEAD. The GitHub check FAILED on it (run 48079358895: "published registry/HEAD 06b64e8f… does not match the last entry b6b64e8f…"). The branch was deleted and never merged. GitHub's check has now been seen to fail.
+- R42 pending: Bitcoin hasn't confirmed seal 133232Z yet.
+- R43, corrected: `seal_verify` already failed when the newest seal had no tokens, but only by accident (the count was NaN). It now counts 0. Known-bad: tokens removed → "0", exit 1. Real repo → 5, exit 0.
+- R44: the filing draft notes the later seal.

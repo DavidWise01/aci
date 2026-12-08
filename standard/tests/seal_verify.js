@@ -11,9 +11,9 @@ const {sha}=require("../tools/aci_check.js");const reg=JSON.parse(fs.readFileSyn
 for(const f of all.filter(f=>f.endsWith(".tsr")).sort()){const date=f.slice(0,16);let h,label;
  if(f.includes("-manifest")){const mf=path.join(S,date+"-manifest.json");if(!fs.existsSync(mf)){console.log(`FAIL  ${f}: no ${date}-manifest.json`);ok=false;continue}h=digest(JSON.parse(fs.readFileSync(mf)));label="manifest";perManifest[date]=(perManifest[date]||0)}
  else{const tok=[...heads].find(x=>ver(x,path.join(S,f)));h=tok||regHead;label=tok?(tok===regHead?"registry HEAD":"earlier registry HEAD"):"registry";}
- const v=ver(h,path.join(S,f));ok=ok&&v;if(v&&label==="manifest")perManifest[date]++;console.log(`${v?"pass":"FAIL"}  ${f.padEnd(56)} ${label} ${h.slice(0,12)}… ${time(path.join(S,f))}`)}
+ const v=ver(h,path.join(S,f));ok=ok&&v;if(v&&label==="manifest")perManifest[date]=(perManifest[date]||0)+1;console.log(`${v?"pass":"FAIL"}  ${f.padEnd(56)} ${label} ${h.slice(0,12)}… ${time(path.join(S,f))}`)}
 // independent TSAs across the seals of the same manifest content
-const byDigest={};for(const m of mans){const d=digest(JSON.parse(fs.readFileSync(path.join(S,m))));byDigest[d]=(byDigest[d]||0)+perManifest[m.slice(0,16)]}
+const byDigest={};for(const m of mans){const d=digest(JSON.parse(fs.readFileSync(path.join(S,m))));byDigest[d]=(byDigest[d]||0)+(perManifest[m.slice(0,16)]||0)}  // R43: a seal with no valid tokens counts 0, never NaN
 const latest=mans[mans.length-1],latestD=digest(JSON.parse(fs.readFileSync(path.join(S,latest))));const n=byDigest[latestD];
 console.log(`${n>=2?"pass":"FAIL"}  independent TSA tokens vouching for the newest manifest content: ${n}`);ok=ok&&n>=2;
 for(const m of mans)if(fs.existsSync(path.join(S,m+".ots")))console.log(`present  OpenTimestamps proof for ${m}: run \`ots upgrade\` then \`ots verify\` once Bitcoin confirms`);
