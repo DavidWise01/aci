@@ -1,0 +1,31 @@
+# R65: once a week, compare the Playwright version pinned in standard-tests.yml with the newest release on PyPI.
+# If the pin is behind, open one issue (never a duplicate while one is open). It changes no code on its own.
+name: playwright-pin-check
+on:
+  schedule:
+    - cron: "17 9 * * 1"   # Mondays 09:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          pinned=$(grep -oE 'playwright==[0-9.]+' .github/workflows/standard-tests.yml | head -1 | cut -d= -f3)
+          latest=$(curl -fsSL https://pypi.org/pypi/playwright/json | python3 -c 'import sys,json;print(json.load(sys.stdin)["info"]["version"])')
+          echo "pinned=$pinned" >> "$GITHUB_OUTPUT"; echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          newer=$(python3 -c "import sys;p=tuple(map(int,'$pinned'.split('.')));l=tuple(map(int,'$latest'.split('.')));print('yes' if l>p else 'no')")
+          echo "newer=$newer" >> "$GITHUB_OUTPUT"; echo "pinned $pinned · latest $latest · newer: $newer"
+      - if: steps.v.outputs.newer == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Playwright ${{ steps.v.outputs.latest }} is out (pinned: ${{ steps.v.outputs.pinned }})"
+          open=$(gh issue list --state open --limit 200 --json title -q '[.[]|select(.title|test("^Playwright .* is out \\(pinned"))]|length')
+          if [ "$open" != "0" ]; then echo "an update issue is already open"; exit 0; fi
+          gh issue create --title "$title" --body "The browser test pins playwright==${{ steps.v.outputs.pinned }} in .github/workflows/standard-tests.yml, which also fixes the Chromium version it tests on. Playwright ${{ steps.v.outputs.latest }} is on PyPI. To update: change the pin and the cache key, push, and check that the browser job still passes 14/14. Opened automatically by playwright-pin-check (R65)."
