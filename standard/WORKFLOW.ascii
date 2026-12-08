@@ -103,5 +103,13 @@ TRACK 29 MACI conformance corpus (R14) ~~> 26 hand-specified examples, fixed tes
            ~~> CONTROL original maci.py via a Python adapter ~~> 6/13 unsigned [C]: the corpus tells v0.1 from v0.2
 TRACK 28 (cont.) OpenTimestamps ~~> `ots upgrade` attempted: not complete yet (Bitcoin unconfirmed) ~~> R20 stays open
 
+v2.1 · 2026-12-08 (appended)
+TRACK 30 Python reference (R21) ~~> tools/maci_ref.py ~~> LIT: 26/26 on the same hand-written sheet; JCS JS = Python on 59/59 messages
+TRACK 31 holographic copy ~~> (3, 9) MDS erasure code (zfec) of the newest sealed version
+           ~~> LIT: 84/84 three-shard subsets rebuild the sealed whole; 36/36 two-shard subsets fail (known-bad);
+               corrupted shard detected and skipped; corrupted + 2 good refused; rebuilt digest = the TSA-timestamped digest
+           ~~> word flag: a hologram degrades gradually, an MDS code has a hard threshold
+TRACK 28 (cont.) OpenTimestamps ~~> upgrade retried: still not complete (R20)
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

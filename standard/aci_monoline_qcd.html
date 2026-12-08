@@ -505,4 +505,60 @@ run: node tests/conformance/run_maci.js [adapter]
   g.strokeStyle=s[3];g.shadowColor=s[3];g.shadowBlur=14;g.beginPath();g.arc(cx,cy,R,-Math.PI/2+t*.2,-Math.PI/2+t*.2+f*Math.PI*2);g.stroke();g.shadowBlur=0;g.fillStyle="#eee";g.font=`700 ${14*D}px JetBrains Mono`;g.fillText(`${s[1]}/${s[2]}`,cx-18*D,cy+5*D);g.font=`${10*D}px JetBrains Mono`;g.fillText(s[0],cx-R,cy+R+18*D)});
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+8 · 2026-12-08 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #9ffff0;margin-top:20px"><div class="tag">v0+8 · 2026-12-08 · standard v2.1 · holographic</div>
+<h1 style="font-size:38px;background:linear-gradient(100deg,#ff8af0,#9ffff0,#fff59f,#9fb8ff);-webkit-background-clip:text;color:transparent">Break it into nine. Lose any six.<br><i>It comes back whole.</i></h1>
+<div class="orn">[ornament: the rainbow headline, the interference fringes and the shimmer, all generated at random each time the page loads. The 84/84 and 36/36 come from tests/holo_test.py, which tries every subset.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 9</h2>
+<p>In a real <b>hologram</b>, if you cut the picture into pieces, each piece still shows the whole scene. We did the same thing with the standard. We cut it into <b>9 pieces</b>, mixed in a clever way, so that <b>any 3 pieces</b> bring back every single file, exactly.</p>
+<p>We didn't just try a few combinations. We tried <b>every one</b>: all <b>84</b> ways to pick 3 pieces worked. All <b>36</b> ways to pick only 2 failed, as they should. If someone scribbles on one piece, it <b>notices</b> and uses another. And the rebuilt files match the fingerprint that the five timestamp services stamped.</p>
+<p>Every piece also carries the <b>fingerprint of the whole</b>, so even one lonely piece can say which version it came from.</p>
+<p>We also built a second checker, in <b>Python</b>, that takes the same 26-question test. It got <b>26 out of 26</b>, just like the first one. Two checkers built separately, agreeing on the same answers: that's how standards earn trust.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v2.1)</h3>
+<div class="st LIT">LIT · Python reference checker: 26/26 on the hand-written MACI sheet</div>
+<div class="st LIT">LIT · JCS: the JavaScript and Python implementations are byte-identical on all 59 corpus messages</div>
+<div class="st LIT">LIT · holographic copy: 84/84 three-shard subsets rebuild; 36/36 two-shard subsets fail (known-bad)</div>
+<div class="st LIT">LIT · a corrupted shard is detected and skipped; a corrupted shard + 2 good is refused, not rebuilt wrong</div>
+<div class="st LIT">LIT · the rebuilt digest is the one the TSAs timestamped</div>
+<div class="st AMBER">AMBER · OpenTimestamps still "not complete" (R20)</div>
+<div class="st AMBER">AMBER · word flag: a hologram fades gradually; this code has a hard threshold (3 pieces = all, 2 = nothing)</div></div>
+<div class="w w2"><h3>W2 · Contributions · the holographic copy</h3>
+<pre>
+whole  = canonical archive of every file
+         in the newest sealed manifest
+split  = (3, 9) Reed-Solomon / MDS (zfec)
+shard  = header {whole_manifest_digest,
+          seal, k:3, n:9, index,
+          length, shard_sha256} + bytes
+rebuild: any 3 intact shards
+         → archive → every file
+         → manifest digest == sealed digest
+python3 tools/holo.py decode holo/&lt;date&gt; out/
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list, refreshed</h3><div style="flex:1;overflow:auto;max-height:380px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation DONE in v0.5 (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps DONE in v0.7 (5/5, RFC 3161 via a local test TSA) <span style="color:#a99">· —</span></div><div class="st"><b>R8</b> Python port of HACI v0.2 (MACI is done, R21) <span style="color:#a99">· ~3</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` outside the repo — partly done: an external TSA now vouches for it (R16); still add it to the next defensive-publication filing <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> Shared keyring log DONE in v0.6 (12/12) <span style="color:#a99">· —</span></div><div class="st"><b>R14</b> MACI conformance corpus DONE (26 examples; reference 26/26, maci.py 6/13) <span style="color:#a99">· —</span></div><div class="st"><b>R15</b> Choose the external TSA(s) to pin for MACI messages; the seals now use 5 <span style="color:#a99">· ~2</span></div><div class="st"><b>R16</b> Timestamp the standard DONE: manifest + registry HEAD sealed by an external TSA (see seals/) <span style="color:#a99">· —</span></div><div class="st"><b>R17</b> Re-run tools/seal.sh at every release, and once after the merge <span style="color:#a99">· 1</span></div><div class="st"><b>R18</b> Sign the newest manifest with your own SSH key: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` <span style="color:#a99">· 1 command</span></div><div class="st"><b>R19</b> Cite the newest manifest digest in a public filing (Technical Disclosure Commons, as before), and optionally ask Software Heritage to archive the repo (archive.softwareheritage.org/save) <span style="color:#a99">· 1 filing</span></div><div class="st"><b>R20</b> Run `ots upgrade` on the `.ots` files once Bitcoin confirms (a few hours), then commit them <span style="color:#a99">· 1 command</span></div><div class="st"><b>R21</b> Python reference checker DONE (tools/maci_ref.py, 26/26) <span style="color:#a99">· —</span></div><div class="st"><b>R23</b> Spread the 9 holographic shards across places you control (GitHub, 0root.ai, a USB stick, email to yourself…); any 3 survive the rest <span style="color:#a99">· —</span></div><div class="st"><b>R24</b> Add the HRR form of holography: bind each MACI role to its content by circular convolution (Plate's Holographic Reduced Representations), so a whole conversation fits in one fixed-size vector that can be queried <span style="color:#a99">· ~5</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · pick any three shards</h3><canvas id="pick" style="width:100%;aspect-ratio:1;cursor:pointer"></canvas>
+<div class="st" id="pickres">tap shards on the 3×3 grid. Any 3 light the whole; 2 or fewer can't.</div></div>
+<div class="w w5"><h3>W5 · 3D · the hologram · and what's left out</h3><canvas id="holo" style="width:100%;height:220px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· The other "holographic": Holographic Reduced Representations (R24).<br>· Spreading the shards to different places (R23).<br>· The HACI v0.2 Python port (R8).</div></div>
+</div>
+<footer>LEDGER v0+8 · computed: maci_ref.py + Python runner (26/26), JCS cross-check (59/59), holo.py (zfec, 3 of 9), exhaustive holo test (84 + 36 + 2 corruption cases + TSA match), ots upgrade retry (pending), re-sealed, shards cut from the newest seal, pushed · calls this turn: 6 · wasted: 0 · next: R24 HRR holography (about 5 calls) or R8 the HACI v0.2 Python port (about 3).</footer>
+<script>
+(()=>{const D=devicePixelRatio,seed=Math.random()*1000;let picked=new Set(),t=0;
+const pk=document.getElementById("pick");pk.onclick=e=>{const r=pk.getBoundingClientRect();const i=Math.floor((e.clientX-r.left)/r.width*3)+3*Math.floor((e.clientY-r.top)/r.height*3);picked.has(i)?picked.delete(i):picked.add(i);
+ document.getElementById("pickres").innerHTML=picked.size>=3?`<span class="LIT">${picked.size} shards (${[...picked].sort().join(", ")}): the whole rebuilds. This subset is one of the 84 the test tried.</span>`:`<span class="DEAD">${picked.size} shard${picked.size===1?"":"s"}: not enough. Like all 36 pairs in the test, it fails.</span>`};
+(function loop(){t+=.012;
+ {const c=pk;c.width=c.clientWidth*D;c.height=c.clientHeight*D;const g=c.getContext("2d"),W=c.width,H=c.height,cs=W/3;const whole=picked.size>=3;
+  for(let i=0;i<9;i++){const x=(i%3)*cs,y=Math.floor(i/3)*cs,p=picked.has(i);const hue=(i*40+t*60+seed)%360;
+   g.fillStyle=p?`hsla(${hue},90%,${whole?65:45}%,.85)`:"#0006";g.shadowColor=g.fillStyle;g.shadowBlur=p?20:0;g.fillRect(x+6*D,y+6*D,cs-12*D,cs-12*D);g.shadowBlur=0;
+   g.fillStyle="#fff";g.font=`700 ${18*D}px JetBrains Mono`;g.fillText(i,x+cs/2-6*D,y+cs/2+6*D)}}
+ {const c=document.getElementById("holo");c.width=c.clientWidth*D;c.height=c.clientHeight*D;const g=c.getContext("2d"),W=c.width,H=c.height;
+  const img=g.createImageData(W,H),d=img.data,k1=.05/D,k2=.047/D;const s1=[W*.35+Math.sin(t)*W*.05,H*.5],s2=[W*.65,H*.5+Math.cos(t*1.3+seed)*H*.08];
+  for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){const r1=Math.hypot(x-s1[0],y-s1[1]),r2=Math.hypot(x-s2[0],y-s2[1]);const v=Math.cos(r1*k1*6-t*4)+Math.cos(r2*k2*6-t*4);const I=(v+2)/4;
+   const h=(x/W*360+t*40+seed)%360,col=[Math.sin(h*.0174)*.5+.5,Math.sin(h*.0174+2.1)*.5+.5,Math.sin(h*.0174+4.2)*.5+.5];
+   for(const[dx,dy]of[[0,0],[1,0],[0,1],[1,1]]){const o=((y+dy)*W+x+dx)*4;d[o]=255*I*col[0];d[o+1]=255*I*col[1];d[o+2]=255*I*col[2];d[o+3]=255*I*.9}}
+  g.putImageData(img,0,0);g.fillStyle="#fff";g.font=`${10*D}px JetBrains Mono`;g.fillText("two sources → fringes: every patch carries both",8*D,H-8*D)}
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

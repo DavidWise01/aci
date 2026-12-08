@@ -164,3 +164,17 @@ This section brings the standard in line with current specification practice. Ea
 - **Gluons (measurement only).** A ref edge between two coloured messages carries a colour pair: quark (x) antiquark = 3 ⊗ 3̄, which splits as 8 + 1 (Casimir eigenvalues 3 ×8 and 0 ×1, from `tests/qcd/su3.py`). `qcd.gluons()` lists every edge's pair. An edge between two different colours is pure octet: colour is handed over.
 - **V025 Antiquarks (SHOULD, lint).** A QUESTION is an open anti-colour until a later non-question message references it. An answered question is a meson: colour-neutral, since 3 ⊗ 3̄ holds one singlet. A DECISION SHOULD NOT close a chain that still holds an unanswered QUESTION.
   - V023 cannot see this: a chain with an unanswered question can still contain red, green and blue (tests/qcd/gluons.js).
+
+## 13. v2.1 additions (2026-12-08)
+
+- **Second reference implementation.** `tools/maci_ref.py` implements MACI v0.2–v0.5 in Python, next to the author's `maci.py`.
+  - It scores 26/26 on the hand-written MACI sheet, the same as the JavaScript checker.
+  - The two RFC 8785 implementations produce identical canonical bytes for all 59 messages in the corpus.
+  - Two independent implementations that agree on a shared corpus is what standards bodies look for before a standard advances.
+- **Holographic copy (PROPOSED, informative).** `tools/holo.py` cuts a sealed version into 9 shards with an MDS erasure code (Reed-Solomon, via zfec). Any 3 shards rebuild every file byte for byte, and the rebuilt manifest reproduces the digest that the TSAs timestamped. Each shard carries the whole's fingerprint, so any single shard can say which sealed version it belongs to.
+  - **Tests (`tests/holo_test.py`), all exhaustive:**
+    - all 84 three-shard subsets rebuild the whole;
+    - all 36 two-shard subsets fail, as they must;
+    - a corrupted shard is detected by its own hash and skipped;
+    - a corrupted shard plus two good ones is refused rather than rebuilt wrong.
+  - **Word flag:** an optical hologram degrades gradually: a smaller piece gives a blurrier whole. An erasure code has a hard threshold: any 3 shards give the exact whole, and 2 give nothing. "Holographic" is kept as the name; the accepted term is a **(3, 9) MDS erasure code**.

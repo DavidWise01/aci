@@ -4,7 +4,7 @@
 const fs=require("fs"),path=require("path"),crypto=require("crypto"),{jcs}=require("./jcs.js");
 const ROOT=path.resolve(__dirname,"..");
 function manifest(root=ROOT){const files=[];(function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:1)){const p=path.join(d,e.name),rel=path.relative(root,p);
-  if(e.isDirectory()){if(["seals","node_modules",".git"].includes(e.name))continue;w(p)}else if(!["package-lock.json"].includes(e.name))files.push({path:rel.split(path.sep).join("/"),sha256:crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex")})}})(root);
+  if(e.isDirectory()){if(["seals","holo","node_modules",".git"].includes(e.name))continue;w(p)}else if(!["package-lock.json"].includes(e.name))files.push({path:rel.split(path.sep).join("/"),sha256:crypto.createHash("sha256").update(fs.readFileSync(p)).digest("hex")})}})(root);
  return{format:"ACI seal manifest v1",files}}
 const digest=m=>crypto.createHash("sha256").update(jcs(m)).digest("hex");
 module.exports={manifest,digest};

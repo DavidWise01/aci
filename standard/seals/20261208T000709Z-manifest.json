@@ -1,0 +1,337 @@
+{
+ "format": "ACI seal manifest v1",
+ "files": [
+  {
+   "path": ".gitignore",
+   "sha256": "4d56952b0fb13bf8f9b6c13a6d4c34a075bac3af447636a1df4335d7576e2f97"
+  },
+  {
+   "path": "README.md",
+   "sha256": "17937f5bca9c5be07dcc1285ffcb695d54464399ba8e79709b6fbbcf1f571646"
+  },
+  {
+   "path": "RECOMMENDATIONS.md",
+   "sha256": "b70f509aaebd7d7ca198ccec8914c434a02f155be15b9b8af27efdeb4200d455"
+  },
+  {
+   "path": "WORKFLOW.ascii",
+   "sha256": "c909bb11e2442391fb146147fdffc7f5495e9d0e469beb20cb8dc104592c7384"
+  },
+  {
+   "path": "aci_monoline_qcd.html",
+   "sha256": "70ecfdf6b8a1f341b443cfc41a83a2dd339f22f0f1dee987ceb5b375f8bac558"
+  },
+  {
+   "path": "aci_standard.html",
+   "sha256": "c2010cef4097a0d1516d5a6ac31df85499e976807791c01cfb16197946739e94"
+  },
+  {
+   "path": "graveyard/001-shallow-canonical-json.md",
+   "sha256": "1e2306c1cedc1ad7a7b85868245531d299c99fef96fda03e9632f5233ea25f89"
+  },
+  {
+   "path": "graveyard/002-haci-draft-reconstruction.md",
+   "sha256": "1f7d707d14e864d58310a5fa06913acb2ea1cd33dc38b2d36d6f3fa0654884ac"
+  },
+  {
+   "path": "monoline/engine_core.js",
+   "sha256": "41b418efa948d5ad418e41ba0959fec332cfb2bfc24239cd907bac5ca292514d"
+  },
+  {
+   "path": "monoline/field_fit.json",
+   "sha256": "3589760ec3b7bc716865d7de4529db10b9fbcba7c554bee4b025687669b69c94"
+  },
+  {
+   "path": "monoline/quadpieces.json",
+   "sha256": "1e63f9a14b2857fa096b3cb359ae75a0b78ad05a254edfbb48a9d7586762bfdc"
+  },
+  {
+   "path": "monoline/role_glyphs2.js",
+   "sha256": "ec88eb4291fa7f1b8cf5b9294f76e7a8cadc77f2b2a2d801597376274129bdc5"
+  },
+  {
+   "path": "monoline/role_glyphs2.json",
+   "sha256": "285b039c2ca2c43494aaeccc9f83d028fac8791299ec2632f65b76601265a325"
+  },
+  {
+   "path": "package.json",
+   "sha256": "e69c9360345c2eb6cdca2274c9704448559f166afab2abff47d60cbde90159da"
+  },
+  {
+   "path": "registry/HEAD",
+   "sha256": "24a1586141794a9cdef51d7bb565084bceb008e9071c60b2eb12860c11b35945"
+  },
+  {
+   "path": "registry/registry.json",
+   "sha256": "b6cf17de82db94434130f385b8bc0dd9b51dd91f61abb3d7cce211036e2a6b17"
+  },
+  {
+   "path": "registry/registry.schema.json",
+   "sha256": "ca4c14ae3a65c38a4366d0562782f088281ae303c8c0333a77f9c7473ca8781c"
+  },
+  {
+   "path": "spec/ACI-CORE.md",
+   "sha256": "420d33ee983ff242436046e00f2066f26e0d0ffe008e3ecb65e110d864d649ce"
+  },
+  {
+   "path": "spec/HACI-0.2-PROPOSED.md",
+   "sha256": "710399155afb71e08fe9ca1487fd73ccca9601bb00f5b5382ad392abf675f551"
+  },
+  {
+   "path": "spec/MACI-AUDIT.md",
+   "sha256": "6c36db68c425d35d8c1c6462f6cbd3177f03bbc3e5ed615375202b77bcca9d0b"
+  },
+  {
+   "path": "su3.json",
+   "sha256": "4003c608bb16dc18b7fe22bd53c16276ffa535fbfb374c1781a913d174ab7fb8"
+  },
+  {
+   "path": "tests/author_sign_test.js",
+   "sha256": "221fa45d45fe12f2e61539b7b8548502086df244072b0260ef3ace023d80dd2b"
+  },
+  {
+   "path": "tests/bad/deleted_entry.json",
+   "sha256": "3c2165a0c8cdf1036b0d83594f91b21e1a8945f417209207046144d28c4d55b4"
+  },
+  {
+   "path": "tests/bad/edited_history.json",
+   "sha256": "706593b56e2bb3f962229437a4a9874557580a422ab5d4019368fef31d93f726"
+  },
+  {
+   "path": "tests/bad/edited_nested.json",
+   "sha256": "c0adf7ce2e0ee53cc9804a07c835474909ca06fee56299af8ed834e507a5c932"
+  },
+  {
+   "path": "tests/bad/letter_stolen.json",
+   "sha256": "e85880becb3c339b3805c3c0628dd07e2e257ee72353216e517ba6484b304f85"
+  },
+  {
+   "path": "tests/bad/lowercase_letter.json",
+   "sha256": "86ef09a71b0683e120d18ee76d71c8d5d584e95b60d10b967fc61a760eb2d48e"
+  },
+  {
+   "path": "tests/bad/reused_letter.json",
+   "sha256": "7d381c382a0143ec77216fb6ba0481fe305e71715ebfa071d616372e476ab97b"
+  },
+  {
+   "path": "tests/bad/specified_no_spec.json",
+   "sha256": "975206ac37139d0bea4fa1b82965390cbc9c816b94729b54807771c10daad036"
+  },
+  {
+   "path": "tests/bad/status_backward.json",
+   "sha256": "b591d68fe5f2bb2242b24505e9d17576081bc2f417e21ce262876d77564b82d6"
+  },
+  {
+   "path": "tests/bad/two_letter_prefix.json",
+   "sha256": "71dc58f331a33b63771a274ff53bedd3e2e4c18359a560390f24a52b9a22357e"
+  },
+  {
+   "path": "tests/bad/wrong_extension.json",
+   "sha256": "6e4fa893b9648a8aef54a5ec3d76c8be7bbfd829574455f095fd2ea87fa3c070"
+  },
+  {
+   "path": "tests/conformance/haci.json",
+   "sha256": "75a1d82584881093e32296b6b3e045737a53df39acbd3f1550267fb52781b2ba"
+  },
+  {
+   "path": "tests/conformance/maci.json",
+   "sha256": "3b3cd2f208668c0943bb8d5764c72de93f5f8ab8b539d701f0db4d772f46fe4d"
+  },
+  {
+   "path": "tests/conformance/maci_py_adapter.js",
+   "sha256": "a658536c9b93f4504537fbf201faf1db2e15f8ea56c3f84d9e420d8b8f229b01"
+  },
+  {
+   "path": "tests/conformance/make_maci.js",
+   "sha256": "ad9c511595356829a23dc167ef14e8071a4bdf8a5095612cd40c1a3239940e60"
+  },
+  {
+   "path": "tests/conformance/run.js",
+   "sha256": "0296d69a2dbc1634c46ebd2e1b863c3db144e2d632749469e09a6d146ca2b719"
+  },
+  {
+   "path": "tests/conformance/run_maci.js",
+   "sha256": "c5a0b12a97d54b1312a6aea7eb59ea019df5c8dfd407f670ed41317bc1794286"
+  },
+  {
+   "path": "tests/conformance/run_maci.py",
+   "sha256": "cc8dc07b4b738cab7e2d3273e8bfed8c7412170fe03fd542e4743c5c49cb1bdf"
+  },
+  {
+   "path": "tests/conformance/v01_as_v02.js",
+   "sha256": "1914a1058787949f45aae43ba0e212e006edf742daf2200984e1e75f8b995e41"
+  },
+  {
+   "path": "tests/haci2_probe.js",
+   "sha256": "9e124b7092b5f244db0c614ba7703eee012b77ad8f1b05b9a6c01135b84f95f8"
+  },
+  {
+   "path": "tests/haci_diff.js",
+   "sha256": "a6bb842cd5377a20a1d568f11bebcf45f0f0bc72ddf1d628aa96d3a7088db901"
+  },
+  {
+   "path": "tests/haci_vs_markdown.js",
+   "sha256": "3a7d7c54b24748a775e066fe5b8aafdbd97386344359c48fe4b0d1316df73b46"
+  },
+  {
+   "path": "tests/haci_vs_markdown.json",
+   "sha256": "710fa6f2515eaf7944f1d41d0d7dfac857461b068efaadca7b259d6ba0d53ba2"
+  },
+  {
+   "path": "tests/holo_test.py",
+   "sha256": "6264e441e9a62ed67c0bd963e9c84e1ee2b49177fbe237915bf9d675e4168b1b"
+  },
+  {
+   "path": "tests/maci/fixed.js",
+   "sha256": "f0078d564a7a0b97cdf92b6d4972fbe9ca46c6f032446ac1ee70f177d04dd0a9"
+  },
+  {
+   "path": "tests/maci/probe.json",
+   "sha256": "8e86ce93f1b64d0564c2d818ba10ebb78a443649249e4a3b0a2a20e9513e9bd0"
+  },
+  {
+   "path": "tests/maci/probe.py",
+   "sha256": "1bcf221b5dff4a52c01fadaa09ce2ff2dc70ed0342a40f0b4f0e7fb197269890"
+  },
+  {
+   "path": "tests/make_bad_vectors.js",
+   "sha256": "e7ab662a86b4f20d3167523786f5a523da02b5233cfc2ebcc453704173316f61"
+  },
+  {
+   "path": "tests/mutate.js",
+   "sha256": "5069cc2a7fce3f4a66dffcbeb3393643a3285215f1e330f3d7667f4ba8a5444b"
+  },
+  {
+   "path": "tests/qcd/confinement.js",
+   "sha256": "eb95d69f13a36209e95a2cf5763b85caf4b6482970bbd266fe9c05fa5bd99fee"
+  },
+  {
+   "path": "tests/qcd/gluons.js",
+   "sha256": "8e406950d7f1eab14a51f8ae5fec64352bec0da9dc0d7e9d63edbe507b8aace3"
+  },
+  {
+   "path": "tests/qcd/qed.js",
+   "sha256": "2a504545476d1516d5ab9c8346e7d89bf17a734ec3a9ca843af25264cf1b99f9"
+  },
+  {
+   "path": "tests/qcd/su3.json",
+   "sha256": "4003c608bb16dc18b7fe22bd53c16276ffa535fbfb374c1781a913d174ab7fb8"
+  },
+  {
+   "path": "tests/qcd/su3.py",
+   "sha256": "9803df081b2caacb2568d371d6cf2e841949682d43d30707ad147a3b31f3f361"
+  },
+  {
+   "path": "tests/run.js",
+   "sha256": "9c59f9cd1e3c472b14a0acc1ed8948d12979ba9ee90ee4b253852080dd1493f0"
+  },
+  {
+   "path": "tests/schema.js",
+   "sha256": "5d6ddd782780f3f8f126ddeab8c20f78036015dd77e7c2db98ff4720ff3197e6"
+  },
+  {
+   "path": "tests/seal_verify.js",
+   "sha256": "e3f3580b76c6538e27be61f462b5a5dc0a7f1d0f68ed62ebe8f15d60e0853eaa"
+  },
+  {
+   "path": "tests/sig/attacks.js",
+   "sha256": "b20d054180d13d1d7fe4c46b9e062ededdd0b3cf5dc57a01b6a84cdef89d873f"
+  },
+  {
+   "path": "tests/sig/jcs_test.js",
+   "sha256": "5d2fd0dfae8df91bdf7ac35ea8a9a89c978e390609053308ca62c62317590493"
+  },
+  {
+   "path": "tests/sig/keylog.js",
+   "sha256": "44df98b5f64eabcf647904175028a984ad2d25e377aa9e4fc8f2f02d941d4778"
+  },
+  {
+   "path": "tests/sig/keys.js",
+   "sha256": "218e329c589dc40b5eb0cf9010b6a61d381f9c493b07a140dd8a71f1565c2a2d"
+  },
+  {
+   "path": "tests/sig/rfc8785_in.json",
+   "sha256": "495d6082445c97c4b30583d9035fa969e535730271ee1c53fbeb0c59ca605a05"
+  },
+  {
+   "path": "tests/sig/rfc8785_out.json",
+   "sha256": "a7942e8aadd23087c351ebd1bfe3dec020285ade4719c095369fe99777d9b9e2"
+  },
+  {
+   "path": "tests/sig/timestamps.js",
+   "sha256": "5b4bf658f180a8a912bcf2c15b85ad5cc15e63ad40d457b6fd26ff41a112c0f1"
+  },
+  {
+   "path": "tools/__pycache__/maci_ref.cpython-313.pyc",
+   "sha256": "d1bf78984d49b9d22f4d56fbed5fb0d808bff8a1dfa838d387682e206cca25f5"
+  },
+  {
+   "path": "tools/aci_check.js",
+   "sha256": "ba8586b945637d4c65537e4b3a0c1a97885164663e3a4fd9b264865b289a2a41"
+  },
+  {
+   "path": "tools/append.js",
+   "sha256": "7a28f287dff42fa320281fcaf54e334058c6793da4dadccdda1cbd2ce2406631"
+  },
+  {
+   "path": "tools/author_sign.sh",
+   "sha256": "62661a18d57ddac37e2992c8a11c26446f4f7c8980b00ac2ef2b239a3a106f11"
+  },
+  {
+   "path": "tools/haci.js",
+   "sha256": "82b7d0c7be09b9fbe4b0bbd7b83eb8395968a4c7c9fb0fd234e57b1184bc74a6"
+  },
+  {
+   "path": "tools/haci2.js",
+   "sha256": "9b15965ec03225364b9a165b88e93a13ddf3945bfdabb649380097cd72f240ee"
+  },
+  {
+   "path": "tools/holo.py",
+   "sha256": "56ae0e7dc1ef93a072076959a6322c3492ac2a1ed5b59445c1b11684e0fad3bd"
+  },
+  {
+   "path": "tools/jcs.js",
+   "sha256": "690fbb66e1adc94e8312785a648fae7a58e8ec97d17c87fa372fc1428fb7247e"
+  },
+  {
+   "path": "tools/keylog.js",
+   "sha256": "b74b0626411a6f2726aaa99f59dddc03d9ee853645db4842e9ede585076b23aa"
+  },
+  {
+   "path": "tools/maci.js",
+   "sha256": "e1c2f495e2d4bfe6f94b1cb06ac215b6deb6322f8c2f2010834db15c459e8096"
+  },
+  {
+   "path": "tools/maci_ref.py",
+   "sha256": "2d56de3684390b1240548f96f9bc87536ad3fd18ee45c7f6f8832f6b181c3497"
+  },
+  {
+   "path": "tools/maci_sig.js",
+   "sha256": "b8c4f4c80da0a73af9eda4937d96efb4ecde6eab0e0534c023b42c967eb483ab"
+  },
+  {
+   "path": "tools/qcd.js",
+   "sha256": "220d7dcb1cd3c4c4e979e2b3a0d63d1c2ebf0703638ad0fab79b4cd04d9732ad"
+  },
+  {
+   "path": "tools/seal.js",
+   "sha256": "a99f00b10ed4f667ad3eb1359f2749c0430d34e596ef09a1cf2acbe00464389d"
+  },
+  {
+   "path": "tools/seal.sh",
+   "sha256": "1ec88063d4a9c02c12f50f44d8e7b2046cd35c4bd28b6bebef292ec86abf4b25"
+  },
+  {
+   "path": "tools/sha256.js",
+   "sha256": "ab363fe4230143500dfa978449076445d9d137a3641f424fc87c932835898bb9"
+  },
+  {
+   "path": "tools/timestamp.js",
+   "sha256": "f9f034f3318e9fe02cb7604fb8a4577a61daa2551edfa451837f2f3cbe1c9461"
+  },
+  {
+   "path": "tools/tsa/setup.sh",
+   "sha256": "ffd750f560d8fd00b89012f618b35287697c58b7b8124911ab3639b6c92e7a20"
+  }
+ ]
+}

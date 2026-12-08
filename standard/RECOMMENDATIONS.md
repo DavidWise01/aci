@@ -11,7 +11,7 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R5 | 2026-12-07 | Rename MACI and DACI while they are still drafts, or keep the disclosed collisions | decision (author) | Minimal Anti-Collusion Infrastructure; Driver/Approver/Contributors/Informed | — |
 | R6 | 2026-12-07 | ~~Key rotation and revocation~~ **DONE in v0.5** (14/14) | upgrade | — | — |
 | R7 | 2026-12-07 | ~~Trusted timestamps~~ **DONE in v0.7** (5/5, RFC 3161 via a local test TSA) | upgrade | — | — |
-| R8 | 2026-12-07 | Python ports of HACI v0.2 and MACI v0.2–v0.4 next to haci.py and maci.py | upgrade | the reference toolchain is Python | ~5 |
+| R8 | 2026-12-07 | Python port of HACI v0.2 (MACI is done, R21) | upgrade | the reference toolchain is Python | ~3 |
 | R9 | 2026-12-07 | Real hand-drawn monoline samples from your device | test | glyph accuracy so far uses simulated distortion | ~2 |
 | R10 | 2026-12-07 | Publish `registry/HEAD` outside the repo — **partly done**: an external TSA now vouches for it (R16); still add it to the next defensive-publication filing | fix | a timestamp proves existence, a publication proves priority | ~1 |
 | R11 | 2026-12-07 | Port the checkers to I-13 | upgrade | the standing rule is that I-13 gets the first attempt | needs the I-13 runner |
@@ -23,5 +23,7 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R18 | 2026-12-07 | **Sign the newest manifest with your own SSH key**: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` | action (author) | the only layer that ties the files to *you*; Claude cannot make it | 1 command |
 | R19 | 2026-12-07 | Cite the newest manifest digest in a public filing (Technical Disclosure Commons, as before), and optionally ask Software Heritage to archive the repo (archive.softwareheritage.org/save) | action (author) | a timestamp proves existence; a publication proves priority | 1 filing |
 | R20 | 2026-12-07 | Run `ots upgrade` on the `.ots` files once Bitcoin confirms (a few hours), then commit them | action | turns the pending proof into a complete Bitcoin-anchored proof | 1 command |
-| R21 | 2026-12-07 | Python adapter for the reference v0.2+ rules, so the corpus grades a Python implementation (part of R8) | upgrade | the original maci.py only reaches 6/13 | ~4 |
+| R21 | 2026-12-07 | ~~Python reference checker~~ **DONE** (tools/maci_ref.py, 26/26) | upgrade | — | — |
+| R23 | 2026-12-08 | Spread the 9 holographic shards across places you control (GitHub, 0root.ai, a USB stick, email to yourself…); any 3 survive the rest | action (author) | a copy only survives if its shards live in different places | — |
+| R24 | 2026-12-08 | Add the HRR form of holography: bind each MACI role to its content by circular convolution (Plate's Holographic Reduced Representations), so a whole conversation fits in one fixed-size vector that can be queried | upgrade (research) | the other accepted meaning of 'holographic' in computing | ~5 |
 | R12 | 2026-12-07 | Register `variant=HACI` with IANA (RFC 7764) | action (author) | modern media-type alignment | a form |
