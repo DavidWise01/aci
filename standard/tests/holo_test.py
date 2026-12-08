@@ -3,7 +3,17 @@
 import os, sys, itertools, json, importlib.util, subprocess
 here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, "..")
 s = importlib.util.spec_from_file_location("holo", os.path.join(root, "tools/holo.py")); H = importlib.util.module_from_spec(s); s.loader.exec_module(H)
-dates = sorted(os.listdir(os.path.join(root, "holo"))); d = os.path.join(root, "holo", dates[-1]); shards = [os.path.join(d, f"shard-{i}.holo") for i in range(9)]
+dates = sorted(os.listdir(os.path.join(root, "holo")))
+# R40 (graveyard 007): the shards must belong to the NEWEST seal, not merely to some seal.
+def newest_seal(names): return sorted(n[:16] for n in names if n.endswith("-manifest.json"))[-1]
+def covered(seal_dates, holo_dates): return bool(holo_dates) and newest_seal([x + "-manifest.json" for x in seal_dates]) == sorted(holo_dates)[-1]
+seal_dates = [n[:16] for n in os.listdir(os.path.join(root, "seals")) if n.endswith("-manifest.json")]
+kb_cover = not covered(["20261208T005845Z", "20261208T133232Z"], ["20261208T005845Z"])   # the d58e9b1 situation
+cover = covered(seal_dates, dates)
+print(f"{'pass' if cover else 'FAIL'}  shards exist for the newest seal {newest_seal([x + '-manifest.json' for x in seal_dates])}: newest shard set is {dates[-1] if dates else 'none'}")
+print(f"{'pass' if kb_cover else 'FAIL'}  KNOWN-BAD a newer seal without shards is refused")
+if not (cover and kb_cover): sys.exit(1)
+d = os.path.join(root, "holo", dates[-1]); shards = [os.path.join(d, f"shard-{i}.holo") for i in range(9)]
 sealed = json.load(open(os.path.join(root, "seals", f"{dates[-1]}-manifest.json"))); want = H.jcs_manifest_digest(sealed)
 ok3 = sum(1 for c in itertools.combinations(shards, 3) if H.decode(list(c))[1] == want)
 bad2 = 0
