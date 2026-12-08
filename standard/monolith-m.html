@@ -547,4 +547,33 @@ function verdict(){const core=!!(R&&R.ok);const hout=document.getElementById('ho
  bar.innerHTML=`<b>VERDICT</b> · ${T(all,proven+' of 4 strokes proven')} (DACI is reserved, so 4/4 isn't possible yet) · Core ${T(core,core?'chain holds':'chain broken')} · HACI ${T(hok,hok?'document clean':'document warns')} · MACI ${T(muOK,(mu[1]||'?')+'/'+(mu[2]||'?')+' unsigned')} + ${sOK===null?'<b style="color:#ffc24d">signed: checking…</b>':T(sOK,sOK?'11/11 signed':'signed failing')}`}
 setInterval(verdict,400);sRun();
 }</script>
+
+<!-- ============ v0+4 · 2026-12-08 · appended; v0 … v0+3 above are frozen ============ -->
+<section id="v04" style="margin:10px 1vw 30px;padding:14px;border:1px solid #d7dde3;border-radius:10px;background:linear-gradient(#1c1f24,#111316)">
+<h3 style="margin:0 0 6px;color:#d7dde3;letter-spacing:1px;font-size:14px">v0+4 · 2026-12-08 · SIGNED FAILURES CRACK THE STONE TOO (R57) · A MAP OF THE LAYERS (R58)</h3>
+<div style="border:2px solid #f0f3f6;border-radius:8px;padding:10px 14px;background:#22262c;font-size:14px">
+<b style="color:#f0f3f6">★ Explain it like I'm five:</b> before, if someone faked a wax seal on one of the machine letters, the quiz noticed, but the big M didn't show a crack. That's like a smoke alarm that beeps in the basement but not in the kitchen. Now the M cracks for a fake seal too. And because the stone has grown to five layers, like a cake, there's a little <b>menu</b> right under the verdict. Tap a layer's name and the page jumps straight to it.</div>
+<p style="font-size:11px;color:#aab;margin:8px 0 0">LIT: checked in Chromium. Forge a signature in v0+3 → <code>window.stoneSignedCrack</code> turns true and the MACI stroke shows a crack. Restore → false, and the crack is gone. The five menu links each land on their layer. Ledger v0+4: 8 calls · 1 rework (my browser test first clicked the wrong "restore", the word in this paragraph, and reported a stuck crack; caught by checking which element it clicked).</p>
+</section>
+<script>{ // block scope
+// R58: give each layer an anchor, then a contents strip under v0+3's verdict line
+const heads=[...document.querySelectorAll('section h3')];
+const find=t=>{const h=heads.find(h=>h.textContent.startsWith(t));if(h){h.parentElement.id=h.parentElement.id||t.replace(/[^a-z0-9]/gi,'').toLowerCase();return h.parentElement.id}};
+const LAYERS=[["v0 · the stone","hero"],["v0+1 · reads documents",find("v0+1")],["v0+2 · machine quiz",find("v0+2")],["v0+3 · signatures + verdict",find("v0+3")],["v0+4 · this map",find("v0+4")]];
+const strip=document.createElement('nav');strip.style.cssText='margin:6px 3vw 0;display:flex;gap:8px;flex-wrap:wrap;font-size:12px';
+strip.innerHTML=LAYERS.map(([n,id])=>`<a href="#${id}" style="color:#d7dde3;border:1px solid #555;border-radius:14px;padding:3px 10px;text-decoration:none">${n}</a>`).join('');
+const verdictBar=document.getElementById('herobar').nextElementSibling;verdictBar.after(strip);
+window.stoneLayers=LAYERS.map(([n,id])=>id);
+// R57: crack the MACI stroke when v0+3 reports a failing signed example (read from its printed result)
+const hero=document.getElementById('hero'),ov=document.createElement('canvas');ov.style.cssText='position:absolute;pointer-events:none;left:0;top:0';document.body.appendChild(ov);const og=ov.getContext('2d');
+function signedFails(){const t=(document.getElementById('sout')||{}).textContent||'';const m=t.match(/signed, in the stone: (\d+)\/(\d+)/);return!!m&&m[1]!==m[2]}
+function draw(){const r=hero.getBoundingClientRect();ov.style.left=(r.left+scrollX)+'px';ov.style.top=(r.top+scrollY)+'px';ov.style.width=r.width+'px';ov.style.height=r.height+'px';
+ const W=ov.width=hero.width,H=ov.height=hero.height;og.clearRect(0,0,W,H);const on=signedFails();window.stoneSignedCrack=on;
+ if(on){const A=proj(rot([(LP.b[0]-1)*1.25,(LP.b[1]-1)*1.35,-0.29]),W,H),B=proj(rot([(LP.c[0]-1)*1.25,(LP.c[1]-1)*1.35,-0.29]),W,H);
+  og.strokeStyle='#ffe0ff';og.lineWidth=1.6;og.shadowBlur=8;og.shadowColor='#ff48b0';og.beginPath();og.moveTo(A[0]+6,A[1]+6);
+  for(let k=1;k<=14;k++){og.lineTo(A[0]+(B[0]-A[0])*k/14+6+(Math.random()-.5)*9,A[1]+(B[1]-A[1])*k/14+6+(Math.random()-.5)*9)}og.stroke();og.shadowBlur=0;
+  og.fillStyle='#ffd0f0';og.font='20px JetBrains Mono';og.fillText('⚠ MACI: a signed example fails',(A[0]+B[0])/2+20,(A[1]+B[1])/2-20)}
+ requestAnimationFrame(draw)}
+draw();
+}</script>
 </body></html>
