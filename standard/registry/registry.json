@@ -167,5 +167,26 @@
   },
   "seq": 9,
   "prev": "b6b64e8fa5fb7433de4a496f11daf44d6daa6f7364c6b0678be6784466b971e4"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "SPECIFIED",
+  "version": "0.2",
+  "spec": "https://github.com/DavidWise01/daci (README: properties D1–D7 and 'ACI Core declarations', commit 4d9c7ea)",
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "notes": "Aligned 2026-12-08 after daci PR #1 (merged as 4d9c7ea) declared the two missing Core principles. Declarations were written from reading daci/substrate.py and daci/node.py; the daci suite has not been run by the registrar. License CC-BY-ND-4.0.",
+  "core": {
+   "determinism": "substrate order is a pure function of the message set: causal depth, then id",
+   "attribution": "every message carries from; .attribution file and the README colophon",
+   "intentEvidence": "intent (COMMAND, DECISION, DELEGATE) requires sovereign or delegated authority; EVIDENCE is open to every level but never stands as a command; enforced at the node door (D5); refs point backwards only",
+   "compat": "strict subset of the MACI v0.2 envelope (id, from, role, authority, content, refs); MACI→DACI drops maci/ts/meta; DACI→MACI needs maci and an RFC 3339 ts; DOCUMENT and KEYRING not accepted; signatures (MACI v0.3+) not verified",
+   "anchor": "run_daci.py prints one reproducible hash of the converged substrate; daci.dlw chain"
+  },
+  "seq": 10,
+  "prev": "9728cdb8d8c98d6820a9a20430a3fddd25b3ecf856770b4e6f0322b18fbe7d00"
  }
 ]

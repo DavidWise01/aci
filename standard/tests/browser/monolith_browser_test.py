@@ -30,6 +30,8 @@ async def main():
         check("15/15" in (await text(pg, "#mout")), "v0+2 unsigned examples: 15/15")
         v = await verdict(pg); check("3 of 3 proven here" in v and "DACI registered" in v, "verdict at rest: 3 of 3 proven here + DACI registered")
         d = await pg.evaluate("(()=>{const s=strokeState('DACI');return s.status+'/'+s.trusted})()"); check(d == "SPECIFIED/true", f"v0+5 DACI stroke is stone: {d}")
+        u = await pg.evaluate("window.stoneDaciUndefined"); v2 = await verdict(pg)
+        check(u == 0 and "all 5 Core principles declared" in v2 and "not defined" not in v2, f"v0+6 DACI aligned: {u} principles undefined; verdict says all 5 declared")
         check(await pg.evaluate("window.stoneSignedCrack") is False, "v0+4 no signed crack at rest")
         await pg.click('button[onclick="hBad()"]'); await pg.wait_for_timeout(300)
         check("WARNING" in (await text(pg, "#hout")) and "document warns" in (await verdict(pg)), "KNOWN-BAD v0+1 open fence → HACI warns, verdict says so")

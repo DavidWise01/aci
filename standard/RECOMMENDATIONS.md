@@ -54,3 +54,8 @@ The person who owns each item decides. The cost is the estimated number of tool 
 - R52: DACI registered as SPECIFIED (registry entry 9), pointing at github.com/DavidWise01/daci (4adaae0). intentEvidence and compat are declared NOT DEFINED (checker warnings). The suite was not run by the registrar. The stone's embedded registry was refreshed; monolith-m.html v0+5 shows DACI as stone and says honestly that it is registered, not proven in the page.
 - R50: the homepage links the monolithic M.
 - R46: branch protection on main (set in GitHub settings, not in this repository).
+
+## v0+n · 2026-12-08 · R67 (approved by the author: "merge and align")
+- daci PR #1 merged (4d9c7ea): its README now declares all five Core principles.
+- Registry entry 10 re-registers DACI (0.2) against 4d9c7ea with every Core principle declared; the checker shows no warnings for entry 10, while entry 9's two warnings remain as history. HEAD f81e3389…
+- monolith-m.html: v0's embedded registry refreshed; v0+6 counts the newest DACI entry's undefined principles live (0) and replaces v0+5's verdict line. The daci suite has still been read, not run (R64).
