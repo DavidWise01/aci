@@ -40,11 +40,11 @@ jobs:
       # R62: the slow part was apt (35 MB at ~36 kB/s, 16 min), not the browser (~20 s). GitHub's Ubuntu images
       # usually already carry Chromium's libraries, so install the browser alone (cached) and only fall back to
       # the system packages if the first run fails. A real test failure still fails, after the retry.
-      - run: pip install -q playwright==1.63.0
+      - run: pip install -q playwright==1.65.3
       - uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-1.63.0-${{ runner.os }}
+          key: playwright-1.65.3-${{ runner.os }}
       - run: python -m playwright install chromium
       - id: first
         run: npm run test:browser
