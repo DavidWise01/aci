@@ -9,7 +9,7 @@ PAGE = pathlib.Path(__file__).resolve().parents[2] / "monolith-m.html"
 results = []
 def check(ok, what): results.append(ok); print(f"{'pass' if ok else 'FAIL'}  {what}")
 async def text(pg, sel): return await pg.inner_text(sel)
-async def verdict(pg): return await pg.evaluate("document.getElementById('herobar').nextElementSibling.innerText")
+async def verdict(pg): return await pg.evaluate("document.getElementById('verdict').innerText")   # v0+5 replaced v0+3's line
 async def wait_signed(pg):
     for _ in range(60):
         t = await text(pg, "#sout")
@@ -28,7 +28,8 @@ async def main():
         check(core, "v0 Core: the registry conforms in the browser")
         check("11/11" in sout, "v0+3 signed examples on WebCrypto Ed25519: 11/11")
         check("15/15" in (await text(pg, "#mout")), "v0+2 unsigned examples: 15/15")
-        v = await verdict(pg); check("3 of 4 strokes proven" in v, "verdict at rest: 3 of 4 strokes proven")
+        v = await verdict(pg); check("3 of 3 proven here" in v and "DACI registered" in v, "verdict at rest: 3 of 3 proven here + DACI registered")
+        d = await pg.evaluate("(()=>{const s=strokeState('DACI');return s.status+'/'+s.trusted})()"); check(d == "SPECIFIED/true", f"v0+5 DACI stroke is stone: {d}")
         check(await pg.evaluate("window.stoneSignedCrack") is False, "v0+4 no signed crack at rest")
         await pg.click('button[onclick="hBad()"]'); await pg.wait_for_timeout(300)
         check("WARNING" in (await text(pg, "#hout")) and "document warns" in (await verdict(pg)), "KNOWN-BAD v0+1 open fence → HACI warns, verdict says so")
@@ -38,8 +39,8 @@ async def main():
         await pg.click('button[onclick="mRestore()"]'); await pg.wait_for_timeout(300)
         check("15/15" in (await text(pg, "#mout")), "v0+2 restore → 15/15")
         await pg.click('button[onclick="sBad()"]'); await pg.wait_for_timeout(1200)
-        check("10/11" in (await text(pg, "#sout")) and await pg.evaluate("window.stoneSignedCrack") is True and "2 of 4" in (await verdict(pg)),
-              "KNOWN-BAD v0+3 forged signature → 10/11, MACI crack, verdict 2 of 4")
+        check("10/11" in (await text(pg, "#sout")) and await pg.evaluate("window.stoneSignedCrack") is True and "2 of 3 proven here" in (await verdict(pg)),
+              "KNOWN-BAD v0+3 forged signature → 10/11, MACI crack, verdict 2 of 3")
         await pg.click('button[onclick="sRestore()"]'); await pg.wait_for_timeout(1200)
         check("11/11" in (await text(pg, "#sout")) and await pg.evaluate("window.stoneSignedCrack") is False, "v0+3 restore → 11/11, crack clears")
         ids = await pg.evaluate("window.stoneLayers"); ok = len(ids) == 5 and await pg.evaluate("window.stoneLayers.every(i=>i&&document.getElementById(i))")

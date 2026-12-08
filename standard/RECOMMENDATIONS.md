@@ -49,3 +49,8 @@ The person who owns each item decides. The cost is the estimated number of tool 
 - R42 pending: Bitcoin hasn't confirmed seal 133232Z yet.
 - R43, corrected: `seal_verify` already failed when the newest seal had no tokens, but only by accident (the count was NaN). It now counts 0. Known-bad: tokens removed → "0", exit 1. Real repo → 5, exit 0.
 - R44: the filing draft notes the later seal.
+
+## v0+n · 2026-12-08 · R50, R52 (approved by the author)
+- R52: DACI registered as SPECIFIED (registry entry 9), pointing at github.com/DavidWise01/daci (4adaae0). intentEvidence and compat are declared NOT DEFINED (checker warnings). The suite was not run by the registrar. The stone's embedded registry was refreshed; monolith-m.html v0+5 shows DACI as stone and says honestly that it is registered, not proven in the page.
+- R50: the homepage links the monolithic M.
+- R46: branch protection on main (set in GitHub settings, not in this repository).

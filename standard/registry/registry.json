@@ -146,5 +146,26 @@
   },
   "seq": 8,
   "prev": "fa84fce5ecffac821e1acc525a8a2f53f87e884127aa48c101d2e2ae375e837d"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "SPECIFIED",
+  "version": "0.1",
+  "spec": "https://github.com/DavidWise01/daci (README properties D1–D7, commit 4adaae0)",
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "notes": "Registered 2026-12-08 at the author's direction. Engine and suite at github.com/DavidWise01/daci (commit 4adaae0); the registrar read the README and code but did not run the suite (running downloaded code was declined in that session). License CC-BY-ND-4.0.",
+  "core": {
+   "determinism": "substrate order is a pure function of the message set: causal depth, then id (README §Why it converges)",
+   "attribution": ".attribution file and the README colophon",
+   "intentEvidence": "NOT DEFINED in the README: inherits the Continuity substrate validator; D5 refuses authority-exceeding writes, but intent/evidence role separation is not stated",
+   "compat": "NOT DEFINED against MACI v0.2: DACI uses the Continuity substrate verbatim, not the MACI v0.2 envelope",
+   "anchor": "a reproducible hash printed by run_daci.py; daci.dlw chain"
+  },
+  "seq": 9,
+  "prev": "b6b64e8fa5fb7433de4a496f11daf44d6daa6f7364c6b0678be6784466b971e4"
  }
 ]
