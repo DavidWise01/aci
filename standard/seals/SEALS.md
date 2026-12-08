@@ -32,3 +32,5 @@ The commits on branch `standard-v0.4` were pushed through Claude's GitHub sessio
 **Bitcoin:** the first three seals above are anchored in block 979215 (2026-12-08 00:08 UTC); check with `python3 tests/ots_verify.py`.
 | Dec  8 00:54:50 2026 GMT (5 TSAs + OpenTimestamps pending) | `20261208T005450Z-manifest.json`: v2.4 as pushed; shards in `holo/20261208T005450Z/` | `389c063d858d24faac8a7f4a5d5c54acc4096027e10cffd83091527d4067ae17` |
 | 20261208T005845Z (5 TSAs + OpenTimestamps pending) | `20261208T005845Z-manifest.json`: v2.4 + filing draft notes | `4255b5d85cc7134daf4b1f6738b3e122bf0b02f146aed16e1d4656cc37615697` |
+
+**Bitcoin, update 2026-12-08:** the seals of 20261208T000709Z and 20261208T001359Z are anchored in block 979217 (00:28 UTC). Check with `python3 tests/ots_verify.py`.
