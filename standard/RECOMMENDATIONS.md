@@ -59,3 +59,7 @@ The person who owns each item decides. The cost is the estimated number of tool 
 - daci PR #1 merged (4d9c7ea): its README now declares all five Core principles.
 - Registry entry 10 re-registers DACI (0.2) against 4d9c7ea with every Core principle declared; the checker shows no warnings for entry 10, while entry 9's two warnings remain as history. HEAD f81e3389…
 - monolith-m.html: v0's embedded registry refreshed; v0+6 counts the newest DACI entry's undefined principles live (0) and replaces v0+5's verdict line. The daci suite has still been read, not run (R64).
+
+## v0+n · 2026-12-08 · R64 (the author ran the daci suite)
+- Registry entry 11 records the author's run of `py run_daci.py`: D1–D4 and D6 2000/2000 fuzz substrates, D5 and D7 pass, BSS 5/5 caught, teeth 2/2 non-vacuous, "DACI CONVERGES — STABLE", hash eb1a54546afe. Reported output; the registrar did not re-run it. Only README.md differs between 4adaae0 and 4d9c7ea, so the run covers the registered code.
+- Control mark: the first attempt added an `evidence` field the registry schema forbids; tests/schema.js refused it before anything was pushed. The entry was re-appended with the result in `notes` instead.

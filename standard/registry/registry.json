@@ -188,5 +188,26 @@
   },
   "seq": 10,
   "prev": "9728cdb8d8c98d6820a9a20430a3fddd25b3ecf856770b4e6f0322b18fbe7d00"
+ },
+ {
+  "name": "DACI",
+  "letter": "D",
+  "status": "SPECIFIED",
+  "version": "0.2",
+  "spec": "https://github.com/DavidWise01/daci (README: properties D1–D7 and 'ACI Core declarations', commit 4d9c7ea)",
+  "ext": ".daci",
+  "collides": [
+   "DACI: Driver/Approver/Contributors/Informed decision framework"
+  ],
+  "notes": "Suite run by the author 2026-12-08 (py run_daci.py, Windows): D1-D4 and D6 2000/2000 fuzz substrates, D5 and D7 pass, BSS false-accept audit 5/5 caught, teeth 2/2 non-vacuous, verdict 'DACI CONVERGES - STABLE', suite hash eb1a54546afe. Reported output, not re-run by the registrar. Code is identical at 4adaae0 and 4d9c7ea (only README.md differs). Core declarations as in entry 10. License CC-BY-ND-4.0.",
+  "core": {
+   "determinism": "substrate order is a pure function of the message set: causal depth, then id",
+   "attribution": "every message carries from; .attribution file and the README colophon",
+   "intentEvidence": "intent (COMMAND, DECISION, DELEGATE) requires sovereign or delegated authority; EVIDENCE is open to every level but never stands as a command; enforced at the node door (D5); refs point backwards only",
+   "compat": "strict subset of the MACI v0.2 envelope (id, from, role, authority, content, refs); MACI→DACI drops maci/ts/meta; DACI→MACI needs maci and an RFC 3339 ts; DOCUMENT and KEYRING not accepted; signatures (MACI v0.3+) not verified",
+   "anchor": "run_daci.py prints one reproducible hash of the converged substrate; daci.dlw chain"
+  },
+  "seq": 11,
+  "prev": "f81e33893d13f3d76a71e4fae82fd60eab67bd169fafd045a74b0e54c95b07d8"
  }
 ]
