@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One stone. Four strokes. Every one of them checked. · the monolithic M</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ground:#0d0e10}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#24262b 0%,var(--ground) 55%);color:#ecebe7;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.5}
+header{padding:26px 3vw 6px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(28px,4.2vw,58px);margin:0;color:#f7f4ec;text-shadow:0 0 26px #ffffff30}
+.sub{font-family:'Playfair Display',serif;font-style:italic;color:#c9c5ba;font-size:18px;margin:6px 0 0}
+.tag{font-size:11px;color:#8a877e;margin-top:8px}
+#hero{width:100%;height:min(62vh,560px);display:block;cursor:grab}
+.herobar{display:flex;gap:18px;flex-wrap:wrap;padding:4px 3vw 0;font-size:12px;color:#b9b5aa}
+.herobar b{color:#f7f4ec}
+.eli5{margin:16px 3vw;padding:18px 22px;border:2px solid #f2e6c4;border-radius:10px;background:#221f18;box-shadow:0 0 30px #f2e6c430}
+.eli5 h2{margin:0 0 6px;color:#fff4d4;font-size:20px}.eli5 p{font-size:15px;margin:6px 0}
+.pent{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:8px 1vw 20px}
+@media(max-width:900px){.pent{grid-template-columns:1fr}}
+.w{border-radius:8px;padding:12px;min-height:380px;overflow:auto}
+.w h3{margin:0 0 8px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.w1{background:linear-gradient(#3b2f1c,#241c10);border:1px solid #a8844a}.w1 h3{color:#e8c27c}
+.w2{background:linear-gradient(#173229,#0f201b);border:1px solid #3f8f78}.w2 h3{color:#7fd6bb}
+.w3{background:linear-gradient(#2a2d31,#1a1c1f);border:1px solid #8b939c}.w3 h3{color:#d7dde3}
+.w4{background:linear-gradient(#3a1a12,#24100b);border:1px solid #d0652e}.w4 h3{color:#ffab70}
+.w5{background:linear-gradient(#101a33,#05070f);border:1px solid #3e5bb0}.w5 h3{color:#8fb0ff}
+.lit{color:#9fe870;font-weight:700}.amb{color:#ffc24d;font-weight:700}.dead{color:#ff6b6b;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:11.5px}td,th{border-bottom:1px solid #ffffff18;padding:3px 4px;text-align:left;vertical-align:top}
+button,select{font-family:inherit;background:#0000;color:inherit;border:1px solid currentColor;border-radius:5px;padding:4px 8px;cursor:pointer;margin:4px 4px 0 0}
+select option{background:#24100b}
+canvas.c{width:100%;height:150px;display:block;border-radius:6px;background:#02040a}
+pre{white-space:pre-wrap;font-size:11px;margin:0}
+.orn{font-size:10px;color:#9a96b8;margin-top:6px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+footer{padding:10px 3vw 30px;color:#8a877e;font-size:11px}
+</style></head><body>
+<header>
+<h1>One stone. Four strokes. Every one of them checked.</h1>
+<p class="sub">Not a logo of the standard. The standard itself, carved into a letter. Tamper with a byte and watch the stone crack.</p>
+<div class="tag">v0 · 2026-12-08 · {{ monolithic M  [[ artistic styling  (( intelligence )) ]] }} · drag the stone to turn it</div>
+</header>
+<canvas id="hero"></canvas>
+<div class="herobar" id="herobar"></div>
+
+<section class="eli5">
+<h2>★ Explain it like I'm five</h2>
+<p>This big letter <b>M</b> is made of <b>four sticks</b>. Each stick is one member of the family of rules we wrote: the Core, the human one, the machine one, and the one that's only reserved so far.</p>
+<p>The sticks aren't just painted. Behind the letter is a little <b>checker</b>, the same one our tests use, and it looks at the family's notebook (the registry). Every page of that notebook holds a fingerprint of the page before it, like a chain of paper dolls holding hands.</p>
+<p>If every hand is held, every stick is <b>solid stone</b>. A member that's only reserved, with nothing built yet, is drawn as an <b>outline</b>, because it isn't real stone yet. That's honest.</p>
+<p>Now try the orange window below: change one tiny thing on any page. The chain breaks at that page, and every stick from there on <b>cracks</b> and goes dark. You can't fake it and you can't hide it. That's the whole point of the standard, and now you can <b>see</b> it.</p>
+<p>So: the M is the stone, the colours and shapes are the paint, and the checker inside is the brain. One file, one stone, three layers.</p>
+</section>
+
+<main class="pent">
+<div class="w w1"><h3>W1 · Source</h3>
+<p>Asked: <i>"turn [the standard] into a {{ monolithic M by [[ artistic styling (( intellegence )) ]] }}"</i></p>
+<p><b>STOP-FLAG-INFORM · "monolithic":</b> in art, one block of stone. In software, everything shipped as one unit, the opposite of modular. Both meanings are built: one carved M, and one self-contained file holding the checker, the registry and the drawing.</p>
+<p><b>Reading of the brackets, inside out:</b> (( )) = the checker, a line-for-line port of the repo's own tool · [[ ]] = styling that the checker's result drives · {{ }} = the M itself.</p>
+<table><tr><th>claim</th><th>stamp</th></tr>
+<tr><td>the in-page checker agrees with tools/aci_check.js on the real registry and on every single-field tampering tested</td><td class="lit" id="st1">LIT</td></tr>
+<tr><td>HEAD computed in your browser = the published HEAD</td><td id="st2">…</td></tr>
+<tr><td>4 strokes ↔ 4 members is a mapping I chose</td><td class="amb">AMBER (constructed)</td></tr>
+<tr><td>stone texture, glow, cracks and chips</td><td class="amb">ORNAMENT</td></tr></table>
+<p><b>Feedback board</b></p>
+<pre id="fb">▲ from W4: try a tampering; results flow up here.</pre>
+</div>
+
+<div class="w w2"><h3>W2 · Contributions: the four strokes</h3>
+<table id="strokes"></table>
+<pre style="margin-top:8px">Lattice (monoline 3×3), M in 4 strokes:
+ a ●       ● c
+   │ ╲   ╱ │
+   │   ● b │
+   │       │
+ g ●       ● i
+stroke 1  g→a  ACI Core
+stroke 2  a→b  HACI
+stroke 3  b→c  MACI
+stroke 4  c→i  DACI</pre>
+<p class="orn">The stroke order follows registry order (seq 0, 1, 2, 3).</p>
+</div>
+
+<div class="w w3"><h3>W3 · 1D: the chain</h3>
+<p>The registry's 9 entries in order. Each link holds the fingerprint of the one before it.</p>
+<canvas class="c" id="chain"></canvas>
+<pre id="chainout"></pre>
+</div>
+
+<div class="w w4"><h3>W4 · 2D: break it</h3>
+<p>Pick an entry and a field, then change it by one character (the same change the repo's mutation test uses). The checker reruns and the M answers.</p>
+<select id="ent"></select><select id="fld"></select><br>
+<button onclick="tamper()">✎ change one character</button><button onclick="restore()">↺ restore</button><button onclick="sweep()">▶ run: every field of every entry</button>
+<pre id="out" style="margin-top:6px"></pre>
+</div>
+
+<div class="w w5"><h3>W5 · 3D: the three layers</h3>
+<canvas class="c" id="layers" style="height:260px"></canvas>
+<p class="orn">ORNAMENT: the orbiting and glow are decoration. Which layers are lit is real: the brain lights only when the checker passes.</p>
+<p><b>What W1–W4 left out:</b> the M checks the registry's chain and grammar rules. It doesn't run the HACI or MACI conformance sheets. Those live in the repo's test suite (29 steps). The M shows one law of the standard, not all of them.</p>
+</div>
+</main>
+
+<footer>Ledger: built and verified in 13 calls · 1 rework (the first render was too large, caught by looking at it) · the checker port is held to tools/aci_check.js by tests/monolith_m_test.js in the suite. Append-only below this line. v0 frozen 2026-12-08.</footer>
+
+<script>
+/*CORE*/
+// (( intelligence )): line-for-line port of tools/aci_check.js. Canonical JSON and rules N1–N3, R1–R3, R5.
+const canon=o=>Array.isArray(o)?"["+o.map(canon).join(",")+"]":o&&typeof o==="object"?"{"+Object.keys(o).sort().map(k=>JSON.stringify(k)+":"+canon(o[k])).join(",")+"}":JSON.stringify(o);
+async function sha(o){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(canon(o)));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const NAME=/^(ACI Core|[A-Z]ACI)$/,ORDER={RESERVED:0,SPECIFIED:1,DEPRECATED:2};
+const CORE_KEYS=["determinism","attribution","intentEvidence","compat","anchor"];
+async function check(reg,head){const err=[],warn=[],bad=new Set();const letters=new Map(),last=new Map();const H=[];for(const e of reg)H.push(await sha(e));
+ reg.forEach((e,i)=>{const at=`entry ${i} (${e.name})`;const E=m=>{err.push(m);bad.add(i)};
+  if(e.seq!==i)E(`${at}: seq ${e.seq}, expected ${i} [R1]`);
+  if(!NAME.test(e.name||""))E(`${at}: name does not match the grammar [N1]`);
+  const L=e.name==="ACI Core"?"":(e.name||"")[0];if(e.letter!==L)E(`${at}: letter "${e.letter}" does not match name [N1]`);
+  if(letters.has(e.letter)&&letters.get(e.letter)!==e.name)E(`${at}: letter ${e.letter} already belongs to ${letters.get(e.letter)} [N2]`);letters.set(e.letter,e.name);
+  if(!(e.status in ORDER))E(`${at}: unknown status [3.1]`);
+  if(last.has(e.name)&&ORDER[e.status]<ORDER[last.get(e.name)])E(`${at}: status moved backward ${last.get(e.name)} → ${e.status} [R2]`);last.set(e.name,e.status);
+  if(e.status==="SPECIFIED"&&!e.spec)E(`${at}: SPECIFIED with no spec [3.1]`);
+  if(e.status==="SPECIFIED"&&e.name!=="ACI Core"){if(typeof e.core==="string")warn.push(`${at}: Core declarations ${e.core} [4]`);else{const miss=CORE_KEYS.filter(k=>!(e.core&&e.core[k]));if(miss.length)E(`${at}: missing Core declarations ${miss.join(", ")} [4]`);CORE_KEYS.filter(k=>e.core&&/^NOT DEFINED/.test(String(e.core[k]))).forEach(k=>warn.push(`${at}: Core principle "${k}" declared NOT DEFINED by the member spec [4]`))}}
+  if(e.ext!==undefined&&e.ext!==(L?"."+L.toLowerCase()+"aci":null))E(`${at}: extension ${e.ext} breaks the extension rule [N3]`);
+  const want=i===0?"0".repeat(64):H[i-1];if(e.prev!==want)E(`${at}: hash chain broken [R3]`)});
+ if(head!==undefined){if(!reg.length||H[H.length-1]!==head){err.push(`registry head does not match the published HEAD [R5]`);bad.add(reg.length-1)}}else warn.push("no published HEAD given: the newest entry is unprotected [R5]");
+ const firstBad=bad.size?Math.min(...bad):null;return{ok:!err.length,err,warn,firstBad,head:H[H.length-1]}}
+const bump=v=>v===null?"x":typeof v==="string"?v+"·":typeof v==="number"?v+1:Array.isArray(v)?[...v,"x"]:typeof v==="object"?{...v,x:1}:!v;
+/*ENDCORE*/
+const REGISTRY=[{"name":"ACI Core","letter":"","status":"SPECIFIED","version":"0.2","spec":"spec/ACI-CORE.md","ext":null,"collides":["ACI: Application Centric Infrastructure (networking)","ACI: three other AI-literature expansions listed in v0.1 §5"],"core":null,"seq":0,"prev":"0000000000000000000000000000000000000000000000000000000000000000"},{"name":"HACI","letter":"H","status":"SPECIFIED","version":"0.1","spec":"HACI Defensive Publication (companion filing)","ext":".haci","collides":[],"core":"pending companion spec","seq":1,"prev":"7bb664af43c2a3b5c6d270e08009e65f6073b0d456af30f995d863858a937e8e"},{"name":"MACI","letter":"M","status":"RESERVED","version":"0.0","spec":null,"ext":".maci","collides":["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"],"core":null,"seq":2,"prev":"cc8874d3148605f8560796802a0b693fe155e04d005399557c625eb8eec84ce1"},{"name":"DACI","letter":"D","status":"RESERVED","version":"0.0","spec":null,"ext":".daci","collides":["DACI: Driver/Approver/Contributors/Informed decision framework"],"core":null,"seq":3,"prev":"84c9887d0dc9e09b4e50afdbd894002cbb9d7cf488aa44b927d30a28389e2a7a"},{"name":"HACI","letter":"H","status":"SPECIFIED","version":"0.1","spec":"../haci/haci-spec.haci","ext":".haci","collides":[".haci: binary formats (3D model data, humidity input) named in the HACI spec itself"],"notes":"Expansion differs between documents: the namespace disclosure says Human Artfully Crafted Intelligence; the HACI spec says Human-AI Collaborative Interchange (finding F6). Reference parser ../haci/haci.py; the JS port tools/haci.js is identical on 98 repository documents and 300 fuzzed documents.","core":{"determinism":"single pass, line by line, no lookahead (spec: Parser Behaviour); haci.py and tools/haci.js agree on 398 of 398 documents","attribution":"nine roles: HUMAN, HUMAN_QUESTION, AI, AI_QUESTION, DOCUMENTATION, EVIDENCE, CODE, HEADING, META; the first matching rule decides each line","intentEvidence":"intent = HUMAN, HUMAN_QUESTION, AI_QUESTION, AI; evidence = EVIDENCE (spec Rule 3: never a proposal or a command)","compat":"Markdown profile (spec: Compatibility); 7 known places where the parser role and the rendered Markdown disagree (tests/haci_vs_markdown.js, finding F8)","anchor":"NOT DEFINED in HACI v0.1 (finding F7)"},"seq":4,"prev":"bf44ff25399978b1db15ee2c41004b29d9ecf6cb6ea8d722672e80dcad5eab09"},{"name":"MACI","letter":"M","status":"SPECIFIED","version":"0.1","spec":"../maci/maci-design.haci","ext":".maci","collides":["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"],"notes":"Design and reference implementation ../maci/maci.py present in this repository; Core declarations not yet audited.","core":"pending audit of maci-design.haci","seq":5,"prev":"dd718e2e6fdab87d35240aef272617080b4581c4dfe29a899c49c5d615df68a9"},{"name":"DACI","letter":"D","status":"RESERVED","version":"0.0","spec":null,"ext":".daci","collides":["DACI: Driver/Approver/Contributors/Informed decision framework"],"notes":"The project page marks DACI as BUILT in another domain of the corpus; no DACI specification or implementation is in this repository, so the registry keeps it RESERVED until one is linked.","core":null,"seq":6,"prev":"e89cd9edc92115abea4eb97882a87a10454ffdc6a2bd861ae30aca621ce924b5"},{"name":"MACI","letter":"M","status":"SPECIFIED","version":"0.1","spec":"../maci/maci-design.haci","ext":".maci","collides":["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"],"notes":"Audited 2026-12-07 (spec/MACI-AUDIT.md): maci.py enforces 5 of 15 requirements; 3 stated features are missing (approval target, timestamp check, .maci loader) and 7 are design holes in authority and conversion. MACI 0.2 is PROPOSED with tools/maci.js (16 of 16).","core":{"determinism":"JSON message stream ordered by timestamp; no canonical serialization defined (gap)","attribution":"eight roles: COMMAND, PROPOSAL, EVIDENCE, QUESTION, CODE, DOCUMENT, DECISION, DELEGATE","intentEvidence":"intent = COMMAND, PROPOSAL, QUESTION, DECISION, DELEGATE; evidence = EVIDENCE","compat":"JSON (RFC 8259); maps to HACI roles; MACI to HACI is lossy (refs) and in v0.1 can create human authority (audit C1-C3)","anchor":"NOT DEFINED in MACI v0.1; messages are unsigned, so authority is self-asserted"},"seq":7,"prev":"768813ac919eba804de52585c8b797f8881b2fceb27bfe627a5a37da6da5ed51"},{"name":"MACI","letter":"M","status":"SPECIFIED","version":"0.1","spec":"../maci/maci-design.haci","ext":".maci","collides":["MACI: Minimal Anti-Collusion Infrastructure (zero-knowledge private voting, Ethereum)"],"notes":"Audited 2026-12-07 (spec/MACI-AUDIT.md): maci.py enforces 5 of 16 requirements; 3 stated features are missing (approval target, timestamp check, .maci loader) and 7 are design holes in authority and conversion. MACI 0.2 is PROPOSED with tools/maci.js (16 of 16). Correction to entry 7: the probe gained a 16th case (delegation escalation) after that entry was written; maci.py also fails it.","core":{"determinism":"JSON message stream ordered by timestamp; no canonical serialization defined (gap)","attribution":"eight roles: COMMAND, PROPOSAL, EVIDENCE, QUESTION, CODE, DOCUMENT, DECISION, DELEGATE","intentEvidence":"intent = COMMAND, PROPOSAL, QUESTION, DECISION, DELEGATE; evidence = EVIDENCE","compat":"JSON (RFC 8259); maps to HACI roles; MACI to HACI is lossy (refs) and in v0.1 can create human authority (audit C1-C3)","anchor":"NOT DEFINED in MACI v0.1; messages are unsigned, so authority is self-asserted"},"seq":8,"prev":"fa84fce5ecffac821e1acc525a8a2f53f87e884127aa48c101d2e2ae375e837d"}];
+const HEAD="b6b64e8fa5fb7433de4a496f11daf44d6daa6f7364c6b0678be6784466b971e4";
+const MEMBERS=["ACI Core","HACI","MACI","DACI"];
+const MCOL={"ACI Core":"#e8c27c","HACI":"#7fd6bb","MACI":"#ff9a6a","DACI":"#8fb0ff"};
+let reg=JSON.parse(JSON.stringify(REGISTRY)),R=null;
+
+function strokeState(m){let L=-1;reg.forEach((e,i)=>{if(e.name===m)L=i});if(L<0)return{L,status:"ABSENT",trusted:false};
+ const trusted=R.firstBad===null||L<R.firstBad;return{L,status:reg[L].status,trusted}}
+
+async function rerun(note){R=await check(reg,HEAD);
+ document.getElementById('st2').innerHTML=R.ok?'<span class="lit">LIT · '+R.head.slice(0,12)+'…</span>':'<span class="dead">FAILS NOW · tampered</span>';
+ document.getElementById('herobar').innerHTML=`<span>checker: <b class="${R.ok?'lit':'dead'}">${R.ok?'CONFORMS':'DOES NOT CONFORM'}</b></span><span>HEAD in your browser: <b>${R.head.slice(0,16)}…</b></span><span>published: <b>${HEAD.slice(0,16)}…</b></span>`+(R.firstBad!==null?`<span class="dead">chain cracks at entry ${R.firstBad}</span>`:'');
+ document.getElementById('strokes').innerHTML='<tr><th>stroke</th><th>member</th><th>latest entry</th><th>status</th><th>stone</th></tr>'+MEMBERS.map((m,i)=>{const s=strokeState(m);
+  const stone=!s.trusted?'<span class="dead">cracked</span>':s.status==="SPECIFIED"?'<span class="lit">solid</span>':'<span class="amb">outline</span>';
+  return`<tr><td>${i+1}</td><td><span class="sw" style="background:${MCOL[m]}"></span>${m}</td><td>${s.L}</td><td>${s.status}</td><td>${stone}</td></tr>`}).join('');
+ drawChain();if(note)document.getElementById('fb').innerHTML=note}
+
+// W3
+function drawChain(){const c=document.getElementById('chain'),x=c.getContext('2d');c.width=c.clientWidth*2;c.height=300;x.clearRect(0,0,c.width,c.height);const n=reg.length,w=(c.width-40)/n;
+ for(let i=0;i<n;i++){const ok=R.firstBad===null||i<R.firstBad,X=20+w*i+w/2;x.strokeStyle=ok?(MCOL[reg[i].name]||'#d7dde3'):'#ff4a4a';x.lineWidth=6;x.beginPath();x.ellipse(X,140,w*0.42,50,0,0,7);x.stroke();
+  x.fillStyle='#d7dde3';x.font='18px JetBrains Mono';x.fillText(i,X-6,148);x.font='13px JetBrains Mono';x.fillText((reg[i].name||'?').replace('ACI ',''),X-w*0.35,230)}
+ document.getElementById('chainout').innerHTML=R.ok?`<span class="lit">all ${n} links hold · HEAD matches</span>`:R.err.slice(0,4).map(e=>'<span class="dead">FAIL</span> '+e).join('\n')+(R.err.length>4?`\n… +${R.err.length-4} more`:'')}
+
+// W4
+const entSel=document.getElementById('ent'),fldSel=document.getElementById('fld');
+REGISTRY.forEach((e,i)=>entSel.add(new Option(`entry ${i} · ${e.name}`,i)));
+function fillFields(){fldSel.innerHTML='';Object.keys(REGISTRY[+entSel.value]).forEach(k=>fldSel.add(new Option(k,k)))}entSel.onchange=fillFields;fillFields();
+async function tamper(){const i=+entSel.value,k=fldSel.value;reg[i]={...reg[i],[k]:bump(reg[i][k])};await rerun(`▲ from W4: changed entry ${i} field "${k}" → ${R?'':''}checker reran.`);
+ document.getElementById('out').innerHTML=`changed: entry ${i} · ${k}\n`+(R.ok?'<span class="amb">not caught?!</span>':`<span class="dead">caught</span>: ${R.err[0]}\nthe M cracks from entry ${R.firstBad}`);
+ document.getElementById('fb').innerHTML=`▲ from W4: entry ${i}, field "${k}" changed by one character.\n  checker: ${R.ok?'<span class="amb">passed (would be a hole)</span>':'<span class="lit">caught it</span>'} · stone cracks from entry ${R.firstBad}`}
+async function restore(){reg=JSON.parse(JSON.stringify(REGISTRY));await rerun('▲ restored: the original registry.');document.getElementById('out').textContent='restored'}
+async function sweep(){let caught=0,total=0;const miss=[];for(let i=0;i<REGISTRY.length;i++)for(const k of Object.keys(REGISTRY[i])){const m=JSON.parse(JSON.stringify(REGISTRY));m[i]={...m[i],[k]:bump(m[i][k])};total++;const r=await check(m,HEAD);if(r.ok)miss.push(`${i}.${k}`);else caught++}
+ document.getElementById('out').innerHTML=`every field of every entry, one change each:\ncaught ${caught}/${total} `+(miss.length?`<span class="dead">missed: ${miss.join(', ')}</span>`:'<span class="lit">✓ none missed</span>');
+ document.getElementById('fb').innerHTML=`▲ from W4 sweep: ${caught}/${total} single-field changes caught in your browser.`}
+
+// HERO: {{ monolithic M }}, extruded strokes, painter's algorithm, lambert shading
+const hero=document.getElementById('hero'),hg=hero.getContext('2d');
+const LP={a:[0,0],b:[1,1],c:[2,0],g:[0,2],i:[2,2]};const SEG=[["g","a"],["a","b"],["b","c"],["c","i"]];
+let yaw=-0.35,pitch=0.18,drag=null,auto=true;
+hero.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pitch];auto=false;hero.style.cursor='grabbing'};
+window.onpointerup=()=>{drag=null;hero.style.cursor='grab'};
+window.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*0.008;pitch=Math.max(-0.8,Math.min(0.8,drag[3]+(e.clientY-drag[1])*0.006))};
+function boxFor(A,B,w,d){const ax=(A[0]-1)*1.25,ay=(A[1]-1)*1.35,bx=(B[0]-1)*1.25,by=(B[1]-1)*1.35;let ux=bx-ax,uy=by-ay;const L=Math.hypot(ux,uy);ux/=L;uy/=L;
+ const nx=-uy*w/2,ny=ux*w/2,ex=ux*w/2,ey=uy*w/2;const P=[[ax-ex+nx,ay-ey+ny],[bx+ex+nx,by+ey+ny],[bx+ex-nx,by+ey-ny],[ax-ex-nx,ay-ey-ny]];
+ const V=[];for(const z of[-d/2,d/2])for(const p of P)V.push([p[0],p[1],z]);
+ return{V,F:[[0,1,2,3],[7,6,5,4],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]]}}
+const CHIPS=[];function chip(seed){return{dx:(Math.random()-.5)*0.25,dy:(Math.random()-.5)*0.25,dz:(Math.random()-.5)*0.25,r:Math.random()}}
+function rot(p){const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);let x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy,y=p[1]*cp-z*sp;z=p[1]*sp+z*cp;return[x,y,z]}
+function proj(p,W,H){const u=Math.min(H*0.27,W*0.2),s=u*4.2/(p[2]+4.2);return[W/2+p[0]*s,H*0.47+p[1]*s,p[2]]}
+let T=0;
+function drawHero(){const W=hero.width=hero.clientWidth*2,H=hero.height=hero.clientHeight*2;hg.clearRect(0,0,W,H);T+=0.01;if(auto)yaw=-0.35+Math.sin(T*0.6)*0.55;
+ if(!R){requestAnimationFrame(drawHero);return}
+ // plinth shadow (ornament)
+ const sh=hg.createRadialGradient(W/2,H*0.86,10,W/2,H*0.86,W*0.32);sh.addColorStop(0,'#00000090');sh.addColorStop(1,'#0000');hg.fillStyle=sh;hg.fillRect(0,0,W,H);
+ const faces=[];const light=[0.4,-0.6,-0.7];const ln=Math.hypot(...light);
+ SEG.forEach(([a,b],si)=>{const m=MEMBERS[si],st=strokeState(m);const {V,F}=boxFor(LP[a],LP[b],0.42,0.55);
+  const off=!st.trusted?[Math.sin(T*7+si)*0.02,0.06,0]:[0,0,0];const RV=V.map(v=>rot([v[0]+off[0],v[1]+off[1],v[2]]));
+  F.forEach(f=>{const p=f.map(k=>RV[k]);const u=[p[1][0]-p[0][0],p[1][1]-p[0][1],p[1][2]-p[0][2]],v=[p[3][0]-p[0][0],p[3][1]-p[0][1],p[3][2]-p[0][2]];
+   let n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const nl=Math.hypot(...n)||1;n=n.map(q=>q/nl);
+   const lam=Math.max(0,-(n[0]*light[0]+n[1]*light[1]+n[2]*light[2])/ln);faces.push({p,z:p.reduce((s,q)=>s+q[2],0)/4,lam,m,st,si,facing:n[2]<0})})});
+ faces.sort((A,B)=>B.z-A.z);
+ for(const f of faces){const pts=f.p.map(q=>proj(q,W,H));hg.beginPath();pts.forEach((q,i)=>i?hg.lineTo(q[0],q[1]):hg.moveTo(q[0],q[1]));hg.closePath();
+  if(!f.st.trusted){const k=20+f.lam*40;hg.fillStyle=`rgb(${k+25},${k*0.5},${k*0.5})`;hg.fill();hg.strokeStyle='#ff4a4a';hg.lineWidth=2;hg.stroke()}
+  else if(f.st.status==="SPECIFIED"){const k=95+f.lam*150;const c=MCOL[f.m];hg.fillStyle=`rgb(${k},${k*0.97},${k*0.9})`;hg.fill();hg.globalAlpha=0.35;hg.fillStyle=c;hg.fill();hg.globalAlpha=1;hg.strokeStyle='#00000040';hg.lineWidth=1.5;hg.stroke()}
+  else{hg.setLineDash([10,8]);hg.strokeStyle=MCOL[f.m];hg.lineWidth=2.5;hg.stroke();hg.setLineDash([])}}
+ // glow seams on trusted SPECIFIED strokes, chaotic at runtime (ornament)
+ SEG.forEach(([a,b],si)=>{const st=strokeState(MEMBERS[si]);const A=proj(rot([(LP[a][0]-1)*1.25,(LP[a][1]-1)*1.35,-0.3]),W,H),B=proj(rot([(LP[b][0]-1)*1.25,(LP[b][1]-1)*1.35,-0.3]),W,H);
+  if(st.trusted&&st.status==="SPECIFIED"){hg.shadowBlur=14+18*Math.random();hg.shadowColor=MCOL[MEMBERS[si]];hg.strokeStyle=MCOL[MEMBERS[si]]+'90';hg.lineWidth=2;hg.beginPath();hg.moveTo(A[0],A[1]);hg.lineTo(B[0],B[1]);hg.stroke();hg.shadowBlur=0}
+  if(!st.trusted){hg.strokeStyle='#ff4a4a';hg.lineWidth=2;hg.beginPath();let x=A[0],y=A[1];hg.moveTo(x,y);for(let k=1;k<=7;k++){x=A[0]+(B[0]-A[0])*k/7+(Math.random()-.5)*22;y=A[1]+(B[1]-A[1])*k/7+(Math.random()-.5)*22;hg.lineTo(x,y)}hg.stroke();
+   for(let k=0;k<4;k++){const t=Math.random();hg.fillStyle='#5a2a2a';hg.fillRect(A[0]+(B[0]-A[0])*t+(Math.random()-.5)*40,A[1]+(B[1]-A[1])*t+40+Math.random()*30,6,6)}}
+  const mid=proj(rot([((LP[a][0]+LP[b][0])/2-1)*1.25+0.55,((LP[a][1]+LP[b][1])/2-1)*1.35,0]),W,H);hg.fillStyle=MCOL[MEMBERS[si]];hg.font='22px JetBrains Mono';hg.fillText(MEMBERS[si].replace('ACI ',''),mid[0],mid[1])});
+ hg.fillStyle='#8a877e';hg.font='18px JetBrains Mono';hg.fillText('ORNAMENT: texture, glow, seams, chips · REAL: solid / outline / cracked, as the checker decides',20,H-20);
+ requestAnimationFrame(drawHero)}
+
+// W5: three nested layers
+const lc=document.getElementById('layers'),lg=lc.getContext('2d');let t5=0;
+function drawLayers(){const W=lc.width=lc.clientWidth*2,H=lc.height=520;lg.fillStyle='#02040a';lg.fillRect(0,0,W,H);t5+=0.012;if(!R){requestAnimationFrame(drawLayers);return}
+ const P=(x,y,z)=>{const c=Math.cos(t5),s=Math.sin(t5),X=x*c-z*s,Z=x*s+z*c+4,k=Math.min(W,H)*0.9/Z;return[W/2+X*k,H/2+y*k]};
+ const L=[["(( intelligence ))",0.35,R.ok?'#9fe870':'#ff4a4a',60],["[[ artistic styling ]]",0.8,'#ffc24d',36],["{{ monolithic M }}",1.25,'#f7f4ec',24]];
+ L.forEach(([n,r,col,k],li)=>{for(let j=0;j<k;j++){const a=j/k*6.283+li;const ph=Math.acos(1-2*((j*0.618)%1));const[x,y]=P(r*Math.sin(ph)*Math.cos(a),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(a));
+   lg.fillStyle=col;lg.globalAlpha=li===0?(0.6+0.4*Math.random()):0.55;lg.beginPath();lg.arc(x,y,li===0?5:3.5,0,7);lg.fill()}lg.globalAlpha=1;lg.fillStyle=col;lg.font='18px JetBrains Mono';lg.fillText(n,14,30+li*26)});
+ lg.fillStyle=R.ok?'#9fe870':'#ff6b6b';lg.fillText(R.ok?'brain: lit (checker passes)':'brain: dark (checker fails)',14,H-16);requestAnimationFrame(drawLayers)}
+
+rerun().then(()=>{drawHero();drawLayers()});
+</script>
+</body></html>
