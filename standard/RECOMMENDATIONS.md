@@ -41,3 +41,4 @@ The person who owns each item decides. The cost is the estimated number of tool 
 - R30: the BUILT page isn't in this repository. A corrected copy (BUILT kept, registry status added) was handed to the author.
 - R34: release aci-standard-v2.4.1 on main.
 - R18 and R19 stay with the author: a signature, and the filing.
+- Correction (same day): the suite has 29 steps, not 27. All 29 were scanned.
