@@ -34,3 +34,4 @@ The commits on branch `standard-v0.4` were pushed through Claude's GitHub sessio
 | 20261208T005845Z (5 TSAs + OpenTimestamps pending) | `20261208T005845Z-manifest.json`: v2.4 + filing draft notes | `4255b5d85cc7134daf4b1f6738b3e122bf0b02f146aed16e1d4656cc37615697` |
 
 **Bitcoin, update 2026-12-08:** the seals of 20261208T000709Z and 20261208T001359Z are anchored in block 979217 (00:28 UTC). Check with `python3 tests/ots_verify.py`.
+| 20261208T012440Z (5 TSAs + OpenTimestamps pending) | `20261208T012440Z-manifest.json`: **main** after the merge, tagged aci-standard-v2.4.0 | `4255b5d85cc7134daf4b1f6738b3e122bf0b02f146aed16e1d4656cc37615697` |
