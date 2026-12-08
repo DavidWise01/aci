@@ -209,4 +209,70 @@ function drawLayers(){const W=lc.width=lc.clientWidth*2,H=lc.height=520;lg.fillS
 
 rerun().then(()=>{drawHero();drawLayers()});
 </script>
+
+<!-- ============ v0+1 · 2026-12-08 · appended; v0 above is frozen ============ -->
+<section style="margin:10px 1vw 30px;padding:14px;border:1px solid #7fd6bb;border-radius:10px;background:linear-gradient(#10201b,#0a1411)">
+<h3 style="margin:0 0 6px;color:#7fd6bb;letter-spacing:1px;font-size:14px">v0+1 · 2026-12-08 · THE STONE READS A DOCUMENT (R51)</h3>
+<div style="border:2px solid #c2ffe0;border-radius:8px;padding:10px 14px;background:#122a22;margin-bottom:10px;font-size:14px">
+<b style="color:#c2ffe0">★ Explain it like I'm five:</b> the second stroke of the M is the human-rules member. Now the stone can read a page the way that member says to. A line starting with <b>!</b> is a person giving an order. <b>?</b> is a question (capital letter: from a person; small letter: from the AI). <b>&gt;</b> is evidence, something seen or measured. <b>#</b> is a heading. Plain text starting with a capital is the page explaining itself; plain text starting small is the AI talking. Anything inside a code fence is only code, even if it looks like an order. Type in the box and watch every line get its job. Each line becomes a stone in the stack, coloured by who is speaking, so you can see at a glance whether a page is mostly orders, mostly evidence, or mostly talk.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+<div><textarea id="hdoc" style="width:100%;height:240px;background:#06100c;color:#e6efe9;border:1px solid #3f8f78;border-radius:6px;font-family:inherit;font-size:12px;padding:8px">! Ship the build tonight.
+? should we tag it first
+?Who signs the seal
+&gt; tests pass 29/29 on main
+# Notes
+The registry holds nine entries.
+the stone renders without errors.
+```js
+! this order is inside code, so it is only code
+```</textarea>
+<button onclick="hRun()" style="color:#7fd6bb">▶ read it</button><button onclick="hBad()" style="color:#ff9a6a">KNOWN-BAD: leave a code fence open</button></div>
+<pre id="hout" style="font-size:11.5px;max-height:280px;overflow:auto"></pre>
+<div><canvas id="hstack" style="width:100%;height:280px;display:block;border-radius:6px;background:#02040a"></canvas>
+<p class="orn">ORNAMENT: the turning and the stone shading. REAL: one block per line, with the role the parser returned.</p></div></div>
+<p style="font-size:11px;color:#9ab;margin:8px 0 0">LIT: the parser below is <code>tools/haci.js</code> byte-for-byte (everything between its first line and its export line), held identical by <code>tests/monolith_m_test.js</code>. That file is itself held to the author's <code>haci.py</code> (300/300 on fuzz) by <code>tests/haci_diff.js</code>. Ledger v0+1: 12 calls · 3 reworks (a wrong assumption about the file's ending, caught by the test; a HEAD name collision with v0, caught in the browser; an undersized stack, caught by looking).</p>
+</section>
+<script>{ // block scope: the parser's own HEAD constant must not collide with v0's HEAD
+/*HACI*/
+// HACI v0.1 — JavaScript port of the reference parser (haci/haci.py in the author's repo).
+// Conformance target is haci.py, byte-for-byte on role, content and line. See tests/haci_diff.js.
+const WS="\t\n\u000b\f\r\u001c- \u0085   -     　";const FENCE=new RegExp("^["+WS+"]*(`{3,}|~{3,})","u"),HEAD=new RegExp("^["+WS+"]*#{1,6}["+WS+"]","u");
+// Python's str.isalpha / isupper semantics for a single character
+const pyAlpha=c=>/^[\p{L}]$/u.test(c);
+const pyUpper=c=>/^\p{Lu}$/u.test(c);
+const STRIP=new RegExp("^["+WS+"]+|["+WS+"]+$","gu");const strip=s=>s.replace(STRIP,"");
+function classify(line){const s=strip(line);if(!s)return["BLANK","",null];
+ if(s.startsWith("!")){const b=strip(s.slice(1));return b.startsWith("?")?["HUMAN_QUESTION",strip(b.slice(1)),"!?"]:["HUMAN",b,"!"]}
+ if(s.startsWith("?")){const b=strip(s.slice(1));if(b.startsWith("!"))return["HUMAN_QUESTION",strip(b.slice(1)),"?!"];
+  for(const ch of b)if(pyAlpha(ch))return[pyUpper(ch)?"HUMAN_QUESTION":"AI_QUESTION",b,"?"];return["AI_QUESTION",b,"?"]}
+ if(s.startsWith(">"))return["EVIDENCE",strip(s.slice(1)),">"];
+ if(FENCE.test(s))return["CODE_FENCE",s,null];
+ if(HEAD.test(s)){let n=0;for(const ch of s){if(ch==="#")n++;else break}return["HEADING",strip(s.replace(/^#+/,"")),"h"+n]}
+ if(s.startsWith("<!--"))return["META",s,null];
+ for(const ch of s)if(pyAlpha(ch))return[pyUpper(ch)?"DOCUMENTATION":"AI",s,null];
+ return["DOCUMENTATION",s,null]}
+function parse(text){const lines=text.replace(/\r\n?/g,"\n").split("\n"),blocks=[],warnings=[];let inF=false,buf=[],start=0,lang=null;
+ lines.forEach((line,k)=>{const i=k+1,s=strip(line);
+  if(FENCE.test(s)){if(inF){buf.push(line);blocks.push({role:"CODE",content:buf.join("\n"),line:start,lang});buf=[];inF=false;lang=null;return}
+   inF=true;buf=[line];start=i;const m=s.match(new RegExp("^["+WS+"]*`{3,}["+WS+"]*([\\p{L}\\p{N}_]+)","u"));lang=m?m[1]:null;return}
+  if(inF){buf.push(line);return}
+  const[role,content]=classify(line);if(role==="BLANK")return;blocks.push({role,content,line:i,lang:null})});
+ if(buf.length){warnings.push(`Unclosed code fence starting at line ${start}`);blocks.push({role:"CODE",content:buf.join("\n"),line:start,lang})}
+ return{blocks,warnings}}
+/*ENDHACI*/
+const HCOL={HUMAN:"#ffd27a",HUMAN_QUESTION:"#ffb26a",AI_QUESTION:"#8fb0ff",AI:"#9fb7ff",EVIDENCE:"#9fe870",HEADING:"#f7f4ec",DOCUMENTATION:"#d7dde3",META:"#888",CODE:"#7fd6bb",CODE_FENCE:"#7fd6bb"};
+let HB=[];
+function hRun(){const r=parse(document.getElementById('hdoc').value);HB=r.blocks;
+ const cnt={};HB.forEach(b=>cnt[b.role]=(cnt[b.role]||0)+1);
+ document.getElementById('hout').innerHTML=HB.map(b=>`<span style="color:${HCOL[b.role]||'#fff'}">L${String(b.line).padStart(2)} ${b.role.padEnd(15)}</span> ${b.content.replace(/</g,'&lt;').split('\n')[0].slice(0,46)}`).join('\n')+'\n\n'+Object.entries(cnt).map(([k,v])=>k+' '+v).join(' · ')+'\n'+(r.warnings.length?'<span class="dead">WARNING '+r.warnings.join('; ')+'</span>':'<span class="lit">no warnings</span>')}
+function hBad(){const t=document.getElementById('hdoc');t.value=t.value.replace(/\n```\s*$/,'');hRun()}
+const hc=document.getElementById('hstack'),hx=hc.getContext('2d');let ht=0;
+function hDraw(){const W=hc.width=hc.clientWidth*2,H=hc.height=560;hx.fillStyle='#02040a';hx.fillRect(0,0,W,H);ht+=0.01;
+ const P=(x,y,z)=>{const c=Math.cos(ht),s=Math.sin(ht),X=x*c-z*s,Z=x*s+z*c+5,k=Math.min(W,H)*2.3/Z;return[W*0.42+X*k,H*0.5+y*k]};
+ const n=HB.length;HB.forEach((b,i)=>{const h=1.6/Math.max(n,1),y=-0.85+i*h,wd=0.8;const col=HCOL[b.role]||'#fff';
+  const top=[[-wd,y,-0.4],[wd,y,-0.4],[wd,y,0.4],[-wd,y,0.4]].map(q=>P(...q)),front=[[-wd,y,0.4],[wd,y,0.4],[wd,y+h*0.9,0.4],[-wd,y+h*0.9,0.4]].map(q=>P(...q));
+  for(const[f,a]of[[front,0.85],[top,0.55]]){hx.beginPath();f.forEach((q,j)=>j?hx.lineTo(q[0],q[1]):hx.moveTo(q[0],q[1]));hx.closePath();hx.globalAlpha=a;hx.fillStyle=col;hx.fill();hx.globalAlpha=1;hx.strokeStyle='#0008';hx.stroke()}
+  const q=P(wd+0.08,y+h*0.6,0.4);hx.fillStyle=col;hx.font='16px JetBrains Mono';hx.fillText(b.role,q[0],q[1])});requestAnimationFrame(hDraw)}
+window.hRun=hRun;window.hBad=hBad;hRun();hDraw();}
+</script>
 </body></html>
