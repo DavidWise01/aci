@@ -25,5 +25,6 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R20 | 2026-12-07 | Run `ots upgrade` on the `.ots` files once Bitcoin confirms (a few hours), then commit them | action | turns the pending proof into a complete Bitcoin-anchored proof | 1 command |
 | R21 | 2026-12-07 | ~~Python reference checker~~ **DONE** (tools/maci_ref.py, 26/26) | upgrade | — | — |
 | R23 | 2026-12-08 | Spread the 9 holographic shards across places you control (GitHub, 0root.ai, a USB stick, email to yourself…); any 3 survive the rest | action (author) | a copy only survives if its shards live in different places | — |
-| R24 | 2026-12-08 | Add the HRR form of holography: bind each MACI role to its content by circular convolution (Plate's Holographic Reduced Representations), so a whole conversation fits in one fixed-size vector that can be queried | upgrade (research) | the other accepted meaning of 'holographic' in computing | ~5 |
+| R24 | 2026-12-08 | ~~HRR holography~~ **DONE** (capacity, graceful degradation, known-bad 98.8%) | upgrade | — | — |
+| R25 | 2026-12-08 | Bind the HRR trace to the signed record: store the trace's SHA-256 inside a signed MACI EVIDENCE message, so the lossy index points at the exact record it summarises | upgrade | an HRR trace on its own has no provenance | ~2 |
 | R12 | 2026-12-07 | Register `variant=HACI` with IANA (RFC 7764) | action (author) | modern media-type alignment | a form |

@@ -111,5 +111,13 @@ TRACK 31 holographic copy ~~> (3, 9) MDS erasure code (zfec) of the newest seale
            ~~> word flag: a hologram degrades gradually, an MDS code has a hard threshold
 TRACK 28 (cont.) OpenTimestamps ~~> upgrade retried: still not complete (R20)
 
+v2.2 · 2026-12-08 (appended)
+TRACK 32 HRR holography (R24) ~~> v1: random keys + approximate inverse ~~> DEAD [C] (the chain didn't decode; 96.9% < 99%) · tombstone 003
+           ~~> rethink: unitary keys, separate ref IDs ~~> LIT: 99.4% at d=1024 with 16 messages; the chain decodes exactly
+           ~~> known-bad v1 (role slot only) ~~> DEAD [C] (91.2% < 95%) · tombstone 004
+           ~~> v2 min(role, sender), threshold on train, fresh test seed ~~> LIT: 98.8% of ghosts rejected, 96.9% of real queries kept
+           ~~> graceful degradation measured (half erased → 93.1%); contrast: MDS hard threshold (§13)
+TRACK 28 (cont.) OpenTimestamps ~~> retried: still not complete (R20)
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

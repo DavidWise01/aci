@@ -178,3 +178,21 @@ This section brings the standard in line with current specification practice. Ea
     - a corrupted shard is detected by its own hash and skipped;
     - a corrupted shard plus two good ones is refused rather than rebuilt wrong.
   - **Word flag:** an optical hologram degrades gradually: a smaller piece gives a blurrier whole. An erasure code has a hard threshold: any 3 shards give the exact whole, and 2 give nothing. "Holographic" is kept as the name; the accepted term is a **(3, 9) MDS erasure code**.
+
+## 14. v2.2: the other "holographic": HRR (2026-12-08, informative; closes R24)
+
+`tools/hrr.py` folds a whole MACI conversation into one fixed-size vector using Holographic Reduced Representations (Plate, 1995):
+
+    trace = Σ_i P_i ⊛ (ROLE ⊛ role_i + FROM ⊛ from_i + REF ⊛ Σ_j ID_j)
+
+Here ⊛ is circular convolution. The keys P, ROLE, FROM and REF are unitary vectors, so unbinding is exact; fillers and ref targets are random vectors. A query unbinds the position and the slot, then cleans up against the known vocabulary.
+
+**Measurements (`tests/hrr_test.py`, results in `tests/hrr_results.json`):**
+- **Capacity:** d=1024 holds 16 messages at 99.4% and d=2048 holds 32 at 97.8%. Accuracy falls as a conversation outgrows the vector.
+- **Graceful degradation, the property optical holograms have:** with part of the vector erased, accuracy is 98.4% at 25%, 93.1% at 50% and 53.1% at 90%, with no cliff. Compare §13's MDS copy, which is exact up to 6 lost shards and gives nothing at 7.
+- **Known-bad:** a query about a position that was never written must come back "unknown". The threshold was set on training conversations and scored on fresh ones: 98.8% of such queries were rejected, and 96.9% of real queries were kept.
+- **Exact decode:** the design document's 4-message chain decodes exactly: every role, every sender and every ref.
+
+Two failed first attempts are kept in the graveyard: tombstones 003 (random keys) and 004 (a check on one slot only).
+
+**What HRR is for here:** a compact, noise-tolerant summary of a conversation that an agent can query. It is not a proof: the signed messages remain the record, and an HRR trace is a lossy index over them.

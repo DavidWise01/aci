@@ -561,4 +561,57 @@ const pk=document.getElementById("pick");pk.onclick=e=>{const r=pk.getBoundingCl
   g.putImageData(img,0,0);g.fillStyle="#fff";g.font=`${10*D}px JetBrains Mono`;g.fillText("two sources → fringes: every patch carries both",8*D,H-8*D)}
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+9 · 2026-12-08 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #ff8af0;margin-top:20px"><div class="tag">v0+9 · 2026-12-08 · standard v2.2 · the other holographic</div>
+<h1 style="font-size:38px;background:linear-gradient(100deg,#9ffff0,#ff8af0,#fff59f);-webkit-background-clip:text;color:transparent">A whole conversation in one line of numbers.<br><i>Smudge half of it. It still remembers.</i></h1>
+<div class="orn">[ornament: the rainbow headline and the shimmer. Every number on the slider comes from tests/hrr_test.py (results in tests/hrr_results.json), not from this page.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 10</h2>
+<p>Last time we made the <b>"pieces"</b> kind of hologram: 9 pieces, any 3 bring back everything, 2 bring back nothing. That's a <b>cliff</b>.</p>
+<p>This time we made the <b>"blurry"</b> kind, the way a real hologram behaves. We squeeze a whole robot conversation (who said what, what kind of note it was, which notes it points at) into <b>one long list of 1,024 numbers</b>. You can ask that list "what was note 3?" and it answers.</p>
+<p>Then we <b>smudged</b> the list. Wipe out a quarter of it: still <b>98%</b> right. Half: <b>93%</b>. Nine tenths: about half right. It fades slowly instead of falling off a cliff, just like cutting a real hologram. Ask about a note that <b>doesn't exist</b>, and it says <b>"I don't know"</b> 99 times out of 100.</p>
+<p>Our first two tries failed their own tests, so we fixed them and buried the old versions in the graveyard.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v2.2)</h3>
+<div class="st LIT">LIT · d=1024 holds 16 messages at 99.4% (role + sender); d=2048 holds 32 at 97.8%</div>
+<div class="st LIT">LIT · graceful: 25% erased → 98.4%, 50% → 93.1%, 90% → 53.1%, no cliff</div>
+<div class="st LIT">LIT · known-bad: 98.8% of unwritten positions → "unknown"; 96.9% of real queries kept (threshold from train, fresh test seed)</div>
+<div class="st LIT">LIT · the design-doc chain decodes exactly: roles, senders, refs</div>
+<div class="st DEAD">DEAD · v1 random keys (tombstone 003) · v1 one-slot known-bad check (tombstone 004). Both caught by their own tests.</div>
+<div class="st AMBER">AMBER · an HRR trace is a lossy index, not a record. Bind it to the signed messages (R25).</div></div>
+<div class="w w2"><h3>W2 · Contributions · the binding</h3>
+<pre>
+trace = Σ_i P_i ⊛ ( ROLE ⊛ role_i
+                  + FROM ⊛ from_i
+                  + REF  ⊛ Σ_j ID_j )
+⊛      circular convolution (FFT)
+keys   P, ROLE, FROM, REF unitary
+       (|FFT| = 1 → exact inverse)
+query  role_i ≈ ROLE⁻¹ ⊛ P_i⁻¹ ⊛ trace
+       → nearest of 9 roles (cleanup)
+unknown if min(role conf, sender conf) &lt; 0.065
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list, refreshed</h3><div style="flex:1;overflow:auto;max-height:380px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation DONE in v0.5 (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps DONE in v0.7 (5/5, RFC 3161 via a local test TSA) <span style="color:#a99">· —</span></div><div class="st"><b>R8</b> Python port of HACI v0.2 (MACI is done, R21) <span style="color:#a99">· ~3</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` outside the repo — partly done: an external TSA now vouches for it (R16); still add it to the next defensive-publication filing <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> Shared keyring log DONE in v0.6 (12/12) <span style="color:#a99">· —</span></div><div class="st"><b>R14</b> MACI conformance corpus DONE (26 examples; reference 26/26, maci.py 6/13) <span style="color:#a99">· —</span></div><div class="st"><b>R15</b> Choose the external TSA(s) to pin for MACI messages; the seals now use 5 <span style="color:#a99">· ~2</span></div><div class="st"><b>R16</b> Timestamp the standard DONE: manifest + registry HEAD sealed by an external TSA (see seals/) <span style="color:#a99">· —</span></div><div class="st"><b>R17</b> Re-run tools/seal.sh at every release, and once after the merge <span style="color:#a99">· 1</span></div><div class="st"><b>R18</b> Sign the newest manifest with your own SSH key: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` <span style="color:#a99">· 1 command</span></div><div class="st"><b>R19</b> Cite the newest manifest digest in a public filing (Technical Disclosure Commons, as before), and optionally ask Software Heritage to archive the repo (archive.softwareheritage.org/save) <span style="color:#a99">· 1 filing</span></div><div class="st"><b>R20</b> Run `ots upgrade` on the `.ots` files once Bitcoin confirms (a few hours), then commit them <span style="color:#a99">· 1 command</span></div><div class="st"><b>R21</b> Python reference checker DONE (tools/maci_ref.py, 26/26) <span style="color:#a99">· —</span></div><div class="st"><b>R23</b> Spread the 9 holographic shards across places you control (GitHub, 0root.ai, a USB stick, email to yourself…); any 3 survive the rest <span style="color:#a99">· —</span></div><div class="st"><b>R24</b> HRR holography DONE (capacity, graceful degradation, known-bad 98.8%) <span style="color:#a99">· —</span></div><div class="st"><b>R25</b> Bind the HRR trace to the signed record: store the trace's SHA-256 inside a signed MACI EVIDENCE message, so the lossy index points at the exact record it summarises <span style="color:#a99">· ~2</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · two holograms, side by side</h3><canvas id="two" style="width:100%;height:230px"></canvas>
+<input id="er" type="range" min="0" max="5" value="3" style="width:100%"><div class="st" id="erres"></div></div>
+<div class="w w5"><h3>W5 · 3D · the trace · and what's left out</h3><canvas id="tr" style="width:100%;height:200px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· Binding the trace to the signed record (R25).<br>· Content (the message text) is not encoded, only role, sender and refs.<br>· HRR in I-13, which needs the runner (R11).</div></div>
+</div>
+<footer>LEDGER v0+9 · computed: hrr.py (2 versions, 1 dead), 4 capacity rows × 5 lengths × 10 trials, 6 erasure levels, known-bad with train/test split (2 statistics, 1 dead), exact chain decode, 2 tombstones, ots retry (pending), re-sealed, re-sharded, pushed · calls this turn: 8 · wasted: 2 (the two dead first tries, kept as tombstones) · next: R25 bind the trace to the record (about 2 calls), or R8 HACI v0.2 in Python (about 3).</footer>
+<script>
+(()=>{const R={"capacity": {"256": {"4": 1.0, "8": 0.95, "16": 0.7281, "32": 0.55, "64": 0.4117}, "512": {"4": 1.0, "8": 0.9938, "16": 0.9, "32": 0.7094, "64": 0.5344}, "1024": {"4": 1.0, "8": 1.0, "16": 0.9938, "32": 0.8969, "64": 0.7086}, "2048": {"4": 1.0, "8": 1.0, "16": 1.0, "32": 0.9781, "64": 0.9008}}, "degradation": {"0": 0.9938, "0.1": 0.9844, "0.25": 0.9844, "0.5": 0.9313, "0.75": 0.775, "0.9": 0.5312}, "known_bad": {"threshold": 0.065, "real_kept": 0.96875, "ghost_rejected": 0.9875}, "chain": [{"i": 0, "role": "COMMAND", "from": "human", "refs": []}, {"i": 1, "role": "PROPOSAL", "from": "agent-b", "refs": [0]}, {"i": 2, "role": "EVIDENCE", "from": "runner", "refs": [1]}, {"i": 3, "role": "DECISION", "from": "human", "refs": [1, 2]}], "chain_ok": true};const fr=[0,.1,.25,.5,.75,.9],D=devicePixelRatio;const deg=fr.map(f=>R.degradation[String(f)]);const seed=Math.random()*999;let t=0;
+const show=()=>{const i=+document.getElementById("er").value,f=fr[i],lost=Math.round(f*9);document.getElementById("erres").innerHTML=`erase <b>${Math.round(f*100)}%</b> · HRR (fades): <span class="LIT">${(deg[i]*100).toFixed(1)}%</span> · MDS (cliff): ${lost} of 9 shards lost → <span class="${lost<=6?"LIT":"DEAD"}">${lost<=6?"100% exact":"nothing"}</span>`};document.getElementById("er").oninput=show;show();
+(function loop(){t+=.01;
+ {const c=document.getElementById("two");c.width=c.clientWidth*D;c.height=c.clientHeight*D;const g=c.getContext("2d"),W=c.width,H=c.height,x=f=>20*D+f*(W-40*D),y=a=>H-20*D-a*(H-40*D);
+  g.strokeStyle="#ffffff22";g.strokeRect(20*D,20*D,W-40*D,H-40*D);g.lineWidth=3*D;
+  g.strokeStyle="#ff8af0";g.shadowColor="#ff8af0";g.shadowBlur=10;g.beginPath();fr.forEach((f,i)=>i?g.lineTo(x(f),y(deg[i])):g.moveTo(x(f),y(deg[i])));g.stroke();
+  g.strokeStyle="#9ffff0";g.shadowColor="#9ffff0";g.beginPath();g.moveTo(x(0),y(1));g.lineTo(x(6/9),y(1));g.lineTo(x(6/9+.001),y(0));g.lineTo(x(1),y(0));g.stroke();g.shadowBlur=0;
+  const i=+document.getElementById("er").value;g.strokeStyle="#fff8";g.setLineDash([4*D,4*D]);g.beginPath();g.moveTo(x(fr[i]),20*D);g.lineTo(x(fr[i]),H-20*D);g.stroke();g.setLineDash([]);
+  g.fillStyle="#ff8af0";g.font=`${10*D}px JetBrains Mono`;g.fillText("HRR: fades",x(.05),y(.6));g.fillStyle="#9ffff0";g.fillText("MDS: cliff at 7/9 lost",x(.5),y(.12));g.fillStyle="#aaa";g.fillText("fraction erased →",x(.62),H-6*D)}
+ {const c=document.getElementById("tr");c.width=c.clientWidth*D;c.height=c.clientHeight*D;const g=c.getContext("2d"),W=c.width,H=c.height,n=96,er=fr[+document.getElementById("er").value];
+  for(let k=0;k<n;k++){const a=k/n*Math.PI*2+t*.4,z=Math.sin(a),r=W*.33,amp=Math.sin(k*1.7+seed)*Math.cos(k*.31+t)*H*.18;const gone=((k*37+Math.floor(seed))%100)/100<er;
+   const xx=W/2+Math.cos(a)*r,yy=H/2+Math.sin(a)*r*.35;g.strokeStyle=gone?"#ffffff18":`hsla(${(k*4+t*50+seed)%360},90%,65%,${.4+.6*(z+1)/2})`;g.lineWidth=2*D;g.beginPath();g.moveTo(xx,yy);g.lineTo(xx,yy-(gone?0:amp));g.stroke()}
+  g.fillStyle="#ddd";g.font=`${10*D}px JetBrains Mono`;g.fillText("one trace, 1024 numbers (96 drawn); faded ones are erased",8*D,H-8*D)}
+ requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

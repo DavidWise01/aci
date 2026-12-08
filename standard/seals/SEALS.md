@@ -26,3 +26,4 @@ The commits on branch `standard-v0.4` were pushed through Claude's GitHub sessio
 | Dec  7 23:28:31 2026 GMT (newest; 5 TSAs + OpenTimestamps pending) | `20261207T232831Z-manifest.json`: the files as pushed in this commit | `553af26c2191fbaab23c3fd26e291ed160595c2a3067b54cbf6be8191a460a85` |
 | Dec  7 23:33:34 2026 GMT (5 TSAs + OpenTimestamps pending) | `20261207T233334Z-manifest.json`: v2.0 as pushed | `b2197a591c074771af402fb6bac1046942fb3aeca8e5fdd2b6d730680ee93d28` |
 | Dec  8 00:07:09 2026 GMT (5 TSAs + OpenTimestamps pending) | `20261208T000709Z-manifest.json`: v2.1 as pushed; holographic shards in `holo/20261208T000709Z/` | `f60198c9ad8790fab9740383ba2b8b9e5dd3ccba1f82bfaf53b95c14456beb91` |
+| Dec  8 00:13:59 2026 GMT (5 TSAs + OpenTimestamps pending) | `20261208T001359Z-manifest.json`: v2.2 as pushed; shards in `holo/20261208T001359Z/` | `916086f8e413ea2e2f3c5114f346fff625ab9bfb9bcc3b86638602a80b8155eb` |
