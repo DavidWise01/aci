@@ -10,4 +10,5 @@ for u in $TSAS; do n=$(echo "$u" | sed 's#https*://##;s#/.*##')
   curl -sf -H "Content-Type: application/timestamp-query" --data-binary "@seals/$D-manifest.tsq" "$u" -o "seals/$D-manifest-$n.tsr" || echo "skip $n"
   curl -sf -H "Content-Type: application/timestamp-query" --data-binary "@seals/$D-registry.tsq" "$u" -o "seals/$D-registry-$n.tsr" || true; done
 command -v ots >/dev/null && ots stamp "seals/$D-manifest.json" || echo "ots client not installed: OpenTimestamps skipped"
+python3 tools/holo.py encode "seals/$D-manifest.json"   # shards are part of every seal (graveyard 007)
 echo "$D manifest $M"; echo "$D registry $R"
