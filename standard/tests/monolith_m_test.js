@@ -53,3 +53,27 @@ async function agree(reg,head){const a=await port.check(reg,head),b=ref.check(re
  const bad=JSON.parse(JSON.stringify(SHEET));const x=bad[0].expect;x[x.length-1]=x[x.length-1]?"":"V999";const kb=!run(bad)[0].pass;
  console.log(`${kb?"pass":"FAIL"}  KNOWN-BAD one changed expected answer fails`);
  if(!(same&&sheetOK&&ok===rows.length&&agree===SHEET.length&&kb))process.exit(1)})();
+// v0+3 (R55): maci_sig.js, maci.js, jcs.js embedded whole and byte-for-byte; the browser loader + WebCrypto Ed25519 runs the
+// 11 signed examples; every example and 200 random tamperings agree with the real Node modules; a forged byte fails.
+(async()=>{const fs=require("fs"),path=require("path");const R=f=>path.join(__dirname,"..",f);const html=fs.readFileSync(R("monolith-m.html"),"utf8");
+ const whole=f=>{const L=fs.readFileSync(R(f),"utf8").split("\n");return(L[0].startsWith("#!")?L.slice(1):L).join("\n")};
+ const cut=(a,b)=>html.split(a)[1].split(b)[0];let same=true;
+ for(const f of["jcs.js","maci.js","maci_sig.js"])same=same&&cut(`/*FILE:${f}*/\n`,`\n/*ENDFILE:${f}*/`)===whole("tools/"+f);
+ console.log(`${same?"pass":"FAIL"}  v0+3 jcs.js, maci.js and maci_sig.js embedded whole, byte-for-byte`);
+ const port=new Function(cut("/*LOADER*/\n","\n/*ENDLOADER*/")+";return{runSigned,ed25519Available}")();
+ const C=JSON.parse(fs.readFileSync(R("tests/conformance/maci.json")));const S=C.examples.filter(e=>e.mode==="signed");
+ const emb=JSON.parse(html.match(/const SIGNED_SHEET=(.*?);const KEYRING=/s)[1]);const sheetOK=JSON.stringify(emb)===JSON.stringify(S);
+ console.log(`${(await port.ed25519Available())?"pass":"FAIL"}  WebCrypto Ed25519 available to the port (Node ${process.version})`);
+ console.log(`${sheetOK?"pass":"FAIL"}  v0+3 signed sheet = the ${S.length} signed examples of maci.json`);
+ const rows=await port.runSigned(S,C.keyring);const ok=rows.filter(r=>r.pass).length;console.log(`${ok===S.length?"pass":"FAIL"}  v0+3 signed examples in the port: ${ok}/${S.length}`);
+ const {SignedConversation}=require(R("tools/maci_sig.js"));const node=(ex)=>{const c=new SignedConversation(C.keyring,"c1");try{return ex.stream.map(m=>{const r=c.add(m);return r.length?r[0].slice(0,4):""})}catch(e){return["ERR "+e.message]}};
+ let agree=0;for(let i=0;i<S.length;i++)if(JSON.stringify(rows[i].got)===JSON.stringify(node(S[i])))agree++;
+ console.log(`${agree===S.length?"pass":"FAIL"}  v0+3 per-example agreement with the Node modules: ${agree}/${S.length}`);
+ let s=7;const rnd=()=>(s=(s*48271)%2147483647)/2147483647;let fz=0;const N=200;
+ for(let t=0;t<N;t++){const e=JSON.parse(JSON.stringify(S[Math.floor(rnd()*S.length)]));const m=e.stream[Math.floor(rnd()*e.stream.length)];const pick=rnd();
+  if(pick<0.4){m.content=(m.content||"")+"·"}else if(pick<0.7&&typeof m.sig==="string"){const p=m.sig.split(".");const j=Math.floor(rnd()*p[2].length);p[2]=p[2].slice(0,j)+(p[2][j]==="A"?"B":"A")+p[2].slice(j+1);m.sig=p.join(".")}else{m.from=m.from+"x"}
+  const a=(await port.runSigned([e],C.keyring))[0].got;if(JSON.stringify(a)===JSON.stringify(node(e)))fz++}
+ console.log(`${fz===N?"pass":"FAIL"}  v0+3 random tamperings: port and Node agree on ${fz}/${N}`);
+ const bad=JSON.parse(JSON.stringify(S[0]));const p=bad.stream[0].sig.split(".");p[2]=p[2].slice(0,5)+(p[2][5]==="A"?"B":"A")+p[2].slice(6);bad.stream[0].sig=p.join(".");
+ const kb=!(await port.runSigned([bad],C.keyring))[0].pass;console.log(`${kb?"pass":"FAIL"}  KNOWN-BAD one forged signature byte fails`);
+ if(!(same&&sheetOK&&ok===S.length&&agree===S.length&&fz===N&&kb))process.exit(1)})();

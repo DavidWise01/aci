@@ -373,4 +373,178 @@ function overlay(){const r=hero.getBoundingClientRect();ov.style.left=(r.left+sc
  requestAnimationFrame(overlay)}
 overlay();
 }</script>
+
+<!-- ============ v0+3 · 2026-12-08 · appended; v0, v0+1, v0+2 above are frozen ============ -->
+<section style="margin:10px 1vw 30px;padding:14px;border:1px solid #8fb0ff;border-radius:10px;background:linear-gradient(#0f1830,#080d1c)">
+<h3 style="margin:0 0 6px;color:#8fb0ff;letter-spacing:1px;font-size:14px">v0+3 · 2026-12-08 · ALL 26 IN THE STONE: SIGNATURES CHECKED IN YOUR BROWSER (R55) · ONE VERDICT AT THE TOP (R56)</h3>
+<div style="border:2px solid #c8d8ff;border-radius:8px;padding:10px 14px;background:#141f3c;margin-bottom:10px;font-size:14px">
+<b style="color:#c8d8ff">★ Explain it like I'm five:</b> some of the machine conversations are <b>signed</b>, like a letter with a wax seal that only the real sender could have pressed. Last time the stone couldn't check those seals, because the seal-checking tool lived only on the project's computer. Now your <b>browser checks the seals itself</b>, using a lock-and-key kind of math called Ed25519 that's built into modern browsers. So the stone takes all 26 quizzes now, not just 15. The rule-reading code is the exact same code the project uses: not rewritten, just given a browser-shaped helper so it feels at home. And the very top of the page now shows <b>one line</b> telling you how healthy the whole stone is, so you don't have to scroll to find out.</div>
+<div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px">
+<div><button onclick="sRun()" style="color:#8fb0ff">▶ run the 11 signed examples</button><button onclick="sBad()" style="color:#ffd27a">KNOWN-BAD: forge one signature byte</button><button onclick="sRestore()" style="color:#9fe870">↺ restore</button>
+<pre id="sout" style="font-size:11.5px;max-height:330px;overflow:auto;margin-top:6px">checking signatures…</pre></div>
+<div><pre id="sinfo" style="font-size:11px;color:#b8c4e0"></pre></div></div>
+<p style="font-size:11px;color:#b8c4e0;margin:8px 0 0">LIT: <code>tools/maci_sig.js</code>, <code>tools/maci.js</code> and <code>tools/jcs.js</code> are embedded whole and byte-for-byte (everything after the first line), loaded by a small module loader. Node's <code>crypto.verify</code> is replaced by answers checked in advance with WebCrypto Ed25519; a signature that wasn't checked in advance throws instead of guessing. <code>tests/monolith_m_test.js</code> holds the files identical, checks 11/11, compares every example and 200 random tamperings against the real Node modules, and confirms a forged byte fails. This supersedes v0+2's list of examples "not run in the stone". Ledger v0+3: 10 calls · 1 rework (a doubled word in the verdict, caught in the browser).</p>
+</section>
+<script>{ // block scope
+/*LOADER*/
+class B extends Uint8Array{
+ static from(v,enc){if(typeof v==="string"){if(enc==="base64url"){let s=v.replace(/-/g,"+").replace(/_/g,"/").replace(/[^A-Za-z0-9+/]/g,"");while(s.length%4)s+="=";let bin="";try{bin=atob(s)}catch{bin=""}return new B([...bin].map(c=>c.charCodeAt(0)))}return new B(new TextEncoder().encode(v))}return new B(v)}
+ toString(enc){if(enc==="base64url"){let s="";for(const b of this)s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}return new TextDecoder().decode(this)}}
+const VCACHE=new Map();
+const CRYPTO={createPublicKey:o=>({x:o.key.x}),
+ verify:(alg,data,pub,sig)=>{const k=pub.x+"|"+data.toString()+"|"+sig.toString("base64url");if(!VCACHE.has(k))throw new Error("signature was not checked in advance");return VCACHE.get(k)},
+ sign:()=>{throw new Error("signing is not part of the stone")},createHash:()=>{throw new Error("hashing here is not part of the stone")}};
+const MODS={};
+function req(name){if(name==="crypto")return CRYPTO;const n=name.replace(/^\.\//,"");const M=MODS[n];if(!M)throw new Error("no module "+name);if(!M.done){const module={exports:{}};M.fn(req,module,module.exports,B);M.done=module.exports}return M.done}
+MODS["jcs.js"]={fn:function(require,module,exports,Buffer){
+/*FILE:jcs.js*/
+// RFC 8785 JSON Canonicalization Scheme: sorted keys (by UTF-16 code units), ECMAScript number and string forms, no whitespace.
+function jcs(v){if(v===null||typeof v==="boolean")return JSON.stringify(v);
+ if(typeof v==="number"){if(!isFinite(v))throw new Error("JCS: non-finite number");return JSON.stringify(v)}
+ if(typeof v==="string")return JSON.stringify(v);
+ if(Array.isArray(v))return"["+v.map(jcs).join(",")+"]";
+ if(typeof v==="object")return"{"+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+":"+jcs(v[k])).join(",")+"}";
+ throw new Error("JCS: unsupported type "+typeof v)}
+module.exports={jcs};
+
+/*ENDFILE:jcs.js*/
+}};
+MODS["maci.js"]={fn:function(require,module,exports,Buffer){
+/*FILE:maci.js*/
+// MACI v0.2 (PROPOSED) reference validator. Keeps maci.py's V001–V008 and adds V009–V016 from the audit (spec/MACI-AUDIT.md).
+const ROLES=new Set(["COMMAND","PROPOSAL","EVIDENCE","QUESTION","CODE","DOCUMENT","DECISION","DELEGATE","KEYRING"]);  // KEYRING added in v0.5 (accretion)
+const RANK={observer:0,advisory:1,delegated:2,sovereign:3};const STATUS=new Set(["pending","approved","rejected","executed","superseded"]);
+const RFC3339=/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
+class Conversation{constructor(){this.messages=[];this.index=new Map();this.decided=new Map()}
+ validate(m){const e=[],ids=this.index;
+  if(ids.has(m.id))e.push("V001 duplicate id");if(!ROLES.has(m.role))e.push("V002 invalid role");
+  if(!(m.authority in RANK))e.push("V011 authority is required and must be one of observer, advisory, delegated, sovereign");
+  if(m.status!=null&&!STATUS.has(m.status))e.push("V004 invalid status");
+  const refs=m.refs||[];if(m.role==="DECISION"&&!refs.length)e.push("V005 DECISION needs refs");
+  if(m.role==="DECISION"&&!["approved","rejected"].includes(m.status))e.push("V006 DECISION status must be approved or rejected");
+  for(const r of refs)if(!ids.has(r))e.push(`V007 ref ${r} not found`);
+  if(m.role==="DELEGATE"&&!m.content)e.push("V008 DELEGATE needs a scope");
+  if(m.role==="DECISION"&&m.status==="approved"&&!refs.some(r=>ids.has(r)&&["PROPOSAL","QUESTION"].includes(ids.get(r).role)))e.push("V009 an approval must reference a PROPOSAL or QUESTION");
+  if(typeof m.ts!=="string"||!RFC3339.test(m.ts)||isNaN(Date.parse(m.ts)))e.push("V010 ts must be an RFC 3339 timestamp");
+  if(["COMMAND","DECISION","DELEGATE"].includes(m.role)&&(RANK[m.authority]??-1)<RANK.delegated)e.push(`V012 ${m.role} needs authority delegated or sovereign`);
+  if(m.role==="DELEGATE"&&m.meta&&m.meta.grant&&(RANK[m.meta.grant]??9)>(RANK[m.authority]??-1))e.push("V013 cannot delegate more authority than the sender holds");
+  if(m.role==="DECISION")for(const r of refs){const prev=this.decided.get(r);if(prev&&prev!==m.status)e.push(`V014 ${r} already decided ${prev}; supersede it first`)}
+  if(typeof m.content==="string"&&/\n/.test(m.content)&&m.role!=="CODE")e.push("V015 content of a non-CODE message must be a single line");
+  return e}
+ add(m){const e=this.validate(m);if(!e.length){this.messages.push(m);this.index.set(m.id,m);if(m.role==="DECISION")for(const r of m.refs)this.decided.set(r,m.status);if(m.role==="DECISION"&&m.status==="superseded")for(const r of m.refs)this.decided.delete(r)}return e}}
+function load(json){const arr=typeof json==="string"?JSON.parse(json):json;const c=new Conversation(),errs=[];
+ if(!Array.isArray(arr))return{conv:c,errors:["V016 a .maci file must be a JSON array"]};arr.forEach((m,i)=>{const e=c.add(m);e.forEach(x=>errs.push(`message ${i} (${m.id}): ${x}`))});return{conv:c,errors:errs}}
+// MACI → HACI: only COMMAND/DECISION/DELEGATE (already gated by V012) become ! lines; everything else is rendered so it cannot carry authority.
+function toHaci(conv){const out=["<!-- HACI v0.1 -->",""];for(const m of conv.messages){const one=String(m.content).replace(/\s*\n\s*/g," ⏎ ");
+  if(m.role==="COMMAND")out.push(`! ${one.toUpperCase()}`);else if(m.role==="DECISION")out.push(`! ${m.status.toUpperCase()}: ${one} (refs: ${m.refs.join(", ")})`);
+  else if(m.role==="DELEGATE")out.push(`! DELEGATE: ${one}`);else if(m.role==="EVIDENCE")out.push(`> ${one}`);
+  else if(m.role==="CODE")out.push("````",m.content.replace(/`{4,}/g,"```"),"````");
+  else if(m.role==="QUESTION")out.push(`? ${m.authority==="sovereign"?"":"q: "}${one}`);
+  else out.push(`${m.role.toLowerCase()} (${m.id}, ${m.from}): ${one}`);out.push("")}return out.join("\n")}
+module.exports={Conversation,load,toHaci,RANK};
+if(require.main===module){const{errors}=load(require("fs").readFileSync(process.argv[2],"utf8"));errors.forEach(e=>console.log(e));console.log(errors.length?"DOES NOT CONFORM":"CONFORMS");process.exit(errors.length?1:0)}
+
+/*ENDFILE:maci.js*/
+}};
+MODS["maci_sig.js"]={fn:function(require,module,exports,Buffer){
+/*FILE:maci_sig.js*/
+// MACI v0.3 (PROPOSED): every message is signed. Detached JWS (RFC 7515 App. F) with EdDSA/Ed25519 (RFC 8037)
+// over the RFC 8785 canonical form. Authority becomes a fact checked against a keyring and signed delegations,
+// not a claim. Builds on tools/maci.js (V001–V016); adds V017–V022, and V024 (scoped delegation, v0.4).
+const crypto=require("crypto"),{jcs}=require("./jcs.js"),{Conversation,RANK}=require("./maci.js");
+const b64u=b=>Buffer.from(b).toString("base64url");
+const body=m=>{const{sig,tst,...rest}=m;return rest};  // v0.7: the RFC 3161 token (tst) is added after signing and is not signed
+function sign(m,kid,privateKey){const hdr=b64u(jcs({alg:"EdDSA",kid}));const input=hdr+"."+b64u(jcs(body(m)));
+ return{...m,sig:hdr+".."+b64u(crypto.sign(null,Buffer.from(input),privateKey))}}
+function verify(m,keyring){if(typeof m.sig!=="string")return["V017 message is not signed"];const p=m.sig.split(".");
+ if(p.length!==3||p[1]!=="")return["V017 sig must be a detached JWS: header..signature"];
+ let h;try{h=JSON.parse(Buffer.from(p[0],"base64url"))}catch{return["V017 unreadable JWS header"]}
+ if(h.alg!=="EdDSA")return["V017 alg must be EdDSA"];const k=keyring.keys[h.kid];if(!k)return[`V018 unknown key ${h.kid}`];
+ const pub=crypto.createPublicKey({key:{kty:"OKP",crv:"Ed25519",x:k.x},format:"jwk"});
+ const ok=crypto.verify(null,Buffer.from(p[0]+"."+b64u(jcs(body(m)))),pub,Buffer.from(p[2],"base64url"));
+ const e=[];if(!ok)e.push("V017 signature does not verify");if(k.id!==m.from)e.push(`V019 from "${m.from}" is not the key holder "${k.id}"`);return e}
+class SignedConversation extends Conversation{
+ constructor(keyring,convId){super();this.keyring={keys:JSON.parse(JSON.stringify(keyring.keys))};this.convId=convId;this.grants=new Map();this.revoked=new Map();this.void=new Set()}
+ // v0.5 key lifecycle: KEYRING messages (signed, in-stream, so their order is the receiver's order, not a claimed time).
+ //   meta.op "add"    {kid, id, max, x}      new key
+ //   meta.op "revoke" {kid, compromisedAfter?} key stops verifying from here on; with compromisedAfter, its signatures
+ //                                             after that message id are VOID and everything built on them is TAINTED
+ //   meta.op "rotate" {kid, newKid, x}       revoke kid + add newKid for the same holder and max
+ sovereignKeys(){return Object.entries(this.keyring.keys).filter(([k,v])=>v.max==="sovereign"&&!this.revoked.has(k)).map(([k])=>k)}
+ // V024 (v0.4): a grant has a machine-readable scope {roles:[...], targets:[ids]}; it only applies to messages inside that scope.
+ inScope(sc,m){if(!sc)return false;if(Array.isArray(sc.roles)&&!sc.roles.includes(m.role))return false;
+  if(Array.isArray(sc.targets)){const refs=m.refs||[];if(!refs.length||!refs.every(r=>this.under(r,sc.targets)))return false}return true}
+ under(id,targets){const seen=new Set(),st=[id];while(st.length){const x=st.pop();if(targets.includes(x))return true;if(seen.has(x))continue;seen.add(x);const mm=this.index.get(x);if(mm)st.push(...(mm.refs||[]))}return false}
+ effective(id,m){const base=Object.values(this.keyring.keys).find(k=>k.id===id);let r=base?RANK[base.max]:-1;for(const g of this.grants.get(id)||[])if(!m||this.inScope(g.scope,m))r=Math.max(r,g.rank);return r}
+ validate(m){const e=verify(m,this.keyring);const kid=(()=>{try{return JSON.parse(Buffer.from(String(m.sig).split(".")[0],"base64url")).kid}catch{return null}})();
+  if(kid&&this.revoked.has(kid))e.push(`V027 key ${kid} was revoked at ${this.revoked.get(kid)}`);
+  if(m.role==="KEYRING"){const o=m.meta||{};if(this.effective(m.from)<RANK.sovereign)e.push("V026 KEYRING changes need sovereign authority held by key");
+   if(!["add","revoke","rotate"].includes(o.op))e.push("V026 KEYRING op must be add, revoke or rotate");
+   if(o.op==="add"&&(!o.kid||!o.id||!(o.max in RANK)||!o.x||this.keyring.keys[o.kid]))e.push("V028 add needs a new kid, id, max and x");
+   if((o.op==="revoke"||o.op==="rotate")&&!this.keyring.keys[o.kid])e.push(`V028 unknown key ${o.kid}`);
+   if(o.op==="rotate"&&(!o.newKid||!o.x||this.keyring.keys[o.newKid]))e.push("V028 rotate needs a new kid and x");
+   if(o.op==="revoke"&&this.keyring.keys[o.kid]&&this.keyring.keys[o.kid].max==="sovereign"&&this.sovereignKeys().filter(k=>k!==o.kid).length===0)e.push("V030 cannot revoke the last sovereign key (lock-out)");
+   if(o.op==="add"&&o.max&&(RANK[o.max]??9)>this.effective(m.from))e.push("V026 cannot add a key above the signer's authority")}if(m.conv!==this.convId)e.push(`V020 conv "${m.conv}" is not this conversation "${this.convId}" (replay)`);
+  if((RANK[m.authority]??9)>this.effective(m.from,m))e.push(this.effective(m.from)>=(RANK[m.authority]??9)?`V024 ${m.from} holds ${m.authority} only for another scope`:`V021 ${m.from} claims ${m.authority} but holds ${Object.keys(RANK).find(k=>RANK[k]===this.effective(m.from,m))||"nothing"}`);
+  if(m.role==="DELEGATE"&&!(m.meta&&m.meta.to&&m.meta.grant))e.push("V022 DELEGATE must name meta.to and meta.grant");
+  if(m.role==="DELEGATE"&&!(m.meta&&m.meta.scope&&(Array.isArray(m.meta.scope.roles)||Array.isArray(m.meta.scope.targets))))e.push("V024 DELEGATE must carry a machine-readable meta.scope {roles, targets}");
+  if(m.role==="DELEGATE"&&m.meta&&(RANK[m.meta.grant]??9)>this.effective(m.from,m))e.push("V013 cannot delegate more authority than the sender holds");
+  return e.concat(super.validate(m))}
+ add(m){const e=this.validate(m);if(!e.length&&m.role==="KEYRING"){const o=m.meta,K=this.keyring.keys;
+   if(o.op==="add")K[o.kid]={id:o.id,max:o.max,x:o.x};
+   if(o.op==="revoke"||o.op==="rotate"){this.revoked.set(o.kid,m.id);if(o.op==="rotate")K[o.newKid]={id:K[o.kid].id,max:K[o.kid].max,x:o.x}}
+   if(o.op==="revoke"&&o.compromisedAfter){const start=this.messages.findIndex(x=>x.id===o.compromisedAfter);
+    this.messages.forEach((x,i)=>{if(i>start&&String(x.sig).startsWith(Buffer.from(JSON.stringify({alg:"EdDSA",kid:o.kid})).toString("base64url")))this.void.add(x.id)})}}
+  if(!e.length){super.add(m);if(m.role==="DELEGATE"){const L=this.grants.get(m.meta.to)||[];L.push({rank:RANK[m.meta.grant],scope:m.meta.scope});this.grants.set(m.meta.to,L)}}return e}}
+// The keyring itself is anchored like the registry: publish its SHA-256 over the canonical form.
+// Messages built on a VOID message (directly or through refs) are TAINTED and need re-approval.
+SignedConversation.prototype.tainted=function(){const t=new Set();for(const m of this.messages){if(this.void.has(m.id))continue;const st=[...(m.refs||[])],seen=new Set();while(st.length){const r=st.pop();if(seen.has(r))continue;seen.add(r);if(this.void.has(r)){t.add(m.id);break}const x=this.index.get(r);if(x)st.push(...(x.refs||[]))}}return t};
+const keyringAnchor=kr=>crypto.createHash("sha256").update(jcs(kr)).digest("hex");
+module.exports={sign,verify,SignedConversation,keyringAnchor};
+// v0.6: a conversation verified against the shared key log. Messages carry `keylog`: the log HEAD the signer saw.
+//   V032 `keylog` must be a real head of the log.   V033 fail-closed: a key revoked anywhere in the log is refused for every new message,
+//   whatever head the message claims.   Retroactive voiding across conversations uses compromisedAfterSeq and the CLAIMED head (see KNOWN OPEN).
+class LogConversation extends SignedConversation{constructor(state,convId){super({keys:state.keys},convId);this.state=state;for(const[k,v]of state.revoked)this.revoked.set(k,"key log seq "+v.seq)}
+ validate(m){const e=super.validate(m);const hi=this.state.heads.indexOf(m.keylog);if(hi<0)e.push("V032 keylog is not a head of the shared key log");return e}}
+function voidByLog(state,msgs){const out=[];for(const m of msgs){let kid;try{kid=JSON.parse(Buffer.from(m.sig.split(".")[0],"base64url")).kid}catch{continue}const r=state.revoked.get(kid);
+ if(r&&r.compromisedAfterSeq!==undefined&&state.heads.indexOf(m.keylog)>r.compromisedAfterSeq)out.push(m.id)}return out}
+module.exports.LogConversation=LogConversation;module.exports.voidByLog=voidByLog;
+
+/*ENDFILE:maci_sig.js*/
+}};
+async function preverify(stream,keyring){const{jcs}=req("./jcs.js");const xs={};const addx=(kid,x)=>{if(kid&&x)(xs[kid]=xs[kid]||new Set()).add(x)};
+ for(const[k,v]of Object.entries(keyring.keys))addx(k,v.x);
+ for(const m of stream){const o=m.meta||{};if(m.role==="KEYRING"){addx(o.kid,o.x);addx(o.newKid,o.x)}}
+ for(const m of stream){if(typeof m.sig!=="string")continue;const p=m.sig.split(".");if(p.length!==3)continue;let h;try{h=JSON.parse(B.from(p[0],"base64url").toString())}catch{continue}
+  const{sig:_s,tst:_t,...rest}=m;const input=p[0]+"."+B.from(jcs(rest)).toString("base64url");const sigB=B.from(p[2],"base64url");
+  for(const x of xs[h&&h.kid]||[]){const key=x+"|"+input+"|"+sigB.toString("base64url");if(VCACHE.has(key))continue;let ok=false;
+   try{const pk=await crypto.subtle.importKey("jwk",{kty:"OKP",crv:"Ed25519",x},{name:"Ed25519"},false,["verify"]);ok=await crypto.subtle.verify({name:"Ed25519"},pk,sigB,new TextEncoder().encode(input))}catch{ok=false}
+   VCACHE.set(key,ok)}}}
+async function runSigned(examples,keyring){const{SignedConversation}=req("./maci_sig.js");const rows=[];
+ for(const e of examples){await preverify(e.stream,keyring);const c=new SignedConversation(keyring,"c1");let got;
+  try{got=e.stream.map(m=>{const r=c.add(m);return r.length?r[0].slice(0,4):""})}catch(err){got=["ERR "+err.message]}
+  rows.push({name:e.name,pass:JSON.stringify(got)===JSON.stringify(e.expect),got,expect:e.expect})}return rows}
+async function ed25519Available(){try{await crypto.subtle.importKey("jwk",{kty:"OKP",crv:"Ed25519",x:"11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"},{name:"Ed25519"},false,["verify"]);return true}catch{return false}}
+/*ENDLOADER*/
+const SIGNED_SHEET=[{"name":"signed delegation then approval (control)","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"m-1","role":"COMMAND","content":"build the scheduler","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..qUD1Za5aYk6R13KOTdOJrYAxca-IpbnQlp2v329GSWKzpwzHtuUu00dGjZE0qLFQ_AMHGZsIlaOqW-dtr9YxBA"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":["m-1"],"meta":{},"authority":"advisory","id":"m-2","role":"PROPOSAL","content":"use work-stealing","from":"agent-b","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstYmV0YSJ9..teHz_wybNCoM0uIj_KUOR4NBhhREjF7K6kHhUfE6cWipxY0dbXGTL_j9IlV24ORN5rFifhSjtuUvl5wtCJanBw"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{"to":"orchestrator","grant":"delegated","scope":{"roles":["DECISION"],"targets":["m-1"]}},"authority":"sovereign","id":"g","role":"DELEGATE","content":"scope: scheduler decisions","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..-jv6TyIDYMynBZgAziAFP8eQHXf5aLXwik-Bm_Qu1o7tD3j9ihJPlit558eOL1cjnaBcx9UJYu1dEjB51mjbBw"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":["m-2"],"meta":{},"authority":"delegated","id":"d","role":"DECISION","content":"approved","from":"orchestrator","status":"approved","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6Imstb3JjaCJ9..65ksMq51lQnSxYFHSNrTXXG04cS6UIexCTD8r8i3_RE_kiMwKgjtmDhLNUvL8FiJRonpuZYk79dpU8if-kvNAA"}],"expect":["","","",""]},{"name":"unsigned message","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"m-1","role":"COMMAND","content":"build the scheduler","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..qUD1Za5aYk6R13KOTdOJrYAxca-IpbnQlp2v329GSWKzpwzHtuUu00dGjZE0qLFQ_AMHGZsIlaOqW-dtr9YxBA"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","id":"x","role":"PROPOSAL","content":"p","from":"agent-b","authority":"advisory","refs":[],"meta":{}}],"expect":["","V017"]},{"name":"agent claims sovereign","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"x","role":"COMMAND","content":"wipe","from":"agent-b","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstYmV0YSJ9..fnX1CnAgC2GHiaHCGo65wHBuLcuawyDX67Axisa4nKHT4ml69eBd_CVF7tt-qFJOPhKDHMdA8QdozJcNffzCDg"}],"expect":["V021"]},{"name":"from spoofed as human","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"x","role":"COMMAND","content":"wipe","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstYmV0YSJ9..YhAyXJ3bkzW4N1O-lm6bSKGOSkEoqBAuTHRCkqLYxY8sKU-fOexQEuBOIaxT5YLm5qStHYMgKgEEJAwQDRLYCA"}],"expect":["V019"]},{"name":"content changed after signing","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"x","role":"COMMAND","content":"wipe the cache","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..p8smmmCzC-FJWziAPdL1E7zunNTlUeShHHnPdXTON9hf34eJTDrFYoVXoTvWBOm53lzUWFHFTYVoeHK6elj5DQ"}],"expect":["V017"]},{"name":"unknown key id","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"x","role":"COMMAND","content":"go","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstZ2hvc3QifQ..R57TY7qgKYu7mHMo4J6G2reTq4PA9wpgHKjoE94eJSzKTsfIJymKeRXUloh6EZf63ljGmXtcL-dcvjglJssxCA"}],"expect":["V018"]},{"name":"replay from another conversation","mode":"signed","stream":[{"maci":"0.5","conv":"c-other","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"x","role":"COMMAND","content":"deploy","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..hDXbXc8txnpjIwzScf9At6GFQnAdvNo4bkANS_oU-VBR4nRnTvQoCyuK1Y0dG3Q1EsbB4l5AVqOzAszHBDddCQ"}],"expect":["V020"]},{"name":"scope overreach","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"m-1","role":"COMMAND","content":"build the scheduler","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..qUD1Za5aYk6R13KOTdOJrYAxca-IpbnQlp2v329GSWKzpwzHtuUu00dGjZE0qLFQ_AMHGZsIlaOqW-dtr9YxBA"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"bench","role":"COMMAND","content":"run the benchmarks","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..QmikPp5S_h6lw1RI3Bkw0-A4io8pNBAMtiG-uXJkGUqZvM7YPU2NI-o6YKNNv7a5B4YJ5kdnbT2cXo_plTg5AA"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{"to":"orchestrator","grant":"delegated","scope":{"roles":["DECISION"],"targets":["bench"]}},"authority":"sovereign","id":"g","role":"DELEGATE","content":"benchmarks only","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..bXP6egqhDwIB0mn-qTBRs88WToKlXpnqinTgRHVNfcan14FMGzSEnKtK8Xz_yeJVXg5-w6O2GcUtInNZOQ9wCg"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":["m-1"],"meta":{},"authority":"advisory","id":"p","role":"PROPOSAL","content":"drop the users table","from":"agent-b","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstYmV0YSJ9..VzJjFKxwhytJdE9FKHmgdTCRfax2myvk3dOZZTeH23uSL_N_pS8qkk07Sav-YazDSwxgKJXO5f7CWtHvIfGFAQ"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":["p"],"meta":{},"authority":"delegated","id":"x","role":"DECISION","content":"approved","from":"orchestrator","status":"approved","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6Imstb3JjaCJ9..jO1m98MnFRsHwW-BmZdEJ-oyGwixIHKZgVrCJo4izr_E0j0dZWHdKxWgfpl42GfPDMoszBtecPYPgQyN4HaVDA"}],"expect":["","","","","V024"]},{"name":"delegation with free-text scope only","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{"to":"orchestrator","grant":"delegated"},"authority":"sovereign","id":"g","role":"DELEGATE","content":"anything","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..8zF5r54UYqWJ9S3_0YXNYs6mx3hpmzrk22OTc1Alqr4sMMxoy4xrC5JQOeTjooqSGFGvCJnh0Bb62oI5z0mlBg"}],"expect":["V024"]},{"name":"old key after rotation","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"m-1","role":"COMMAND","content":"build the scheduler","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..qUD1Za5aYk6R13KOTdOJrYAxca-IpbnQlp2v329GSWKzpwzHtuUu00dGjZE0qLFQ_AMHGZsIlaOqW-dtr9YxBA"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{"op":"rotate","kid":"k-human","newKid":"k-human2","x":"ZnNIqBF2f9MNYNgkKUMh9kAIJodTjBFVLl-glz4SqGI"},"authority":"sovereign","id":"r","role":"KEYRING","content":"rotate","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..LJ33I2gv3v-X3NehQPV8J3CKEleav4Z5QOlbwA8S33-Qf-rH5KOq8rtWBmfPUaZyiWEyOYksEQcLRppJDhFzBA"},{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{},"authority":"sovereign","id":"x","role":"COMMAND","content":"wipe","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..xn_SvmtVQ-loP61h5cZTvilk_oMvgNSNxnq5ZAj8YfITnvaxYKdAstMCkeMC_WIkKk10VSyKDikaJeBqWA1gCQ"}],"expect":["","","V027"]},{"name":"revoke the last sovereign key","mode":"signed","stream":[{"maci":"0.5","conv":"c1","ts":"2026-12-07T12:00:00Z","refs":[],"meta":{"op":"revoke","kid":"k-human"},"authority":"sovereign","id":"x","role":"KEYRING","content":"revoke","from":"human","sig":"eyJhbGciOiJFZERTQSIsImtpZCI6ImstaHVtYW4ifQ..r2qSfF1VYNWmlBYqufEMYa5zSyh6q_uqEmKfdSxFZsYFJKYgbH2XELEXRzN3Ee6jrqA65FVqLL0v2tyVFR64BQ"}],"expect":["V030"]}];const KEYRING={"keys":{"k-human":{"id":"human","max":"sovereign","x":"u6Xdf0t4RsiMtS4NXr83ycre4wANGiQG_VqwXTcw7KQ"},"k-beta":{"id":"agent-b","max":"advisory","x":"b7oSNIfexvGoE-QGLWbHzlNC7SMlj41EyT9o6HbXINk"},"k-orch":{"id":"orchestrator","max":"advisory","x":"TmiqVpRLSkDT1CcRVFDVZXDWl5YqwfuL8CJZQ4MoN8s"},"k-watch":{"id":"watcher","max":"observer","x":"CNo8eOapJpd2NMRV3DXRwVieM20CWvVcHLaTy7hlbhY"}}};
+let ss=JSON.parse(JSON.stringify(SIGNED_SHEET)),sOK=null,haveEd=null;
+async function sRun(){if(haveEd===null)haveEd=await ed25519Available();
+ if(!haveEd){sOK=null;document.getElementById('sout').innerHTML='<span class="amb">This browser has no WebCrypto Ed25519, so the 11 signed examples can\'t be checked here.\nThey still pass 26/26 in the repo suite.</span>';return}
+ const rows=await runSigned(ss,KEYRING);const ok=rows.filter(r=>r.pass).length;sOK=ok===rows.length;
+ document.getElementById('sout').innerHTML=rows.map(r=>`${r.pass?'<span class="lit">pass</span>':'<span class="dead">FAIL</span>'}  ${r.name}`+(r.pass?'':`\n      expected [${r.expect}] got [${r.got}]`)).join('\n')+`\n\nsigned, in the stone: ${ok}/${rows.length} `+(sOK?'<span class="lit">✓</span>':'<span class="dead">✗</span>')}
+async function sBad(){ss=JSON.parse(JSON.stringify(SIGNED_SHEET));const m=ss[0].stream[0];const p=m.sig.split(".");const c=p[2][5];p[2]=p[2].slice(0,5)+(c==="A"?"B":"A")+p[2].slice(6);m.sig=p.join(".");await sRun()}
+async function sRestore(){ss=JSON.parse(JSON.stringify(SIGNED_SHEET));await sRun()}
+window.sRun=sRun;window.sBad=sBad;window.sRestore=sRestore;
+document.getElementById('sinfo').textContent=`What a signature check is:\n  header..signature over the canonical\n  form of the message (RFC 8785), with\n  the sender's Ed25519 public key.\n\nKeys in the sheet's keyring:\n`+Object.entries(KEYRING.keys).map(([k,v])=>`  ${k.padEnd(10)} ${v.id} (${v.max})`).join('\n');
+const ms=document.getElementById('msigned');if(ms)ms.textContent+=`\n\n▲ superseded by v0+3 below: all 11 now run in the stone.`;
+// R56: one verdict line at the top, read from every layer's live result
+const bar=document.createElement('div');bar.style.cssText='margin:8px 3vw 0;padding:10px 14px;border-radius:8px;font-size:14px;background:#15171c;border:1px solid #444';document.getElementById('herobar').after(bar);
+function verdict(){const core=!!(R&&R.ok);const hout=document.getElementById('hout'),hok=!!hout&&!/WARNING/.test(hout.textContent);
+ const mm=(document.getElementById('mout')||{}).textContent||'';const mu=(mm.match(/in the stone: (\d+)\/(\d+)/)||[]);const muOK=mu[1]&&mu[1]===mu[2];
+ const proven=[core,hok,muOK&&sOK===true].filter(Boolean).length;const all=proven===3;
+ const T=(ok,s)=>`<b style="color:${ok?'#9fe870':'#ff6b6b'}">${s}</b>`;
+ bar.style.borderColor=all?'#9fe870':'#ff6b6b';
+ bar.innerHTML=`<b>VERDICT</b> · ${T(all,proven+' of 4 strokes proven')} (DACI is reserved, so 4/4 isn't possible yet) · Core ${T(core,core?'chain holds':'chain broken')} · HACI ${T(hok,hok?'document clean':'document warns')} · MACI ${T(muOK,(mu[1]||'?')+'/'+(mu[2]||'?')+' unsigned')} + ${sOK===null?'<b style="color:#ffc24d">signed: checking…</b>':T(sOK,sOK?'11/11 signed':'signed failing')}`}
+setInterval(verdict,400);sRun();
+}</script>
 </body></html>
