@@ -717,4 +717,37 @@ now:    identical, 300/300</pre></div>
  for(let i=0;i<24;i++){const a=i/24*Math.PI*2+t;g.fillStyle="#7dff9a";g.beginPath();g.arc(W/2+Math.cos(a)*W*.08,H/2+Math.sin(a)*H*.22,2.5*D,0,7);g.fill()}
  g.fillStyle="#7dff9a";g.font=`${10*D}px JetBrains Mono`;g.fillText("398/398 agree",W/2-36*D,H-8*D);requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+12 · 2026-12-08 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #ffffff;margin-top:20px"><div class="tag">v0+12 · 2026-12-08 · the filing, drafted</div>
+<h1 style="font-size:36px">Fourteen contributions. Nine claims.<br><i>One signature left: yours.</i></h1>
+<div class="orn">[ornament: the headline. The draft is a separate document, "ACI Standard v2.4: Defensive Publication (draft for author review)", written for you to edit, cut and file.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 13</h2>
+<p>All the building is done. What's left is <b>telling the world, officially</b>. I wrote a <b>first draft</b> of the paper you'd file, like the one you filed in June: what's new, the fingerprints and the Bitcoin block that prove when, the list of ideas you're claiming, and an honest note on who did what.</p>
+<p>It's a <b>draft</b>. You read it, cross out anything you don't want to claim, sign the files with your key, and file it. There's a checklist at the bottom, in the right order.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps</h3>
+<div class="st LIT">LIT · the draft cites only results that tests on the sealed version produce</div>
+<div class="st LIT">LIT · Bitcoin: 3 proofs complete in block 979215; 4 newer still pending</div>
+<div class="st AMBER">AMBER · the draft's claims are yours to keep or cut; one comment in it asks about the physics-flavoured items</div></div>
+<div class="w w2"><h3>W2 · Contributions · the draft's parts</h3><pre>
+Abstract
+Relationship to prior disclosures
+New contributions (14, each with spec + result)
+Integrity anchors (manifest, 5 TSAs, block 979215)
+Scope of disclosure (9 claims)
+Authorship and assistance
+Author checklist (7 steps, in order)</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list</h3><div style="flex:1;overflow:auto;max-height:340px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation DONE in v0.5 (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps DONE in v0.7 (5/5, RFC 3161 via a local test TSA) <span style="color:#a99">· —</span></div><div class="st"><b>R8</b> Python port of HACI v0.2 DONE (18/18; JS = Python on 98 + 300) <span style="color:#a99">· —</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` outside the repo — partly done: an external TSA now vouches for it (R16); still add it to the next defensive-publication filing <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> Shared keyring log DONE in v0.6 (12/12) <span style="color:#a99">· —</span></div><div class="st"><b>R14</b> MACI conformance corpus DONE (26 examples; reference 26/26, maci.py 6/13) <span style="color:#a99">· —</span></div><div class="st"><b>R15</b> Choose the external TSA(s) to pin for MACI messages; the seals now use 5 <span style="color:#a99">· ~2</span></div><div class="st"><b>R16</b> Timestamp the standard DONE: manifest + registry HEAD sealed by an external TSA (see seals/) <span style="color:#a99">· —</span></div><div class="st"><b>R17</b> Re-run tools/seal.sh at every release, and once after the merge <span style="color:#a99">· 1</span></div><div class="st"><b>R18</b> Sign the newest manifest with your own SSH key: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` <span style="color:#a99">· 1 command</span></div><div class="st"><b>R19</b> File the defensive publication — a full draft is ready for your review ("ACI Standard v2.4: Defensive Publication (draft for author review)", a Claude doc; its checklist orders R1 → R18 → re-seal → R20 → file) <span style="color:#a99">· review + 1 filing</span></div><div class="st"><b>R20</b> `ots upgrade` — 3 of 5 complete, in Bitcoin block 979215, verified against public block data; 2 newest pending <span style="color:#a99">· 1 call per turn</span></div><div class="st"><b>R21</b> Python reference checker DONE (tools/maci_ref.py, 26/26) <span style="color:#a99">· —</span></div><div class="st"><b>R23</b> Spread the 9 holographic shards across places you control (GitHub, 0root.ai, a USB stick, email to yourself…); any 3 survive the rest <span style="color:#a99">· —</span></div><div class="st"><b>R24</b> HRR holography DONE (capacity, graceful degradation, known-bad 98.8%) <span style="color:#a99">· —</span></div><div class="st"><b>R25</b> Bind HRR trace to the signed record DONE (5/5) <span style="color:#a99">· —</span></div><div class="st"><b>R26</b> Keep only the newest shard set in the tree DONE (older sets stay in git history) <span style="color:#a99">· —</span></div><div class="st"><b>R27</b> Second explorer DONE (blockstream.info + mempool.space must agree); your own node remains the strongest check <span style="color:#a99">· —</span></div><div class="st"><b>R28</b> Cut a tagged release (v2.4.0) on `main` after the merge, with the newest seal and shards attached as release assets <span style="color:#a99">· ~2</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · the order that keeps the anchors true</h3><pre>
+1 merge (R1)
+2 sign the manifest (R18)
+3 re-seal on main
+4 ots upgrade → block number (R20)
+5 decide the open choices
+6 cut what you won't claim
+7 export PDF → file (R19)</pre></div>
+<div class="w w5"><h3>W5 · 3D · and what's left out</h3><div class="st" style="color:#aab8f0">· The filing itself: only you can submit it.<br>· I-13 versions (R11).</div></div>
+</div>
+<footer>LEDGER v0+12 · computed: ots retry (3 complete, 4 pending), the defensive-publication draft (7 sections, 1 comment), RECOMMENDATIONS R19 updated, re-sealed, pushed · calls this turn: 14 (most of them filling the draft, one section per call) · wasted: 0 · next: your review of the draft.</footer>
 </body></html>

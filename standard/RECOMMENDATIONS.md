@@ -21,7 +21,7 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R16 | 2026-12-07 | ~~Timestamp the standard~~ **DONE**: manifest + registry HEAD sealed by an external TSA (see seals/) | upgrade | — | — |
 | R17 | 2026-12-07 | Re-run tools/seal.sh at every release, and once after the merge | action | a seal covers the files as they were when it was made | 1 |
 | R18 | 2026-12-07 | **Sign the newest manifest with your own SSH key**: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` | action (author) | the only layer that ties the files to *you*; Claude cannot make it | 1 command |
-| R19 | 2026-12-07 | Cite the newest manifest digest in a public filing (Technical Disclosure Commons, as before), and optionally ask Software Heritage to archive the repo (archive.softwareheritage.org/save) | action (author) | a timestamp proves existence; a publication proves priority | 1 filing |
+| R19 | 2026-12-07 | File the defensive publication — **a full draft is ready for your review** ("ACI Standard v2.4: Defensive Publication (draft for author review)", a Claude doc; its checklist orders R1 → R18 → re-seal → R20 → file) | action (author) | a timestamp proves existence; a publication proves priority | review + 1 filing |
 | R20 | 2026-12-07 | `ots upgrade` — **3 of 5 complete**, in Bitcoin block 979215, verified against public block data; 2 newest pending | action | — | 1 call per turn |
 | R21 | 2026-12-07 | ~~Python reference checker~~ **DONE** (tools/maci_ref.py, 26/26) | upgrade | — | — |
 | R23 | 2026-12-08 | Spread the 9 holographic shards across places you control (GitHub, 0root.ai, a USB stick, email to yourself…); any 3 survive the rest | action (author) | a copy only survives if its shards live in different places | — |
