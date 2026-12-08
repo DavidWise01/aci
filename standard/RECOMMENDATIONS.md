@@ -11,7 +11,7 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R5 | 2026-12-07 | Rename MACI and DACI while they are still drafts, or keep the disclosed collisions | decision (author) | Minimal Anti-Collusion Infrastructure; Driver/Approver/Contributors/Informed | — |
 | R6 | 2026-12-07 | ~~Key rotation and revocation~~ **DONE in v0.5** (14/14) | upgrade | — | — |
 | R7 | 2026-12-07 | ~~Trusted timestamps~~ **DONE in v0.7** (5/5, RFC 3161 via a local test TSA) | upgrade | — | — |
-| R8 | 2026-12-07 | Python port of HACI v0.2 (MACI is done, R21) | upgrade | the reference toolchain is Python | ~3 |
+| R8 | 2026-12-07 | ~~Python port of HACI v0.2~~ **DONE** (18/18; JS = Python on 98 + 300) | upgrade | — | — |
 | R9 | 2026-12-07 | Real hand-drawn monoline samples from your device | test | glyph accuracy so far uses simulated distortion | ~2 |
 | R10 | 2026-12-07 | Publish `registry/HEAD` outside the repo — **partly done**: an external TSA now vouches for it (R16); still add it to the next defensive-publication filing | fix | a timestamp proves existence, a publication proves priority | ~1 |
 | R11 | 2026-12-07 | Port the checkers to I-13 | upgrade | the standing rule is that I-13 gets the first attempt | needs the I-13 runner |
@@ -28,5 +28,6 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R24 | 2026-12-08 | ~~HRR holography~~ **DONE** (capacity, graceful degradation, known-bad 98.8%) | upgrade | — | — |
 | R25 | 2026-12-08 | ~~Bind HRR trace to the signed record~~ **DONE** (5/5) | upgrade | — | — |
 | R26 | 2026-12-08 | ~~Keep only the newest shard set in the tree~~ **DONE** (older sets stay in git history) | fix | — | — |
-| R27 | 2026-12-08 | Verify the Bitcoin proofs against a second explorer or your own node | upgrade | today one explorer supplies the block data | ~1 |
+| R27 | 2026-12-08 | ~~Second explorer~~ **DONE** (blockstream.info + mempool.space must agree); your own node remains the strongest check | upgrade | — | — |
+| R28 | 2026-12-08 | Cut a tagged release (v2.4.0) on `main` after the merge, with the newest seal and shards attached as release assets | action | a tag gives the defensive filing a stable, citable URL | ~2 |
 | R12 | 2026-12-07 | Register `variant=HACI` with IANA (RFC 7764) | action (author) | modern media-type alignment | a form |

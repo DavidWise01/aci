@@ -33,6 +33,7 @@ All members share **ACI Core**.
 | `tools/maci_ref.py` | MACI v0.2–v0.5 Python reference checker (26/26 on the sheet) |
 | `tools/holo.py`, `holo/` | holographic copy: 9 shards, any 3 rebuild the sealed version |
 | `tools/hrr.py` | the other holographic: a whole MACI conversation in one queryable vector (HRR) |
+| `tools/haci2.py` | HACI v0.2 in Python (18/18; identical to the JS version) |
 | `tools/append.js` | the only supported way to change the registry: append one entry |
 | `tests/` | known-bad registries, an every-field mutation test, the HACI differential test, and the HACI-vs-Markdown divergence probe |
 | `graveyard/` | one tombstone for each claim or code path that died |

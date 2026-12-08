@@ -213,3 +213,11 @@ Two failed first attempts are kept in the graveyard: tombstones 003 (random keys
 - **Bitcoin anchoring verified (R20, part done).** Three of the five OpenTimestamps proofs are complete: block 979215, mined 2026-12-08 00:08 UTC. `tests/ots_verify.py` follows each proof to the committed value and compares it with that block's merkle root from a public block explorer, so no Bitcoin node is needed. All 3 match, and a flipped byte breaks the proof (known-bad). The two newest proofs are still pending.
   - *Limit:* the block data comes from one explorer (blockstream.info). A Bitcoin node or a second explorer removes that single point of trust.
 - **Shard pruning (closes R26).** `holo.py encode` now keeps only the newest shard set in the working tree. Older sets stay in git history, which also keeps the repository from growing about 1.8 MB with every seal.
+
+## 16. v2.4 (2026-12-08)
+
+- **HACI v0.2 in Python (closes R8).** `tools/haci2.py` builds on markdown-it-py, the Python port of the parser `tools/haci2.js` uses. Paragraph lines use the author's own `haci.py` rules, and v0.1 documents go to `haci.py` unchanged.
+  - It scores 18/18 on the HACI conformance sheet.
+  - Against the JavaScript implementation it gives identical output on all 98 repository documents (forced to v0.2) and on 300 fuzzed documents. That took one fix: Python stripped every trailing newline from an unclosed code block, where JavaScript strips only one. 296/300 before the fix, 300/300 after.
+  - HACI and MACI now each have two independent implementations, in JavaScript and Python, that agree on a shared conformance sheet.
+- **Bitcoin proofs checked against two explorers (closes R27).** `tests/ots_verify.py` now requires blockstream.info and mempool.space to agree on the block hash and merkle root before it compares the proof. They agree for block 979215.

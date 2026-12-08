@@ -669,4 +669,52 @@ your filing (R19)     not yet</pre></div>
   g.fillStyle=ours?"#fff":"#888";g.font=`${(ours?10:8)*D}px JetBrains Mono`;g.fillText(k,x-s/2,y+s/2+12*D)}
  g.fillStyle="#f7931a";g.font=`${10*D}px JetBrains Mono`;g.fillText("our fingerprint is folded into 979215",8*D,14*D);requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+11 · 2026-12-08 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #3776ab;margin-top:20px"><div class="tag">v0+11 · 2026-12-08 · standard v2.4 · two languages, one answer</div>
+<h1 style="font-size:38px">Written twice. Graded once.<br><i style="color:#ffd43b">They agree on every line.</i></h1>
+<div class="orn">[ornament: the headline and the two orbiting rings. The counts come from tests/haci2_diff.js, tests/conformance/run_haci.py and tests/ots_verify.py.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 12</h2>
+<p>The HACI reader now exists in <b>two languages</b>: JavaScript and Python. We gave both readers the same <b>18-question test sheet</b>, and both scored <b>18/18</b>. Then we fed them <b>398 documents</b>, every real note in your repo plus 300 made of random scraps, and compared their answers line by line.</p>
+<p>They disagreed on <b>4</b> of the scrap documents. The cause was tiny: when a code box was never closed, Python threw away all the blank lines at the end, and JavaScript threw away just one. We made Python do the same as JavaScript, and now they agree on <b>all 398</b>.</p>
+<p>And the Bitcoin proof is now checked against <b>two different block websites</b>, which have to agree. They do: block <b>979,215</b>.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v2.4)</h3>
+<div class="st LIT">LIT · HACI v0.2 Python: 18/18 on the conformance sheet</div>
+<div class="st LIT">LIT · JS = Python on 98/98 repo documents and 300/300 fuzzed (after one fix)</div>
+<div class="st LIT">LIT · Bitcoin block 979215: blockstream.info and mempool.space agree; 3 proofs verified</div>
+<div class="st AMBER">first run 296/300: an unclosed fence lost all its trailing newlines in Python, one in JS [caught by the differential test]</div>
+<div class="st AMBER">AMBER · 3 newer Bitcoin proofs still pending (R20)</div></div>
+<div class="w w2"><h3>W2 · Contributions · two implementations</h3>
+<pre>
+            JavaScript      Python
+HACI v0.1   tools/haci.js   haci/haci.py (yours)
+HACI v0.2   tools/haci2.js  tools/haci2.py
+MACI        tools/maci*.js  tools/maci_ref.py
+parser      markdown-it     markdown-it-py
+JCS         tools/jcs.js    maci_ref.jcs
+sheets      HACI 18/18 · MACI 26/26, both languages
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list, refreshed</h3><div style="flex:1;overflow:auto;max-height:380px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation DONE in v0.5 (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps DONE in v0.7 (5/5, RFC 3161 via a local test TSA) <span style="color:#a99">· —</span></div><div class="st"><b>R8</b> Python port of HACI v0.2 DONE (18/18; JS = Python on 98 + 300) <span style="color:#a99">· —</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` outside the repo — partly done: an external TSA now vouches for it (R16); still add it to the next defensive-publication filing <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> Shared keyring log DONE in v0.6 (12/12) <span style="color:#a99">· —</span></div><div class="st"><b>R14</b> MACI conformance corpus DONE (26 examples; reference 26/26, maci.py 6/13) <span style="color:#a99">· —</span></div><div class="st"><b>R15</b> Choose the external TSA(s) to pin for MACI messages; the seals now use 5 <span style="color:#a99">· ~2</span></div><div class="st"><b>R16</b> Timestamp the standard DONE: manifest + registry HEAD sealed by an external TSA (see seals/) <span style="color:#a99">· —</span></div><div class="st"><b>R17</b> Re-run tools/seal.sh at every release, and once after the merge <span style="color:#a99">· 1</span></div><div class="st"><b>R18</b> Sign the newest manifest with your own SSH key: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` <span style="color:#a99">· 1 command</span></div><div class="st"><b>R19</b> Cite the newest manifest digest in a public filing (Technical Disclosure Commons, as before), and optionally ask Software Heritage to archive the repo (archive.softwareheritage.org/save) <span style="color:#a99">· 1 filing</span></div><div class="st"><b>R20</b> `ots upgrade` — 3 of 5 complete, in Bitcoin block 979215, verified against public block data; 2 newest pending <span style="color:#a99">· 1 call per turn</span></div><div class="st"><b>R21</b> Python reference checker DONE (tools/maci_ref.py, 26/26) <span style="color:#a99">· —</span></div><div class="st"><b>R23</b> Spread the 9 holographic shards across places you control (GitHub, 0root.ai, a USB stick, email to yourself…); any 3 survive the rest <span style="color:#a99">· —</span></div><div class="st"><b>R24</b> HRR holography DONE (capacity, graceful degradation, known-bad 98.8%) <span style="color:#a99">· —</span></div><div class="st"><b>R25</b> Bind HRR trace to the signed record DONE (5/5) <span style="color:#a99">· —</span></div><div class="st"><b>R26</b> Keep only the newest shard set in the tree DONE (older sets stay in git history) <span style="color:#a99">· —</span></div><div class="st"><b>R27</b> Second explorer DONE (blockstream.info + mempool.space must agree); your own node remains the strongest check <span style="color:#a99">· —</span></div><div class="st"><b>R28</b> Cut a tagged release (v2.4.0) on `main` after the merge, with the newest seal and shards attached as release assets <span style="color:#a99">· ~2</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · the one disagreement</h3>
+<pre>input:  ````
+        ? WHY
+        - ! LIST CMD
+        (blank)
+        (end of file, fence never closed)
+
+JS:     CODE "…- ! LIST CMD\n"
+Python: CODE "…- ! LIST CMD"      ✗ (stripped both)
+fix:    strip exactly one trailing \n
+now:    identical, 300/300</pre></div>
+<div class="w w5"><h3>W5 · 3D · two rings · and what's left out</h3><canvas id="two2" style="width:100%;height:200px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· I-13 implementations (R11; needs your runner).<br>· A tagged release for citing (R28).</div></div>
+</div>
+<footer>LEDGER v0+11 · computed: markdown-it-py installed, haci2.py, run_haci.py (18/18), haci2_diff.js (98 + 300, one fix), ots_verify with 2 explorers, ots retry (3 pending), re-sealed, re-sharded, pushed · calls this turn: 6 · wasted: 0 · next: R11 I-13 (needs your runner), R28 a tagged release (after your merge), or a fresh direction from you.</footer>
+<script>
+(()=>{let t=0;const D=devicePixelRatio;(function loop(){t+=.012;const c=document.getElementById("two2");c.width=c.clientWidth*D;c.height=c.clientHeight*D;const g=c.getContext("2d"),W=c.width,H=c.height;
+ [["JS","#f7df1e",-1],["Python","#3776ab",1]].forEach(([n,col,s])=>{const cx=W/2+s*W*.12;g.strokeStyle=col;g.shadowColor=col;g.shadowBlur=14;g.lineWidth=3*D;g.beginPath();g.ellipse(cx,H/2,W*.22,H*.32,s*t*.3,0,7);g.stroke();g.shadowBlur=0;g.fillStyle=col;g.font=`700 ${12*D}px JetBrains Mono`;g.fillText(n,cx-14*D+s*W*.14,H*.14)});
+ for(let i=0;i<24;i++){const a=i/24*Math.PI*2+t;g.fillStyle="#7dff9a";g.beginPath();g.arc(W/2+Math.cos(a)*W*.08,H/2+Math.sin(a)*H*.22,2.5*D,0,7);g.fill()}
+ g.fillStyle="#7dff9a";g.font=`${10*D}px JetBrains Mono`;g.fillText("398/398 agree",W/2-36*D,H-8*D);requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

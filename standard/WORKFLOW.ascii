@@ -126,5 +126,10 @@ TRACK 28 (cont.) OpenTimestamps ~~> 3 proofs complete: Bitcoin block 979215 (202
            ~~> AMBER: one explorer (R27); 2 newest proofs pending
 TRACK 34 shard pruning (R26) ~~> newest set only in the tree ~~> LIT
 
+v2.4 · 2026-12-08 (appended)
+TRACK 35 HACI v0.2 in Python (R8) ~~> tools/haci2.py on markdown-it-py ~~> LIT: 18/18 on the sheet
+           ~~> JS vs Python: 98/98 repo docs, 296/300 fuzz [C] ~~> unclosed fence: Python stripped all trailing newlines, JS one ~~> fixed ~~> 300/300
+TRACK 28 (cont.) Bitcoin ~~> two explorers must agree (R27) ~~> LIT: blockstream.info = mempool.space for block 979215; 3 more proofs still pending
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.
