@@ -33,3 +33,23 @@ async function agree(reg,head){const a=await port.check(reg,head),b=ref.check(re
  const bad=html.replace("/*HACI*/\n","/*HACI*/\n ").split("/*HACI*/\n")[1].split("\n/*ENDHACI*/")[0];const kb=bad!==src;
  console.log(`${kb?"pass":"FAIL"}  KNOWN-BAD one added character in the embedded parser is caught`);
  if(!(same&&a===n&&n>0&&kb))process.exit(1)})();
+// v0+2 (R54): maci.js and qcd.js embedded byte-for-byte; the in-stone sheet is exactly the unsigned+qcd part of
+// tests/conformance/maci.json; the in-stone runner passes 15/15 and agrees per example with the repo's own modules.
+// Known-bad: one changed expected answer must fail.
+(async()=>{const fs=require("fs"),path=require("path");const R=f=>path.join(__dirname,"..",f);const html=fs.readFileSync(R("monolith-m.html"),"utf8");
+ const sl=f=>{const L=fs.readFileSync(R(f),"utf8").split("\n");return L.slice(L[0].startsWith("#!")?1:0,L.findIndex(l=>l.startsWith("module.exports"))).join("\n")};
+ const cut=(a,b)=>html.split(a)[1].split(b)[0];const mE=cut("/*MACI*/\n","\n/*ENDMACI*/"),qE=cut("/*QCD*/\n","\n/*ENDQCD*/");
+ const same=mE===sl("tools/maci.js")&&qE===sl("tools/qcd.js");console.log(`${same?"pass":"FAIL"}  v0+2 maci.js and qcd.js embedded byte-for-byte`);
+ const C=JSON.parse(fs.readFileSync(R("tests/conformance/maci.json")));const want=C.examples.filter(e=>e.mode!=="signed");
+ const SHEET=JSON.parse(html.match(/const SHEET=(.*);\nconst SIGNED=/)[1]);const sheetOK=JSON.stringify(SHEET)===JSON.stringify(want);
+ console.log(`${sheetOK?"pass":"FAIL"}  v0+2 in-stone sheet = the ${want.length} unsigned/qcd examples of maci.json`);
+ const runner=cut("/*RUNNER*/\n","\n/*ENDRUNNER*/");const run=new Function(mE+"\n"+qE+"\n"+runner+";return runSheet")();
+ const rows=run(SHEET);const ok=rows.filter(r=>r.pass).length;console.log(`${ok===rows.length?"pass":"FAIL"}  v0+2 in-stone runner: ${ok}/${rows.length}`);
+ const {Conversation}=require(R("tools/maci.js")),{confinement}=require(R("tools/qcd.js"));let agree=0;
+ for(const e of SHEET){const c=new Conversation();const got=e.stream.map(m=>{const r=c.add(m);return r.length?r[0].slice(0,4):""});let p=JSON.stringify(got)===JSON.stringify(e.expect);
+  if(p&&e.qcd){const q=confinement(c,e.stream[e.stream.length-1]);p=!!q&&q.neutral===e.qcd.neutral&&(!e.qcd.glyph||q.glyph===e.qcd.glyph)&&(!e.qcd.missing||JSON.stringify(q.missing)===JSON.stringify(e.qcd.missing))}
+  if(p===rows[SHEET.indexOf(e)].pass)agree++}
+ console.log(`${agree===SHEET.length?"pass":"FAIL"}  v0+2 agrees per example with the repo modules: ${agree}/${SHEET.length}`);
+ const bad=JSON.parse(JSON.stringify(SHEET));const x=bad[0].expect;x[x.length-1]=x[x.length-1]?"":"V999";const kb=!run(bad)[0].pass;
+ console.log(`${kb?"pass":"FAIL"}  KNOWN-BAD one changed expected answer fails`);
+ if(!(same&&sheetOK&&ok===rows.length&&agree===SHEET.length&&kb))process.exit(1)})();
