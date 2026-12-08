@@ -28,6 +28,7 @@ jobs:
     # R59: the parts of the stone only a browser can show (cracks, verdict, menu, signed run on WebCrypto Ed25519).
     # Kept out of npm test so the local pre-push hook doesn't need Chromium.
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: standard
@@ -36,6 +37,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q playwright
-      - run: python -m playwright install --with-deps chromium
-      - run: npm run test:browser
+      # R62: the slow part was apt (35 MB at ~36 kB/s, 16 min), not the browser (~20 s). GitHub's Ubuntu images
+      # usually already carry Chromium's libraries, so install the browser alone (cached) and only fall back to
+      # the system packages if the first run fails. A real test failure still fails, after the retry.
+      - run: pip install -q playwright==1.63.0
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.63.0-${{ runner.os }}
+      - run: python -m playwright install chromium
+      - id: first
+        run: npm run test:browser
+        continue-on-error: true
+      - if: steps.first.outcome == 'failure'
+        run: python -m playwright install-deps chromium && npm run test:browser
