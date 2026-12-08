@@ -22,9 +22,11 @@ The person who owns each item decides. The cost is the estimated number of tool 
 | R17 | 2026-12-07 | Re-run tools/seal.sh at every release, and once after the merge | action | a seal covers the files as they were when it was made | 1 |
 | R18 | 2026-12-07 | **Sign the newest manifest with your own SSH key**: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` | action (author) | the only layer that ties the files to *you*; Claude cannot make it | 1 command |
 | R19 | 2026-12-07 | Cite the newest manifest digest in a public filing (Technical Disclosure Commons, as before), and optionally ask Software Heritage to archive the repo (archive.softwareheritage.org/save) | action (author) | a timestamp proves existence; a publication proves priority | 1 filing |
-| R20 | 2026-12-07 | Run `ots upgrade` on the `.ots` files once Bitcoin confirms (a few hours), then commit them | action | turns the pending proof into a complete Bitcoin-anchored proof | 1 command |
+| R20 | 2026-12-07 | `ots upgrade` — **3 of 5 complete**, in Bitcoin block 979215, verified against public block data; 2 newest pending | action | — | 1 call per turn |
 | R21 | 2026-12-07 | ~~Python reference checker~~ **DONE** (tools/maci_ref.py, 26/26) | upgrade | — | — |
 | R23 | 2026-12-08 | Spread the 9 holographic shards across places you control (GitHub, 0root.ai, a USB stick, email to yourself…); any 3 survive the rest | action (author) | a copy only survives if its shards live in different places | — |
 | R24 | 2026-12-08 | ~~HRR holography~~ **DONE** (capacity, graceful degradation, known-bad 98.8%) | upgrade | — | — |
-| R25 | 2026-12-08 | Bind the HRR trace to the signed record: store the trace's SHA-256 inside a signed MACI EVIDENCE message, so the lossy index points at the exact record it summarises | upgrade | an HRR trace on its own has no provenance | ~2 |
+| R25 | 2026-12-08 | ~~Bind HRR trace to the signed record~~ **DONE** (5/5) | upgrade | — | — |
+| R26 | 2026-12-08 | ~~Keep only the newest shard set in the tree~~ **DONE** (older sets stay in git history) | fix | — | — |
+| R27 | 2026-12-08 | Verify the Bitcoin proofs against a second explorer or your own node | upgrade | today one explorer supplies the block data | ~1 |
 | R12 | 2026-12-07 | Register `variant=HACI` with IANA (RFC 7764) | action (author) | modern media-type alignment | a form |

@@ -27,3 +27,6 @@ The commits on branch `standard-v0.4` were pushed through Claude's GitHub sessio
 | Dec  7 23:33:34 2026 GMT (5 TSAs + OpenTimestamps pending) | `20261207T233334Z-manifest.json`: v2.0 as pushed | `b2197a591c074771af402fb6bac1046942fb3aeca8e5fdd2b6d730680ee93d28` |
 | Dec  8 00:07:09 2026 GMT (5 TSAs + OpenTimestamps pending) | `20261208T000709Z-manifest.json`: v2.1 as pushed; holographic shards in `holo/20261208T000709Z/` | `f60198c9ad8790fab9740383ba2b8b9e5dd3ccba1f82bfaf53b95c14456beb91` |
 | Dec  8 00:13:59 2026 GMT (5 TSAs + OpenTimestamps pending) | `20261208T001359Z-manifest.json`: v2.2 as pushed; shards in `holo/20261208T001359Z/` | `916086f8e413ea2e2f3c5114f346fff625ab9bfb9bcc3b86638602a80b8155eb` |
+| Dec  8 00:47:05 2026 GMT (5 TSAs + OpenTimestamps pending) | `20261208T004705Z-manifest.json`: v2.3 as pushed; shards in `holo/20261208T004705Z/` | `86e6804e1e89bbcf08aed26128dd73186d2f4144b2d77ac751d93c4f6efed6e3` |
+
+**Bitcoin:** the first three seals above are anchored in block 979215 (2026-12-08 00:08 UTC); check with `python3 tests/ots_verify.py`.

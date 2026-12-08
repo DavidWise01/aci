@@ -21,6 +21,9 @@ def encode(manpath):
     for i, s in enumerate(shares):
         hdr = {"whole_manifest_digest": digest, "seal": os.path.basename(manpath), "k": K, "n": N, "index": i, "length": L, "shard_sha256": hashlib.sha256(s).hexdigest()}
         open(os.path.join(out, f"shard-{i}.holo"), "wb").write(json.dumps(hdr).encode() + b"\n" + bytes(s))
+    import shutil
+    for old in sorted(os.listdir(os.path.join(ROOT, "holo"))):
+        if old != date and os.path.isdir(os.path.join(ROOT, "holo", old)): shutil.rmtree(os.path.join(ROOT, "holo", old)); print("pruned older shard set", old, "(it stays in git history)")
     print(date, digest, f"{N} shards, any {K} rebuild", L, "bytes")
 def read_shard(p):
     raw = open(p, "rb").read(); i = raw.index(b"\n"); hdr = json.loads(raw[:i]); body = raw[i+1:]

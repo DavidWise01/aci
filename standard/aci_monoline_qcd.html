@@ -614,4 +614,59 @@ const show=()=>{const i=+document.getElementById("er").value,f=fr[i],lost=Math.r
   g.fillStyle="#ddd";g.font=`${10*D}px JetBrains Mono`;g.fillText("one trace, 1024 numbers (96 drawn); faded ones are erased",8*D,H-8*D)}
  requestAnimationFrame(loop)})()})();
 </script>
+
+<!-- ================= v0+10 · 2026-12-08 · appended; everything above untouched ================= -->
+<header style="border-top:2px dashed #f7931a;margin-top:20px"><div class="tag">v0+10 · 2026-12-08 · standard v2.3 · in the blockchain</div>
+<h1 style="font-size:38px">Block 979,215.<br><i style="color:#f7931a">The standard is now part of Bitcoin's history.</i></h1>
+<div class="orn">[ornament: the headline and the stacking blocks. The block number, its time and the merkle-root match come from tests/ots_verify.py, which checks public block data.]</div></header>
+<section class="eli5"><h2>Explain it like I'm five, part 11</h2>
+<p>Three of our seals finished their trip into <b>Bitcoin</b>. Bitcoin is a giant public record that thousands of computers copy, and nobody can rewrite its old pages. Our fingerprint is now folded into <b>block 979,215</b>, written at <b>00:08 UTC on 8 December 2026</b>.</p>
+<p>We checked it ourselves: we followed the proof step by step until it landed on the exact number stored in that block. It matched for all three. Then we changed one tiny bit of a file and the proof broke, as it should.</p>
+<p>We also tied the <b>blurry hologram</b> (the conversation squeezed into one list of numbers) to the real signed messages. A signed note now says "this blurry copy belongs to <b>exactly this</b> conversation". We tried 4 tricks to fake it. All 4 were caught, including one where the faker owned a real key, because the blurry copy told a different story from the real messages.</p></section>
+<div class="grid">
+<div class="w w1"><h3>W1 · Source · stamps (v2.3)</h3>
+<div class="st LIT">LIT · 3 OpenTimestamps proofs complete, in Bitcoin block 979215 (2026-12-08 00:08 UTC); merkle root matches the block (3/3)</div>
+<div class="st LIT">LIT · known-bad: a flipped byte breaks the Bitcoin proof</div>
+<div class="st LIT">LIT · HRR binding: 5/5 (control + swapped trace + wrong conversation + edited hash + re-signed forgery)</div>
+<div class="st LIT">LIT · shard pruning: only the newest set stays in the tree</div>
+<div class="st AMBER">AMBER · the block data came from one explorer (R27); the 2 newest proofs are still pending</div></div>
+<div class="w w2"><h3>W2 · Contributions · two bindings</h3>
+<pre>
+Bitcoin:
+  file → sha256 → OTS proof ops
+       → value V committed in block H
+  check V == merkle_root(block H)
+  block data: blockstream.info (R27: add a 2nd)
+
+HRR ↔ record:
+  EVIDENCE.meta = {record_sha256,
+                   trace_sha256, d, seed}
+  1 signature ok  2 trace hash ok
+  3 record hash ok
+  4 trace answers == record
+</pre></div>
+<div class="w w3"><h3>W3 · 1D · the to-do list, refreshed</h3><div style="flex:1;overflow:auto;max-height:380px"><div class="st"><b>R1</b> Merge branch `standard-v0.4` into `main` <span style="color:#a99">· 1 click</span></div><div class="st"><b>R2</b> Add a blank line before line 8 of `haci git hook/orders.haci` <span style="color:#a99">· 1 edit</span></div><div class="st"><b>R3</b> Decide on the HACI v0.2, MACI v0.2–v0.4 and V023/V025 proposals <span style="color:#a99">· 1 call each</span></div><div class="st"><b>R4</b> Pick one expansion of HACI (F6) <span style="color:#a99">· —</span></div><div class="st"><b>R5</b> Rename MACI and DACI while they are still drafts, or keep the disclosed collisions <span style="color:#a99">· —</span></div><div class="st"><b>R6</b> Key rotation and revocation DONE in v0.5 (14/14) <span style="color:#a99">· —</span></div><div class="st"><b>R7</b> Trusted timestamps DONE in v0.7 (5/5, RFC 3161 via a local test TSA) <span style="color:#a99">· —</span></div><div class="st"><b>R8</b> Python port of HACI v0.2 (MACI is done, R21) <span style="color:#a99">· ~3</span></div><div class="st"><b>R9</b> Real hand-drawn monoline samples from your device <span style="color:#a99">· ~2</span></div><div class="st"><b>R10</b> Publish `registry/HEAD` outside the repo — partly done: an external TSA now vouches for it (R16); still add it to the next defensive-publication filing <span style="color:#a99">· ~1</span></div><div class="st"><b>R11</b> Port the checkers to I-13 <span style="color:#a99">· needs the I-13 runner</span></div><div class="st"><b>R13</b> Shared keyring log DONE in v0.6 (12/12) <span style="color:#a99">· —</span></div><div class="st"><b>R14</b> MACI conformance corpus DONE (26 examples; reference 26/26, maci.py 6/13) <span style="color:#a99">· —</span></div><div class="st"><b>R15</b> Choose the external TSA(s) to pin for MACI messages; the seals now use 5 <span style="color:#a99">· ~2</span></div><div class="st"><b>R16</b> Timestamp the standard DONE: manifest + registry HEAD sealed by an external TSA (see seals/) <span style="color:#a99">· —</span></div><div class="st"><b>R17</b> Re-run tools/seal.sh at every release, and once after the merge <span style="color:#a99">· 1</span></div><div class="st"><b>R18</b> Sign the newest manifest with your own SSH key: `sh tools/author_sign.sh ~/.ssh/id_ed25519`, then push the `.sig` <span style="color:#a99">· 1 command</span></div><div class="st"><b>R19</b> Cite the newest manifest digest in a public filing (Technical Disclosure Commons, as before), and optionally ask Software Heritage to archive the repo (archive.softwareheritage.org/save) <span style="color:#a99">· 1 filing</span></div><div class="st"><b>R20</b> `ots upgrade` — 3 of 5 complete, in Bitcoin block 979215, verified against public block data; 2 newest pending <span style="color:#a99">· 1 call per turn</span></div><div class="st"><b>R21</b> Python reference checker DONE (tools/maci_ref.py, 26/26) <span style="color:#a99">· —</span></div><div class="st"><b>R23</b> Spread the 9 holographic shards across places you control (GitHub, 0root.ai, a USB stick, email to yourself…); any 3 survive the rest <span style="color:#a99">· —</span></div><div class="st"><b>R24</b> HRR holography DONE (capacity, graceful degradation, known-bad 98.8%) <span style="color:#a99">· —</span></div><div class="st"><b>R25</b> Bind HRR trace to the signed record DONE (5/5) <span style="color:#a99">· —</span></div><div class="st"><b>R26</b> Keep only the newest shard set in the tree DONE (older sets stay in git history) <span style="color:#a99">· —</span></div><div class="st"><b>R27</b> Verify the Bitcoin proofs against a second explorer or your own node <span style="color:#a99">· ~1</span></div><div class="st"><b>R12</b> Register `variant=HACI` with IANA (RFC 7764) <span style="color:#a99">· a form</span></div></div></div>
+<div class="w w4"><h3>W4 · 2D · where each seal stands</h3>
+<pre>seal                  5 TSAs   Bitcoin
+20261207T230730Z      ✓        ✓ block 979215
+20261207T232831Z      ✓        ✓ block 979215
+20261207T233334Z      ✓        ✓ block 979215
+20261208T000709Z      ✓        pending
+20261208T001359Z      ✓        pending
+this release          ✓        pending
+
+your signature (R18)  missing
+your filing (R19)     not yet</pre></div>
+<div class="w w5"><h3>W5 · 3D · the chain of blocks · and what's left out</h3><canvas id="btc" style="width:100%;height:200px"></canvas>
+<div class="tag">left out</div><div class="st" style="color:#aab8f0">· A second explorer or your own node (R27).<br>· Your signature (R18) and filing (R19).</div></div>
+</div>
+<footer>LEDGER v0+10 · computed: ots upgrade (3 of 5 complete), ots_verify.py (proof → block 979215 merkle root, 3/3 + known-bad), hrr_bind_test.py (5/5), holo pruning, re-sealed, re-sharded, pushed · calls this turn: 5 · wasted: 0 · next: R8 HACI v0.2 in Python (about 3 calls), R27 a second explorer (1), R20 the 2 pending proofs (1).</footer>
+<script>
+(()=>{let t=0;const D=devicePixelRatio;(function loop(){t+=.01;const c=document.getElementById("btc");c.width=c.clientWidth*D;c.height=c.clientHeight*D;const g=c.getContext("2d"),W=c.width,H=c.height;
+ for(let i=0;i<7;i++){const k=979212+i,a=(i-3)*.5+Math.sin(t)*.1,x=W/2+Math.sin(a)*W*.38,z=Math.cos(a),y=H/2,s=(26+14*z)*D,ours=k===979215;
+  g.fillStyle=ours?"#f7931a":"#2a2a36";g.shadowColor="#f7931a";g.shadowBlur=ours?24:0;g.fillRect(x-s/2,y-s/2,s,s);g.shadowBlur=0;g.strokeStyle="#f7931a88";g.strokeRect(x-s/2,y-s/2,s,s);
+  if(i){const px=W/2+Math.sin((i-4)*.5+Math.sin(t)*.1)*W*.38;g.strokeStyle="#f7931a55";g.beginPath();g.moveTo(px,y);g.lineTo(x,y);g.stroke()}
+  g.fillStyle=ours?"#fff":"#888";g.font=`${(ours?10:8)*D}px JetBrains Mono`;g.fillText(k,x-s/2,y+s/2+12*D)}
+ g.fillStyle="#f7931a";g.font=`${10*D}px JetBrains Mono`;g.fillText("our fingerprint is folded into 979215",8*D,14*D);requestAnimationFrame(loop)})()})();
+</script>
 </body></html>

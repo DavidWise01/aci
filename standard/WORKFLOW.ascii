@@ -119,5 +119,12 @@ TRACK 32 HRR holography (R24) ~~> v1: random keys + approximate inverse ~~> DEAD
            ~~> graceful degradation measured (half erased → 93.1%); contrast: MDS hard threshold (§13)
 TRACK 28 (cont.) OpenTimestamps ~~> retried: still not complete (R20)
 
+v2.3 · 2026-12-08 (appended)
+TRACK 33 HRR ↔ record binding (R25) ~~> signed EVIDENCE {record_sha256, trace_sha256, d, seed} ~~> LIT: 5/5 (control + 4 known-bad, incl. a re-signed forgery caught by the content check)
+TRACK 28 (cont.) OpenTimestamps ~~> 3 proofs complete: Bitcoin block 979215 (2026-12-08 00:08 UTC)
+           ~~> verified without a node: proof → merkle root == block's merkle root (blockstream.info) ~~> LIT 3/3; flipped byte breaks it (known-bad)
+           ~~> AMBER: one explorer (R27); 2 newest proofs pending
+TRACK 34 shard pruning (R26) ~~> newest set only in the tree ~~> LIT
+
 WHAT THIS BOARD CANNOT SEE: whether the HACI guesses match the author's companion spec, and whether HEAD is
 actually published anywhere outside this repo. Both are claims about the world, not about these files.

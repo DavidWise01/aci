@@ -196,3 +196,20 @@ Here ⊛ is circular convolution. The keys P, ROLE, FROM and REF are unitary vec
 Two failed first attempts are kept in the graveyard: tombstones 003 (random keys) and 004 (a check on one slot only).
 
 **What HRR is for here:** a compact, noise-tolerant summary of a conversation that an agent can query. It is not a proof: the signed messages remain the record, and an HRR trace is a lossy index over them.
+
+## 15. v2.3 (2026-12-08)
+
+- **Binding an HRR trace to its record (closes R25).** A signed MACI EVIDENCE message carries `meta: {record_sha256, trace_sha256, d, seed}`. To verify one:
+  1. the evidence passes the MACI v0.5 rules (signature, key, authority);
+  2. the trace file hashes to `trace_sha256`;
+  3. the record hashes (RFC 8785) to `record_sha256`;
+  4. the trace's answers about every message agree with the record.
+
+  **Tests** (`tests/hrr_bind_test.py`): 5 of 5 behave as expected.
+  - The control passes.
+  - A swapped trace is caught by its hash.
+  - The evidence presented with another conversation, and an edited signed hash, are both caught by the signature.
+  - A forged trace re-signed by a real key holder is caught by step 4, because the trace calls the DECISION a COMMAND.
+- **Bitcoin anchoring verified (R20, part done).** Three of the five OpenTimestamps proofs are complete: block 979215, mined 2026-12-08 00:08 UTC. `tests/ots_verify.py` follows each proof to the committed value and compares it with that block's merkle root from a public block explorer, so no Bitcoin node is needed. All 3 match, and a flipped byte breaks the proof (known-bad). The two newest proofs are still pending.
+  - *Limit:* the block data comes from one explorer (blockstream.info). A Bitcoin node or a second explorer removes that single point of trust.
+- **Shard pruning (closes R26).** `holo.py encode` now keeps only the newest shard set in the working tree. Older sets stay in git history, which also keeps the repository from growing about 1.8 MB with every seal.
